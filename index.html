@@ -337,6 +337,9 @@ td input,td select{width:100%;min-width:88px;padding:7px}
 </div>
 <div class="footer">MOVILMAX · Control interno de asistencia · Acceso según perfil y permisos</div></main>
 <script>
+// Estado inicializado antes de cualquier callback de navegación o carga.
+var trabajosCompensacionCache=[], compensacionesCache=[], detallesCompensacionCache=[], pagosCompensacionCache=[];
+
 const SUPABASE_URL='https://wvxcrurezyslcpnorzgq.supabase.co';
 const SUPABASE_KEY='sb_publishable_U8UQCvwUtv2901riCG5VCQ_k6ZbhR8Z';
 const BUCKET='movilmax-evidencias';
@@ -1166,7 +1169,7 @@ async function guardarEstadoEtapaTrabajo(etapaId,trabajoId){try{const estado=$('
 async function guardarComentarioEtapaTrabajo(trabajoId,etapaId){try{const campo=$('trabajoEtapaComentario-'+etapaId),mensaje=campo.value.trim();if(!mensaje)throw new Error('Escribe el comentario antes de guardarlo.');const {data:{user}}=await sb.auth.getUser();const r=await sb.from('trabajo_comentarios').insert({trabajo_id:trabajoId,etapa_id:etapaId,mensaje,autor_uid:user.id});if(r.error)throw r.error;msg(rolActual==='supervisor'?'ticketSupervisorMsg':'techTrabajosMsg','Comentario guardado. La etapa conserva su estado.');await cargarTickets();if(rolActual==='supervisor')await verDetalleTrabajoMovilmax(trabajoId);else await cargarTrabajos()}catch(e){msg(rolActual==='supervisor'?'ticketSupervisorMsg':'techTrabajosMsg','No se pudo guardar el comentario: '+e.message,true)}}
 
 /* Compensaciones por instalaciones: aislado del calendario, guardias y horas extra. */
-let trabajosCompensacionCache=[],compensacionesCache=[],detallesCompensacionCache=[],pagosCompensacionCache=[];
+
 function dineroComp(v){return 'S/ '+Number(v||0).toFixed(2)}
 function fechaLocalComp(ts){if(!ts)return '—';return new Date(ts).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'short',timeStyle:'short'})}
 function fechaDiaComp(ts){if(!ts)return null;const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(ts));const o=Object.fromEntries(p.map(x=>[x.type,x.value]));return o.year+'-'+o.month+'-'+o.day}
