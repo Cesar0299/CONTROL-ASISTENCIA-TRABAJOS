@@ -766,8 +766,53 @@ restaurarCamposBorrador();
 function toggleMenuSupervisor(){const shell=document.querySelector('#supervisorView .supervisor-shell');const btn=$('btnToggleSupervisorMenu');if(!shell||!btn)return;const collapsed=shell.classList.toggle('menu-collapsed');btn.setAttribute('aria-expanded',String(!collapsed));const label=btn.querySelector('.menu-toggle-label');if(label)label.textContent=collapsed?'Mostrar menú':'Ocultar menú';}
 function abrirTab(id,b){if(id==='compensaciones')cargarCompensaciones();document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
-async function cargarDia(){const f=$('fecha').value;if(!f)return;if(esFinDeSemana(f)){const gen=await sb.rpc('generar_asistencia_fin_semana',{p_fecha:f});if(gen.error)console.warn('No se pudo generar asistencia automática del fin de semana:',gen.error.message)}const {data,error}=await sb.from('asistencias').select('*').eq('fecha',f);if(error)return msg('mensaje','Error consultando: '+error.message,true);asistencias=data||[];const finSemana=esFinDeSemana(f);$('tablaDia').innerHTML=tecnicos.map(t=>{const r=asistencias.find(x=>String(x.tecnico_id)===String(t.id))||{},h=horarioExtraLocal(t,f),rctx={...r,tecnico_id:t.id,fecha:f};return `<tr data-id="${t.id}"><td><b>${esc(t.nombre)}</b><br><small>${esc(t.pais||'Perú')} · ${esc(t.ciudad||'Lima')}</small></td><td><select class="estado">${opcionesEstado(r.estado||(finSemana?'Asistió':''))}</select></td><td><input class="entrada" type="time" value="${r.hora_entrada||''}"></td><td><input class="salida" type="time" value="${r.hora_salida||''}"></td><td><small>${h.inicio}–${h.fin} local</small><br><span class="tag resultado">${esc(estadoResultado({...rctx,estado:r.estado||(finSemana?'Asistió':'')}))}</span></td><td class="tarde">${fmtMin(tardanza(rctx))}</td><td class="extraAuto">${fmtMin(extraJornada(rctx))}</td><td><input class="extraManual" type="number" min="0" max="100" step="0.25" value="${horasManualDecimal(r.horas_extra_manual_min||0)}" placeholder="0.00" style="max-width:90px"></td><td><input class="motivoExtra" placeholder="Ej. transporte" value="${esc(r.horas_extra_motivo||'')}" style="min-width:140px"></td><td class="extraTotal"><b>${fmtMin(totalExtraJornada(rctx))}</b></td><td><input class="obs" placeholder="Observación" value="${esc(r.observacion||'')}"></td></tr>`}).join('');document.querySelectorAll('#tablaDia tr').forEach(tr=>{const t=tecnicoPorId(tr.dataset.id),h=horarioExtraLocal(t,f),aplicarHorarioNormal=()=>{if(tr.querySelector('.estado').value==='Asistió'&&!finSemana){const entrada=tr.querySelector('.entrada'),salida=tr.querySelector('.salida');if(!entrada.value)entrada.value=horarioLocalTecnico(t,f).inicio;if(!salida.value)salida.value=horarioLocalTecnico(t,f).fin;}};aplicarHorarioNormal();tr.querySelector('.estado').addEventListener('change',()=>{aplicarHorarioNormal();actualizarFila(tr);guardarBorrador()});tr.querySelectorAll('.entrada,.salida,.obs,.extraManual,.motivoExtra').forEach(el=>el.addEventListener('input',()=>{actualizarFila(tr);guardarBorrador()}))});restaurarAsistenciaBorrador();actualizarIndicadores()}
-function leerFila(tr){const h=Math.max(0,Number(String(tr.querySelector('.extraManual')?.value||'0').replace(',','.'))||0);return {tecnico_id:tr.dataset.id,fecha:$('fecha').value,estado:tr.querySelector('.estado').value,hora_entrada:tr.querySelector('.entrada').value||null,hora_salida:tr.querySelector('.salida').value||null,horas_extra_manual_min:Math.round(h*60),horas_extra_motivo:tr.querySelector('.motivoExtra')?.value.trim()||null,observacion:tr.querySelector('.obs').value.trim()}}
+async function cargarDia(){
+ const f=$('fecha').value;
+ if(!f)return;
+ if(esFinDeSemana(f)){
+  const gen=await sb.rpc('generar_asistencia_fin_semana',{p_fecha:f});
+  if(gen.error)console.warn('No se pudo generar asistencia automática del fin de semana:',gen.error.message);
+ }
+ const {data,error}=await sb.from('asistencias').select('*').eq('fecha',f);
+ if(error)return msg('mensaje','Error consultando: '+error.message,true);
+ asistencias=data||[];
+ const finSemana=esFinDeSemana(f);
+ $('tablaDia').innerHTML=tecnicos.map(t=>{
+  const r=asistencias.find(x=>String(x.tecnico_id)===String(t.id))||{},h=horarioExtraLocal(t,f),rctx={...r,tecnico_id:t.id,fecha:f};
+  return `<tr data-id="${t.id}"><td><b>${esc(t.nombre)}</b><br><small>${esc(t.pais||'Perú')} · ${esc(t.ciudad||'Lima')}</small></td><td><select class="estado">${opcionesEstado(r.estado||(finSemana?'Asistió':''))}</select></td><td><input class="entrada" type="time" value="${r.hora_entrada||''}"></td><td><input class="salida" type="time" value="${r.hora_salida||''}"></td><td><small>${h.inicio}–${h.fin} local</small><br><span class="tag resultado">${esc(estadoResultado({...rctx,estado:r.estado||(finSemana?'Asistió':'')}))}</span></td><td class="tarde">${fmtMin(tardanza(rctx))}</td><td class="extraAuto">${fmtMin(extraJornada(rctx))}</td><td><input class="extraManual" type="number" min="0" max="100" step="0.25" value="${horasManualDecimal(r.horas_extra_manual_min||0)}" placeholder="0.00" style="max-width:90px"></td><td><input class="motivoExtra" placeholder="Ej. transporte" value="${esc(r.horas_extra_motivo||'')}" style="min-width:140px"></td><td class="extraTotal"><b>${fmtMin(totalExtraJornada(rctx))}</b></td><td><input class="obs" placeholder="Observación" value="${esc(r.observacion||'')}"></td></tr>`;
+ }).join('');
+ document.querySelectorAll('#tablaDia tr').forEach(tr=>{
+  const t=tecnicoPorId(tr.dataset.id);
+  const aplicarHorarioAsistencia=()=>{
+   if(tr.querySelector('.estado').value!=='Asistió')return;
+   const h=horarioExtraLocal(t,f);
+   const entrada=tr.querySelector('.entrada'),salida=tr.querySelector('.salida');
+   if(!entrada.value)entrada.value=h.inicio;
+   if(!salida.value)salida.value=h.fin;
+  };
+  tr.querySelector('.estado').addEventListener('change',()=>{
+   aplicarHorarioAsistencia();
+   actualizarFila(tr);
+   guardarBorrador();
+  });
+  tr.querySelectorAll('.entrada,.salida,.obs,.extraManual,.motivoExtra').forEach(el=>el.addEventListener('input',()=>{
+   actualizarFila(tr);
+   guardarBorrador();
+  }));
+ });
+ // Primero restaura el borrador; después vuelve a completar las horas faltantes.
+ // Así un borrador antiguo vacío no borra el horario automático de "Asistió".
+ restaurarAsistenciaBorrador();
+ document.querySelectorAll('#tablaDia tr').forEach(tr=>{
+  if(tr.querySelector('.estado')?.value==='Asistió'){
+   const t=tecnicoPorId(tr.dataset.id),h=horarioExtraLocal(t,f);
+   if(!tr.querySelector('.entrada').value)tr.querySelector('.entrada').value=h.inicio;
+   if(!tr.querySelector('.salida').value)tr.querySelector('.salida').value=h.fin;
+   actualizarFila(tr);
+  }
+ });
+ actualizarIndicadores();
+}function leerFila(tr){const h=Math.max(0,Number(String(tr.querySelector('.extraManual')?.value||'0').replace(',','.'))||0);return {tecnico_id:tr.dataset.id,fecha:$('fecha').value,estado:tr.querySelector('.estado').value,hora_entrada:tr.querySelector('.entrada').value||null,hora_salida:tr.querySelector('.salida').value||null,horas_extra_manual_min:Math.round(h*60),horas_extra_motivo:tr.querySelector('.motivoExtra')?.value.trim()||null,observacion:tr.querySelector('.obs').value.trim()}}
 function actualizarFila(tr){const r=leerFila(tr),res=estadoResultado(r);tr.querySelector('.resultado').innerHTML=`<span class="tag ${res}">${esc(res)}</span>`;tr.querySelector('.tarde').textContent=fmtMin(tardanza(r));tr.querySelector('.extraAuto').textContent=fmtMin(extraJornada(r));tr.querySelector('.extraTotal').innerHTML=`<b>${fmtMin(totalExtraJornada(r))}</b>`}
 async function guardarTodos(){const f=$('fecha').value;if(!f)return alert('Selecciona una fecha');const boton=document.querySelector('#dia button.success');if(boton?.disabled)return;const finSemana=esFinDeSemana(f),rows=[...document.querySelectorAll('#tablaDia tr')].map(tr=>leerFila(tr)).map(r=>({...r,fecha:f,estado:r.estado||(finSemana?'Asistió':null)}));const invalido=rows.find(r=>r.horas_extra_manual_min>0&&!r.horas_extra_motivo);if(invalido)return msg('mensaje','Indica el motivo de cada ajuste manual de horas extra.',true);const save=rows.filter(r=>r.estado||r.hora_entrada||r.hora_salida||r.observacion||r.horas_extra_manual_min>0||r.horas_extra_motivo);const empty=rows.filter(r=>!r.estado&&!r.hora_entrada&&!r.hora_salida&&!r.observacion&&!r.horas_extra_manual_min&&!r.horas_extra_motivo);try{if(boton)boton.disabled=true;if(empty.length){const {error}=await sb.from('asistencias').delete().eq('fecha',f).in('tecnico_id',empty.map(r=>r.tecnico_id));if(error)throw error}if(save.length){const {error}=await sb.from('asistencias').upsert(save,{onConflict:'tecnico_id,fecha'});if(error)throw error}borrarBorrador();await cargarDia();msg('mensaje',`✓ Guardado: ${save.length} técnico(s) y limpiados ${empty.length} registro(s). Horas extra calculadas y ajustes manuales incluidos.${new Date(f+'T12:00:00').getDay()===6?' Asistencia del sábado generada automáticamente.':''}`)}catch(e){msg('mensaje','No se pudo guardar: '+e.message+'. Verifica que aplicaste la actualización SQL de horas extra manuales.',true)}finally{if(boton)boton.disabled=false}}
 function limpiarPantalla(){if(!confirm('¿Limpiar los campos visibles? No elimina lo guardado.'))return;document.querySelectorAll('#tablaDia tr').forEach(tr=>{tr.querySelectorAll('input').forEach(i=>i.value='');tr.querySelector('.estado').value='';actualizarFila(tr)})}
