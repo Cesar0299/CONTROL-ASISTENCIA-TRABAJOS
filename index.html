@@ -186,6 +186,68 @@ td input,td select{width:100%;min-width:88px;padding:7px}
 
 <style>
 .comp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}.comp-head h2{margin:4px 0}.comp-kicker{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#0074d9}.comp-pill{background:#eaf2fb;color:#164d7c;border:1px solid #cbdced;padding:8px 12px;border-radius:24px;font-size:12px;font-weight:700}.comp-rule-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}.comp-rule-grid>div{background:linear-gradient(145deg,#fff,#f4f8fc);border:1px solid #dfe6ee;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:4px}.comp-rule-grid b{font-size:12px;color:#526174}.comp-rule-grid strong{font-size:24px;color:#063b67}.comp-rule-grid small{font-size:11px;color:#64748b}.comp-layout{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(400px,1.4fr);gap:14px}.comp-panel{margin-bottom:14px}.comp-panel h3{margin:0 0 8px}.comp-job-info{border:1px dashed #cbd5e1;background:#f8fafc;padding:12px;border-radius:10px;margin:10px 0;font-size:12px;line-height:1.6;color:#475569}.comp-tech-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.comp-tech-option{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #dbe3ec;border-radius:9px;background:#fff;font-size:12px}.comp-tech-option input{width:auto}.comp-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.comp-kpis>div{background:#f5f8fc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:4px}.comp-kpis small{color:#64748b;font-size:10px}.comp-kpis b{font-size:18px;color:#0b3558}.comp-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow:auto}.comp-row{border:1px solid #e0e7ef;border-radius:10px;padding:11px;background:#fff}.comp-row-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.comp-row strong{font-size:13px}.comp-row small{display:block;color:#64748b;line-height:1.5;margin-top:4px}.comp-status{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;background:#fff2d8;color:#8a5b00;white-space:nowrap}.comp-status.aprobada,.comp-status.pagada{background:#dcfce7;color:#166534}.comp-status.rechazada{background:#fee2e2;color:#991b1b}.comp-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.comp-actions button{font-size:11px;padding:7px 10px}.comp-muted{font-size:11px;color:#64748b}.comp-list-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.comp-list-head h3{margin:0}@media(max-width:900px){.comp-layout{grid-template-columns:1fr}}@media(max-width:600px){.comp-rule-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.comp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.comp-tech-list{grid-template-columns:1fr}.comp-head{display:block}.comp-pill{display:inline-block;margin-top:8px}}
+
+/* MOVILMAX visual refresh 2026 — se excluye deliberadamente todo #trabajos (calendario incluido). */
+:root{--ui-accent:#2563eb;--ui-accent-dark:#1e40af;--ui-soft:#eff6ff;--ui-border:#dbe5ef;--ui-shadow:0 10px 28px rgba(15,23,42,.065)}
+body{background:radial-gradient(ellipse at 8% 0%,#e5efff 0,transparent 34%),#f5f7fb}
+body>header{border-color:#d7e2ee;box-shadow:0 8px 24px rgba(15,35,60,.055)}
+body>header img{box-shadow:0 3px 10px rgba(15,23,42,.12)}
+body>header .brandline{border-color:#dbe5ef}
+body>header h1{letter-spacing:-.35px}
+.panel:not(#trabajos .panel),.metric:not(#trabajos .metric){border-color:#e2eaf2;box-shadow:var(--ui-shadow);transition:box-shadow .18s,border-color .18s}
+.panel:not(#trabajos .panel){position:relative}
+.panel:not(#trabajos .panel)>h2:first-child{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #edf1f6}
+.panel:not(#trabajos .panel)>h2:first-child:before{content:"";width:4px;height:21px;border-radius:5px;background:linear-gradient(180deg,#3b82f6,#1d4ed8);flex:0 0 4px}
+.cards:not(#trabajos .cards){gap:14px}
+.metric:not(#trabajos .metric){border-radius:14px;background:linear-gradient(145deg,#fff,#f9fbff);padding:17px 18px}
+.metric:not(#trabajos .metric):after{width:5px;background:linear-gradient(180deg,#60a5fa,#2563eb)}
+.metric:not(#trabajos .metric) span{color:#64748b;font-weight:650}
+.metric:not(#trabajos .metric) strong{color:#163b63;font-size:clamp(25px,2.3vw,32px);letter-spacing:-.8px}
+.tabs:not(#trabajos .tabs){background:#eaf0f7;border-color:#dce6f0;padding:6px;gap:6px}
+.tabs:not(#trabajos .tabs) button{border:1px solid transparent;border-radius:9px;padding:10px 13px;font-weight:700}
+.tabs:not(#trabajos .tabs) button.active{background:linear-gradient(135deg,#1e3a5f,#2563eb);box-shadow:0 4px 11px #1d4ed833}
+.tech-module-nav{background:linear-gradient(135deg,#eaf1fa,#f3f7fc);border:1px solid #dce6f0;padding:9px;gap:9px}
+.tech-module-nav button{border-radius:10px;border-color:#d9e3ed;box-shadow:0 2px 5px #0f172a08;font-weight:700}
+.tech-module-nav button.active{background:linear-gradient(135deg,#1e3a5f,#2563eb);border-color:#2563eb;box-shadow:0 4px 12px #2563eb30}
+button:not(#trabajos button){box-shadow:0 2px 5px rgba(15,23,42,.08);font-weight:700}
+button:not(#trabajos button):not(.secondary):not(.danger){background-image:linear-gradient(135deg,rgba(255,255,255,.10),transparent)}
+button.secondary:not(#trabajos button){border:1px solid #d9e3ed;background:#f1f5f9;color:#334155}
+button.success:not(#trabajos button){background:#059669}
+button.danger:not(#trabajos button){background:#dc2626}
+button:not(#trabajos button):hover{filter:brightness(.98);box-shadow:0 4px 10px rgba(15,23,42,.12)}
+input:not(#trabajos input),select:not(#trabajos select),textarea:not(#trabajos textarea){border-color:#d5e0eb;background:#fff}
+input:not(#trabajos input):focus,select:not(#trabajos select):focus,textarea:not(#trabajos textarea):focus{border-color:#60a5fa;box-shadow:0 0 0 3px #3b82f61c}
+.table-wrap:not(#trabajos .table-wrap){border-color:#e0e8f0;box-shadow:0 3px 12px #0f172a08}
+.table-wrap:not(#trabajos .table-wrap) th{background:#edf3f9;color:#3e5369}
+.table-wrap:not(#trabajos .table-wrap) tbody tr:nth-child(even){background:#fbfdff}
+.table-wrap:not(#trabajos .table-wrap) tbody tr:hover{background:#eff6ff}
+.tag:not(#trabajos .tag),.pill:not(#trabajos .pill){border:1px solid #dce7f2}
+.note:not(#trabajos .note){background:linear-gradient(100deg,#f0f7ff,#f8fbff);border-color:#dceafa;border-left-color:#3b82f6}
+#reporteTrabajos .trabajo-card:not(#trabajos .trabajo-card),#compensaciones .comp-row{border:1px solid #e0e8f1;border-radius:13px;box-shadow:0 4px 14px #0f172a0a;transition:transform .16s,box-shadow .16s}
+#reporteTrabajos .trabajo-card:hover,#compensaciones .comp-row:hover{transform:translateY(-2px);box-shadow:0 9px 22px #0f172a12}
+#reporteTrabajos .trabajo-card h3{color:#173b5b;letter-spacing:-.2px}
+#reporteTrabajos .trabajo-progress{height:9px;background:#e8eef6}
+#reporteTrabajos .trabajo-progress span{background:linear-gradient(90deg,#60a5fa,#2563eb);border-radius:20px}
+#reporteTrabajos .trabajo-kpi{border-color:#e0e8f1;border-radius:12px;background:linear-gradient(145deg,#fff,#f7faff);padding:13px}
+#reporteTrabajos .trabajo-kpi b{color:#1d4ed8;font-size:25px}
+#compensaciones .comp-kpi{border:1px solid #e0e8f1;border-radius:12px;box-shadow:0 3px 12px #0f172a08}
+#compensaciones .comp-row{padding:15px;background:linear-gradient(145deg,#fff,#fbfdff)}
+#compensaciones .comp-status{letter-spacing:.15px}
+#techWelcome .panel{border-radius:14px}
+#techWelcome .tech-module{animation:uiFadeIn .2s ease-out}
+#supervisorView .tab.active,#techWelcome .tech-module.active{animation:uiFadeIn .18s ease-out}
+@keyframes uiFadeIn{from{opacity:.72;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ body{padding:8px}
+ body>header{border-radius:11px;padding:13px;gap:10px}
+ .panel:not(#trabajos .panel){padding:13px;border-radius:12px}
+ .tabs:not(#trabajos .tabs){overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ .tabs:not(#trabajos .tabs) button{white-space:nowrap;flex:0 0 auto}
+ .metric:not(#trabajos .metric){padding:13px}
+ #reporteTrabajos .trabajo-card{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.panel,.metric,button,#reporteTrabajos .trabajo-card,#compensaciones .comp-row{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
