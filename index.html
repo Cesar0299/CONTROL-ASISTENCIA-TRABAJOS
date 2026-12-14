@@ -837,7 +837,7 @@ async function iniciarSesion(){
   let login=$('email').value.trim().toLowerCase();
   if(!login)throw new Error('Ingresa tu usuario o correo electrónico.');
   if(!login.includes('@')){
-   const alias=login.replace(/\\s+/g,'');
+   const alias=login.replace(/\s+/g,'');
    login=['cesar.garcia','cesar.garcia.chavarria','supervisor'].includes(alias)?'cesar.garcia@movilmax.com':alias+'@acceso.movilmax.pe';
   }
   const {error}=await sb.auth.signInWithPassword({email:login,password:$('password').value});
