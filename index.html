@@ -1119,7 +1119,7 @@ async function cargarVistaTecnico(){
  const {data:vac,error:vacError}=await sb.from('solicitudes_permisos').select('id').eq('tecnico_id',tecnicoActual.id).eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',hoy).gte('fecha_fin',hoy).limit(1);
  if(vacError)throw vacError;
  const {data:a,error}=await sb.from('asistencias').select('*').eq('tecnico_id',tecnicoActual.id).eq('fecha',hoy).maybeSingle();if(error)throw error;asistenciaTecnicoHoy=a||null;
- const fin=esFinDeSemana(hoy),enVacaciones=(vac||[]).length>0&&!a;
+ const fin=esFinDeSemana(hoy),enVacaciones=(vac||[]).length>0;
  $('techEstadoDia').textContent=enVacaciones?'Vacaciones aprobadas':(fin?'Asistencia automática':(a?.estado||'Pendiente'));$('techEstadoValidacion').textContent=enVacaciones?'No requiere marcación':(a?(a.estado_revision_entrada||'—')+' / '+(a.estado_revision_salida||'—'):(fin?'Automática':'Sin enviar'));
  $('techDiaInfo').textContent=enVacaciones?'Tienes vacaciones aprobadas para hoy. No necesitas registrar ingreso ni salida.':(fin?'Hoy es sábado o domingo: la asistencia se registra automáticamente, salvo corrección del supervisor.':(a?`Ingreso: ${a.hora_entrada||'Pendiente'} (${a.estado_revision_entrada||a.estado_revision}) · Salida: ${a.hora_salida||'Pendiente'} (${a.estado_revision_salida||'pendiente'})`:`Horario ${jornada.inicio} a ${jornada.fin} (${tecnicoActual?.ciudad||'Lima'}, ${tecnicoActual?.pais||'Perú'}). Hora local ${tz}. Registra ingreso y salida.`));
  $('btnEntrada').disabled=enVacaciones||fin||!!a?.hora_entrada;$('btnSalida').disabled=enVacaciones||fin||!a?.hora_entrada||!!a?.hora_salida;
