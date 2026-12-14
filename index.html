@@ -724,16 +724,9 @@ async function mostrarApp(session){
  if(rolActual==='supervisor'){
   $('supervisorView').classList.remove('hidden');$('tecnicoView').classList.add('hidden');
   await cargarTecnicos();$('calDesde').value=fechaHoy().slice(0,8)+'01';$('calHasta').value=fechaHoy();let eventoInstalacionPendiente=null;
-function mostrarAyudaInstalacion(texto){const el=$('instalarAyuda');if(texto)$('installTexto').textContent=texto;el.style.display='flex'}
-function cerrarAyudaInstalacion(){$('instalarAyuda').style.display='none'}
-async function instalarAplicacion(){
- if(eventoInstalacionPendiente){eventoInstalacionPendiente.prompt();const r=await eventoInstalacionPendiente.userChoice;eventoInstalacionPendiente=null;if(r&&r.outcome==='accepted'){$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;}return;}
- const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
- const esAndroid=/android/i.test(navigator.userAgent);
- if(esIOS){$('installPasos').innerHTML='<li>Abre esta página en Safari.</li><li>Toca el botón Compartir.</li><li>Selecciona <b>Agregar a pantalla de inicio</b>.</li><li>Toca Agregar.</li>';mostrarAyudaInstalacion('En iPhone o iPad, la instalación se realiza desde el menú Compartir de Safari.');}
- else if(esAndroid){$('installPasos').innerHTML='<li>Abre esta página desde <b>Google Chrome</b> (no desde la vista previa de WhatsApp ni desde un visor de archivos).</li><li>Toca el menú de tres puntos (⋮).</li><li>Selecciona <b>Instalar aplicación</b>. Si no aparece, elige <b>Agregar a pantalla principal</b>.</li><li>Confirma.</li>';mostrarAyudaInstalacion('Para que aparezca la instalación completa, publica juntos el HTML, manifest.webmanifest, sw.js y la carpeta icons en el mismo sitio HTTPS.');}
- else {mostrarAyudaInstalacion('Abre la aplicación desde Chrome o Edge en una dirección HTTPS. Si no aparece Instalar, usa el menú del navegador y selecciona Instalar aplicación o Crear acceso directo.');}
-}
+
+
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();eventoInstalacionPendiente=e;$('btnInstalar').textContent='＋ Instalar aplicación';});
 window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
@@ -818,16 +811,9 @@ async function guardarTodos(){const f=$('fecha').value;if(!f)return alert('Selec
 function limpiarPantalla(){if(!confirm('¿Limpiar los campos visibles? No elimina lo guardado.'))return;document.querySelectorAll('#tablaDia tr').forEach(tr=>{tr.querySelectorAll('input').forEach(i=>i.value='');tr.querySelector('.estado').value='';actualizarFila(tr)})}
 async function eliminarDia(){const f=$('fecha').value;if(!confirm('¿Eliminar todos los registros de asistencia de '+f+'?'))return;const {error}=await sb.from('asistencias').delete().eq('fecha',f);if(error)return msg('mensaje',error.message,true);await cargarDia();msg('mensaje','Se eliminaron los registros de esa fecha.')}
 function hoy(){let eventoInstalacionPendiente=null;
-function mostrarAyudaInstalacion(texto){const el=$('instalarAyuda');if(texto)$('installTexto').textContent=texto;el.style.display='flex'}
-function cerrarAyudaInstalacion(){$('instalarAyuda').style.display='none'}
-async function instalarAplicacion(){
- if(eventoInstalacionPendiente){eventoInstalacionPendiente.prompt();const r=await eventoInstalacionPendiente.userChoice;eventoInstalacionPendiente=null;if(r&&r.outcome==='accepted'){$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;}return;}
- const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
- const esAndroid=/android/i.test(navigator.userAgent);
- if(esIOS){$('installPasos').innerHTML='<li>Abre esta página en Safari.</li><li>Toca el botón Compartir.</li><li>Selecciona <b>Agregar a pantalla de inicio</b>.</li><li>Toca Agregar.</li>';mostrarAyudaInstalacion('En iPhone o iPad, la instalación se realiza desde el menú Compartir de Safari.');}
- else if(esAndroid){$('installPasos').innerHTML='<li>Abre esta página desde <b>Google Chrome</b> (no desde la vista previa de WhatsApp ni desde un visor de archivos).</li><li>Toca el menú de tres puntos (⋮).</li><li>Selecciona <b>Instalar aplicación</b>. Si no aparece, elige <b>Agregar a pantalla principal</b>.</li><li>Confirma.</li>';mostrarAyudaInstalacion('Para que aparezca la instalación completa, publica juntos el HTML, manifest.webmanifest, sw.js y la carpeta icons en el mismo sitio HTTPS.');}
- else {mostrarAyudaInstalacion('Abre la aplicación desde Chrome o Edge en una dirección HTTPS. Si no aparece Instalar, usa el menú del navegador y selecciona Instalar aplicación o Crear acceso directo.');}
-}
+
+
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();eventoInstalacionPendiente=e;$('btnInstalar').textContent='＋ Instalar aplicación';});
 window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
