@@ -613,22 +613,22 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span>Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span>Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span>Faltas hoy</span><strong id="mFalta">0</strong></div></div>
 <div class="panel supervisor-shell"><button type="button" id="btnToggleSupervisorMenu" class="supervisor-menu-toggle" aria-expanded="true" aria-controls="supervisorNav" onclick="toggleMenuSupervisor()"><span class="menu-toggle-icon" aria-hidden="true">☰</span><span class="menu-toggle-label">Ocultar menú</span></button><nav id="supervisorNav" class="tabs supervisor-nav" aria-label="Menú principal del supervisor">
- <details class="nav-group" open><summary>Operaciones</summary><div class="nav-group-items">
+ <details class="nav-group"><summary>Operaciones</summary><div class="nav-group-items">
   <button type="button" class="active" onclick="abrirTab('dia',this)">▦ Asistencia</button>
   <button type="button" onclick="abrirTab('historial',this)">◷ Historial</button>
   <button type="button" onclick="abrirTab('incidencias',this)">⚑ Incidencias</button>
  </div></details>
- <details class="nav-group" open><summary>Tiempo y guardias</summary><div class="nav-group-items">
+ <details class="nav-group"><summary>Tiempo y guardias</summary><div class="nav-group-items">
   <button type="button" onclick="abrirTab('horas',this)">◴ Horas extra</button>
   <button type="button" onclick="abrirTab('guardias',this)">◉ Guardias ON CALL</button>
  </div></details>
- <details class="nav-group" open><summary>Administración</summary><div class="nav-group-items">
+ <details class="nav-group"><summary>Administración</summary><div class="nav-group-items">
   <button type="button" onclick="abrirTab('resumen',this)">▤ Reportes</button>
   <button type="button" onclick="abrirTab('personal',this)">♙ Personal</button>
   <button type="button" onclick="abrirTab('validaciones',this)">✓ Validaciones <span id="badgePendientes"></span></button>
   <button type="button" onclick="abrirTab('compensaciones',this)">＄ Compensaciones</button>
  </div></details>
- <details class="nav-group" open><summary>Gestión de trabajos</summary><div class="nav-group-items">
+ <details class="nav-group"><summary>Gestión de trabajos</summary><div class="nav-group-items">
   <button type="button" onclick="abrirTab('trabajos',this)">▦ Programación</button>
   <button type="button" onclick="abrirTab('reporteTrabajos',this)">☷ Seguimiento</button>
   <a class="nav-public-link" href="./calendario-publico.html" target="_blank" rel="noopener">↗ Calendario público</a>
