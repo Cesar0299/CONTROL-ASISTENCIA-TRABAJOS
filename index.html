@@ -248,6 +248,69 @@ input:not(#trabajos input):focus,select:not(#trabajos select):focus,textarea:not
 }
 @media(prefers-reduced-motion:reduce){.panel,.metric,button,#reporteTrabajos .trabajo-card,#compensaciones .comp-row{transition:none!important;animation:none!important}}
 
+
+/* MOVILMAX — renovación visual de alto contraste. El módulo #trabajos queda excluido. */
+body{background:#eef3f9!important;color:#172b43}
+body>header{background:linear-gradient(112deg,#071b33 0%,#123e67 58%,#1769aa 100%)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:22px 26px!important;box-shadow:0 14px 34px rgba(7,27,51,.20)!important}
+body>header .brandline{border-left:1px solid rgba(255,255,255,.28)!important}
+body>header h1{color:#fff!important;font-size:25px!important;font-weight:800!important;letter-spacing:-.7px!important}
+body>header p,.headright span{color:#d7eaff!important}
+body>header img{background:#fff!important;border:1px solid rgba(255,255,255,.25);border-radius:11px!important;padding:8px!important;box-shadow:0 6px 16px rgba(0,0,0,.18)!important}
+#appView{max-width:1500px;margin:24px auto!important}
+#supervisorView>.cards{gap:16px!important;margin-bottom:20px!important}
+#supervisorView>.cards>.metric{position:relative;overflow:hidden;min-height:112px;padding:20px 20px 17px 23px!important;border:0!important;border-radius:15px!important;background:linear-gradient(135deg,#fff,#f5f9ff)!important;box-shadow:0 8px 24px rgba(15,45,75,.09)!important}
+#supervisorView>.cards>.metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#2563eb}
+#supervisorView>.cards>.metric:nth-child(2):before{background:#059669}
+#supervisorView>.cards>.metric:nth-child(3):before{background:#d97706}
+#supervisorView>.cards>.metric:nth-child(4):before{background:#dc2626}
+#supervisorView>.cards>.metric span{font-size:12px!important;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#60758b!important}
+#supervisorView>.cards>.metric strong{font-size:34px!important;line-height:1.15;color:#102f50!important;margin-top:12px!important}
+#supervisorView>.panel{border:1px solid #dce6f0!important;border-radius:16px!important;padding:18px!important;box-shadow:0 10px 28px rgba(15,45,75,.07)!important;background:#fff!important}
+#supervisorView>.panel>.tabs{background:#e9f0f8!important;border:1px solid #dce6f0!important;border-radius:12px!important;padding:7px!important;gap:7px!important}
+#supervisorView>.panel>.tabs button{background:#fff!important;color:#435a72!important;border:1px solid #dce5ee!important;border-radius:9px!important;padding:11px 14px!important;font-size:12px!important;font-weight:800!important;box-shadow:none!important}
+#supervisorView>.panel>.tabs button.active{background:linear-gradient(135deg,#123b63,#2563eb)!important;color:#fff!important;border-color:#2563eb!important;box-shadow:0 5px 13px rgba(37,99,235,.25)!important}
+#supervisorView .tab.active>.panel,#supervisorView section.tab.active>.panel,#tecnicoView>.panel{border:1px solid #dce6f0!important;border-radius:15px!important;box-shadow:0 8px 24px rgba(15,45,75,.065)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) h2,#tecnicoView h2{color:#123b63!important;font-size:21px!important;font-weight:850!important;letter-spacing:-.45px!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) h2:after,#tecnicoView h2:after{content:"";display:block;width:48px;height:4px;margin-top:9px;border-radius:8px;background:linear-gradient(90deg,#2563eb,#60a5fa)}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .panel,#tecnicoView>.panel{background:#fff!important;border-color:#dce6f0!important;border-radius:14px!important;box-shadow:0 7px 22px rgba(15,45,75,.055)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) button,#tecnicoView button{border-radius:9px!important;font-weight:800!important;letter-spacing:.1px}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) button:not(.secondary):not(.danger),#tecnicoView button:not(.secondary):not(.danger){background:linear-gradient(135deg,#2563eb,#174ea6)!important;color:#fff!important;box-shadow:0 4px 10px rgba(37,99,235,.18)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) button.success{background:linear-gradient(135deg,#10a66f,#047857)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) button.danger{background:linear-gradient(135deg,#ef4444,#b91c1c)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) button.secondary,#tecnicoView button.secondary{background:#edf3f9!important;color:#304b66!important;border:1px solid #d8e3ee!important;box-shadow:none!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) input,#supervisorView .tab:not(#trabajos):not(#trabajos *) select,#supervisorView .tab:not(#trabajos):not(#trabajos *) textarea,#tecnicoView input,#tecnicoView select,#tecnicoView textarea{border:1px solid #cbd9e7!important;border-radius:9px!important;background:#fbfdff!important;min-height:41px}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) input:focus,#supervisorView .tab:not(#trabajos):not(#trabajos *) select:focus,#supervisorView .tab:not(#trabajos):not(#trabajos *) textarea:focus,#tecnicoView input:focus,#tecnicoView select:focus,#tecnicoView textarea:focus{outline:0!important;border-color:#3b82f6!important;box-shadow:0 0 0 3px rgba(59,130,246,.15)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .table-wrap{border:1px solid #dce6f0!important;border-radius:12px!important;box-shadow:0 4px 14px rgba(15,45,75,.045)!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .table-wrap th{background:#eaf1f8!important;color:#294761!important;padding:12px 10px!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .table-wrap td{padding:11px 10px!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .table-wrap tbody tr:nth-child(even){background:#f8fbfe!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .table-wrap tbody tr:hover{background:#edf5ff!important}
+#supervisorView .tab:not(#trabajos):not(#trabajos *) .note,#tecnicoView .note{background:#f0f6fd!important;border:1px solid #d8e8f8!important;border-left:4px solid #3982c5!important;border-radius:9px!important;padding:11px 13px!important}
+#tecnicoView>.panel{padding:22px!important}
+#tecnicoView .tech-module-nav{background:#e8f0f9!important;border:1px solid #d6e3f0!important;border-radius:13px!important;padding:8px!important}
+#tecnicoView .tech-module-nav button{background:#fff!important;border:1px solid #d5e1ed!important;color:#36536f!important;min-height:48px!important;font-weight:800!important}
+#tecnicoView .tech-module-nav button.active{background:linear-gradient(135deg,#123b63,#2563eb)!important;color:#fff!important;border-color:#2563eb!important;box-shadow:0 5px 14px rgba(37,99,235,.23)!important}
+#reporteTrabajos .trabajo-card{border:1px solid #d8e4f0!important;border-radius:14px!important;padding:16px!important;box-shadow:0 6px 18px rgba(15,45,75,.07)!important;background:linear-gradient(145deg,#fff,#f8fbff)!important}
+#reporteTrabajos .trabajo-card h3{font-size:15px!important;color:#123b63!important}
+#reporteTrabajos .trabajo-kpi{border:1px solid #d8e4f0!important;border-radius:12px!important;background:#f7faff!important;padding:14px!important}
+#reporteTrabajos .trabajo-kpi b{font-size:27px!important;color:#1d4ed8!important}
+#reporteTrabajos .trabajo-progress{height:10px!important;background:#e1eaf4!important;border-radius:20px!important}
+#reporteTrabajos .trabajo-progress span{background:linear-gradient(90deg,#60a5fa,#1d4ed8)!important;border-radius:20px!important}
+#compensaciones .comp-rule-grid>div,#compensaciones .comp-kpi,#compensaciones .comp-panel,#compensaciones .comp-row{border:1px solid #d9e4ef!important;border-radius:13px!important;box-shadow:0 5px 17px rgba(15,45,75,.06)!important}
+#compensaciones .comp-rule-grid>div{background:linear-gradient(145deg,#fff,#f1f7ff)!important}
+#compensaciones .comp-rule-grid strong{color:#1d4ed8!important;font-size:25px!important}
+#compensaciones .comp-head h2{font-size:24px!important;color:#123b63!important}
+@media(max-width:760px){
+ body>header{padding:15px!important;border-radius:12px!important}
+ body>header h1{font-size:19px!important}
+ #supervisorView>.cards>.metric{min-height:95px;padding:14px!important}
+ #supervisorView>.cards>.metric strong{font-size:27px!important}
+ #supervisorView>.panel{padding:11px!important}
+ #supervisorView>.panel>.tabs{display:flex!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+ #supervisorView>.panel>.tabs button{white-space:nowrap!important;flex:0 0 auto!important}
+ #tecnicoView>.panel{padding:13px!important}
+}
+
 </style>
 </head>
 <body>
