@@ -830,9 +830,23 @@ function totalExtraJornada(r){return extraJornada(r)+extraManual(r)}
 function horasManualDecimal(min){return (Math.max(0,Number(min)||0)/60).toFixed(2)}
 function extraAsistencia(r,intervenciones=[]){const id=String(r.tecnico_id??'');return intervenciones.filter(x=>String(x.tecnico_id??'')===id&&fechaIntervencion(x)===r.fecha).reduce((s,x)=>s+extraContabilizada(x),0)}
 function msg(id,t,err=false){$(id).textContent=t;$(id).style.color=err?'#b83232':'#14713d'}
-async function iniciarSesion(){msg('loginMsg','Validando...');let login=$('email').value.trim().toLowerCase();if(login&&!login.includes('@'))login=login+'@acceso.movilmax.pe';const {error}=await sb.auth.signInWithPassword({email:login,password:$('password').value});if(error)return msg('loginMsg',error.message,true);await iniciarApp()}
+async function iniciarSesion(){
+ const boton=document.querySelector('#loginView button[onclick="iniciarSesion()"]');
+ try{
+  msg('loginMsg','Validando acceso…');if(boton)boton.disabled=true;
+  let login=$('email').value.trim().toLowerCase();
+  if(!login)throw new Error('Ingresa tu usuario o correo electrónico.');
+  if(!login.includes('@')){
+   const alias=login.replace(/\\s+/g,'');
+   login=['cesar.garcia','cesar.garcia.chavarria','supervisor'].includes(alias)?'cesar.garcia@movilmax.com':alias+'@acceso.movilmax.pe';
+  }
+  const {error}=await sb.auth.signInWithPassword({email:login,password:$('password').value});
+  if(error)throw error;
+  await iniciarApp();
+ }catch(e){msg('loginMsg',e?.message||'No se pudo iniciar sesión. Verifica tus datos e inténtalo nuevamente.',true);}
+ finally{if(boton)boton.disabled=false;}
+}
 async function cerrarSesion(){await sb.auth.signOut();location.reload()}
-sb.auth.onAuthStateChange((_event,session)=>{if(session)mostrarApp(session)});
 async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if(session)await mostrarApp(session)}
 async function mostrarApp(session){
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
