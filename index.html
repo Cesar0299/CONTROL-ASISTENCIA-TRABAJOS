@@ -647,9 +647,78 @@ body>header>img{width:205px!important;height:62px!important;max-width:42vw!impor
 @media(max-width:600px){body>header>img{width:155px!important;height:52px!important}.login-logo{width:190px!important;height:72px!important}}
 
 </style>
+<style id="movilmax-theme-a">
+/* MOVILMAX — tema A corporativo verde + alternancia claro/oscuro. Calendario #trabajos excluido. */
+:root{--mm-bg:#f2f6f4;--mm-surface:#ffffff;--mm-surface-2:#f7faf8;--mm-ink:#18352c;--mm-muted:#61766d;--mm-line:#dce8e1;--mm-green:#176b55;--mm-green-dark:#10513f;--mm-green-soft:#e5f2eb;--mm-shadow:0 5px 18px rgba(22,61,46,.07)}
+body{background:var(--mm-bg)!important;color:var(--mm-ink)!important}
+body>header{background:var(--mm-surface)!important;color:var(--mm-ink)!important;border:1px solid var(--mm-line)!important;border-radius:13px!important;box-shadow:var(--mm-shadow)!important}
+body>header h1{color:var(--mm-ink)!important}
+body>header p,.headright span{color:var(--mm-muted)!important}
+body>header .brandline{border-color:var(--mm-line)!important}
+body>header>img{background:#fff!important}
+#btnTemaMovilmax{margin-left:auto!important;white-space:nowrap!important;background:var(--mm-green-soft)!important;color:var(--mm-green-dark)!important;border:1px solid #cfe3d7!important;border-radius:9px!important;box-shadow:none!important;font-weight:800!important}
+#supervisorView>.cards>.metric{background:var(--mm-surface)!important;border:1px solid var(--mm-line)!important;border-radius:12px!important;box-shadow:var(--mm-shadow)!important}
+#supervisorView>.cards>.metric:before{background:var(--mm-green)!important}
+#supervisorView>.cards>.metric span{color:var(--mm-muted)!important}
+#supervisorView>.cards>.metric strong{color:var(--mm-ink)!important}
+#supervisorView>.supervisor-shell{background:var(--mm-surface-2)!important;border:1px solid var(--mm-line)!important;box-shadow:var(--mm-shadow)!important}
+#supervisorNav.supervisor-nav{background:#fff!important;border:1px solid var(--mm-line)!important;box-shadow:0 3px 12px rgba(22,61,46,.05)!important}
+#supervisorNav.supervisor-nav:before{color:#81948a!important;border-bottom:1px solid var(--mm-line)!important}
+#supervisorNav.supervisor-nav button{color:#40594e!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#supervisorNav.supervisor-nav button:before{background:#edf4ef!important;color:var(--mm-green)!important}
+#supervisorNav.supervisor-nav button:hover{background:#f1f7f3!important;color:var(--mm-green-dark)!important}
+#supervisorNav.supervisor-nav button.active{background:var(--mm-green-soft)!important;color:var(--mm-green-dark)!important;border-color:#cfe3d7!important;box-shadow:none!important}
+#supervisorNav.supervisor-nav button.active:before{background:#d4eade!important;color:var(--mm-green-dark)!important}
+#supervisorView>.supervisor-shell>section.tab{background:transparent!important}
+#supervisorView section.tab:not(#trabajos){background:transparent!important;border-color:transparent!important}
+#supervisorView section.tab:not(#trabajos)>h2{background:#fff!important;color:var(--mm-ink)!important;text-shadow:none!important;border:1px solid var(--mm-line)!important;border-radius:10px!important;box-shadow:0 2px 8px rgba(22,61,46,.04)!important}
+#supervisorView section.tab:not(#trabajos)>h2:before{background:var(--mm-green)!important}
+#supervisorView section.tab:not(#trabajos) .panel,#supervisorView section.tab:not(#trabajos) .metric,#tecnicoView>.panel,#tecnicoView .panel{background:var(--mm-surface)!important;border-color:var(--mm-line)!important;color:var(--mm-ink)!important;box-shadow:var(--mm-shadow)!important}
+#supervisorView section.tab:not(#trabajos) h3,#tecnicoView h2{color:var(--mm-ink)!important}
+#supervisorView section.tab:not(#trabajos) button:not(.secondary):not(.danger),#tecnicoView button:not(.secondary):not(.danger){background:var(--mm-green)!important;color:#fff!important;box-shadow:none!important}
+#supervisorView section.tab:not(#trabajos) button:not(.secondary):not(.danger):hover,#tecnicoView button:not(.secondary):not(.danger):hover{background:var(--mm-green-dark)!important}
+#supervisorView section.tab:not(#trabajos) button.secondary,#tecnicoView button.secondary{background:#edf3ef!important;color:#355548!important;border:1px solid var(--mm-line)!important}
+#supervisorView section.tab:not(#trabajos) input,#supervisorView section.tab:not(#trabajos) select,#supervisorView section.tab:not(#trabajos) textarea,#tecnicoView input,#tecnicoView select,#tecnicoView textarea{background:#fff!important;color:#203b30!important;border-color:#d3e1d8!important}
+#supervisorView section.tab:not(#trabajos) .table-wrap{background:#fff!important;border-color:var(--mm-line)!important;box-shadow:none!important}
+#supervisorView section.tab:not(#trabajos) .table-wrap th{background:#edf4ef!important;color:#355548!important}
+#supervisorView section.tab:not(#trabajos) .table-wrap td{color:#30483d!important}
+#supervisorView section.tab:not(#trabajos) .table-wrap tbody tr:nth-child(even){background:#f8fbf9!important}
+#supervisorView section.tab:not(#trabajos) .table-wrap tbody tr:hover{background:#edf6f0!important}
+#supervisorView section.tab:not(#trabajos) .note,#tecnicoView .note{background:#f1f7f3!important;border-color:#dcebe1!important;border-left-color:var(--mm-green)!important;color:#496257!important}
+#tecnicoView .tech-module-nav{background:#edf4ef!important;border-color:var(--mm-line)!important}
+#tecnicoView .tech-module-nav button.active{background:var(--mm-green)!important;color:#fff!important;border-color:var(--mm-green)!important}
+body.mm-dark{--mm-bg:#111a17;--mm-surface:#1b2822;--mm-surface-2:#17221d;--mm-ink:#e5efe9;--mm-muted:#a3b6aa;--mm-line:#34473c;--mm-green:#53b88d;--mm-green-dark:#c1ead5;--mm-green-soft:#243c30;--mm-shadow:0 5px 18px rgba(0,0,0,.18);background:var(--mm-bg)!important;color:var(--mm-ink)!important;color-scheme:dark}
+body.mm-dark>header{background:#1b2822!important;color:#e5efe9!important;border-color:#34473c!important}
+body.mm-dark>header h1,body.mm-dark>header p,body.mm-dark .headright span{color:#e5efe9!important}
+body.mm-dark>header .brandline{border-color:#34473c!important}
+body.mm-dark #btnTemaMovilmax{background:#2a4034!important;color:#d2f2df!important;border-color:#42624f!important}
+body.mm-dark #supervisorView>.cards>.metric,body.mm-dark #supervisorView>.supervisor-shell{background:#1b2822!important;border-color:#34473c!important}
+body.mm-dark #supervisorNav.supervisor-nav{background:#17231d!important;border-color:#34473c!important}
+body.mm-dark #supervisorNav.supervisor-nav:before{color:#9eb8a8!important;border-color:#34473c!important}
+body.mm-dark #supervisorNav.supervisor-nav button{color:#c6d8cd!important}
+body.mm-dark #supervisorNav.supervisor-nav button:before{background:#263a2f!important;color:#76d0a6!important}
+body.mm-dark #supervisorNav.supervisor-nav button:hover{background:#263a2f!important;color:#fff!important}
+body.mm-dark #supervisorNav.supervisor-nav button.active{background:#294536!important;color:#d7f5e4!important;border-color:#426c54!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos)>h2{background:#1b2822!important;color:#e5efe9!important;border-color:#34473c!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .panel,body.mm-dark #supervisorView section.tab:not(#trabajos) .metric,body.mm-dark #tecnicoView>.panel,body.mm-dark #tecnicoView .panel{background:#1b2822!important;color:#e5efe9!important;border-color:#34473c!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) h3,body.mm-dark #tecnicoView h2,body.mm-dark #supervisorView section.tab:not(#trabajos) td{color:#d8e7de!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) button.secondary,body.mm-dark #tecnicoView button.secondary{background:#293a31!important;color:#d6e8dc!important;border-color:#40564a!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) input,body.mm-dark #supervisorView section.tab:not(#trabajos) select,body.mm-dark #supervisorView section.tab:not(#trabajos) textarea,body.mm-dark #tecnicoView input,body.mm-dark #tecnicoView select,body.mm-dark #tecnicoView textarea{background:#15211b!important;color:#e5efe9!important;border-color:#40564a!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .table-wrap{background:#1b2822!important;border-color:#34473c!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .table-wrap th{background:#293a31!important;color:#d8e7de!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .table-wrap tbody tr:nth-child(even){background:#202e26!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .table-wrap tbody tr:hover{background:#2a4034!important}
+body.mm-dark #supervisorView section.tab:not(#trabajos) .note,body.mm-dark #tecnicoView .note{background:#22372b!important;border-color:#344f3e!important;color:#c6d8cd!important}
+body.mm-dark #tecnicoView .tech-module-nav{background:#17251d!important;border-color:#34473c!important}
+body.mm-dark #tecnicoView .tech-module-nav button{background:#24352b!important;color:#d5e6db!important;border-color:#40564a!important}
+body.mm-dark #tecnicoView .tech-module-nav button.active{background:#28734f!important;color:#fff!important}
+body.mm-dark #supervisorView>.cards>.metric span{color:#a3b6aa!important}
+body.mm-dark #supervisorView>.cards>.metric strong{color:#e5efe9!important}
+@media(max-width:700px){body>header{flex-wrap:wrap!important}#btnTemaMovilmax{margin-left:0!important}}
+</style>
 </head>
 <body>
-<header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
+<header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
 <div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p></div></div>
 <main id="appView" class="hidden">
@@ -1665,4 +1734,21 @@ async function rechazarCompensacion(id){const motivo=prompt('Motivo del rechazo:
 async function reactivarCompensacion(id){if(!confirm('¿Reactivar esta compensación para volver a revisarla?'))return;try{const r=await sb.from('compensaciones').update({estado:'pendiente_aprobacion',aprobado_por_uid:null,aprobado_at:null,updated_at:new Date().toISOString()}).eq('id',id).eq('estado','rechazada');if(r.error)throw r.error;await cargarCompensaciones()}catch(e){msg('compMsg','No se pudo reactivar: '+e.message,true)}}
 function renderCompensaciones(){const total=compensacionesCache.length,pending=compensacionesCache.filter(x=>x.estado==='pendiente_aprobacion').length,approved=compensacionesCache.filter(x=>['aprobada','pagada'].includes(x.estado)).length,sum=detallesCompensacionCache.reduce((a,x)=>a+Number(x.monto||0),0);$('compKpiTotal').textContent=total;$('compKpiPendientes').textContent=pending;$('compKpiAprobadas').textContent=approved;$('compKpiMonto').textContent=dineroComp(sum);$('compLista').innerHTML=compensacionesCache.map(c=>{const ds=detallesCompensacionCache.filter(d=>d.compensacion_id===c.id);const actions=c.estado==='pendiente_aprobacion'?'<button class="small success" onclick="aprobarCompensacion(\''+c.id+'\')">Aprobar</button><button class="small danger" onclick="rechazarCompensacion(\''+c.id+'\')">Rechazar</button>':c.estado==='rechazada'?'<button class="small secondary" onclick="reactivarCompensacion(\''+c.id+'\')">Reactivar</button>':'';return '<div class="comp-row"><div class="comp-row-top"><div><strong>'+esc(c.ticket_codigo)+' · '+esc(c.cliente||'Sin cliente')+'</strong><small>'+c.dias_calendario+' día(s) · '+dineroComp(c.tarifa_unitaria)+' por técnico · '+ds.length+' técnico(s)</small><small>Inicio: '+fechaLocalComp(c.inicio_real_at)+' · Fin: '+fechaLocalComp(c.fin_real_at)+'</small></div><span class="comp-status '+c.estado+'">'+estadoComp(c.estado)+'</span></div><div class="comp-muted">'+ds.map(d=>esc(d.tecnico_nombre)+' ('+dineroComp(d.monto)+')').join(' · ')+'</div><div class="comp-actions">'+actions+'</div></div>'}).join('')||'<p class="note">No hay compensaciones en el periodo seleccionado.</p>';const rows=[];for(const c of compensacionesCache){for(const d of detallesCompensacionCache.filter(x=>x.compensacion_id===c.id)){rows.push('<tr><td><b>'+esc(c.ticket_codigo)+'</b></td><td>'+esc(c.cliente||'')+'</td><td>'+fechaLocalComp(c.inicio_real_at)+'</td><td>'+fechaLocalComp(c.fin_real_at)+'</td><td>'+c.dias_calendario+'</td><td>'+esc(d.tecnico_nombre)+'</td><td><b>'+dineroComp(d.monto)+'</b></td><td>'+estadoComp(c.estado)+'</td><td>'+(c.estado==='pendiente_aprobacion'?'<button class="small success" onclick="aprobarCompensacion(\''+c.id+'\')">Aprobar</button>':'—')+'</td></tr>')}}$('compDetalleTabla').innerHTML=rows.join('')||'<tr><td colspan="9">Sin registros en el periodo seleccionado.</td></tr>'}
 async function exportarCompensacionesExcel(){try{if(!compensacionesCache.length)return msg('compMsg','No hay registros para exportar en el periodo.',true);const wb=new ExcelJS.Workbook();const d=wb.addWorksheet('Detalle por instalación');d.addRow(['MOVILMAX · COMPENSACIONES POR INSTALACIÓN']);d.addRow(['Periodo',$('compDesde').value+' al '+$('compHasta').value]);d.addRow(['Ticket','Cliente','Tipo','Inicio real','Fin real','Días calendario','Técnico','Bonificación individual','Estado','Observación']);const resumen={};for(const c of compensacionesCache){for(const x of detallesCompensacionCache.filter(z=>z.compensacion_id===c.id)){d.addRow([c.ticket_codigo,c.cliente||'',c.tipo,fechaLocalComp(c.inicio_real_at),fechaLocalComp(c.fin_real_at),c.dias_calendario,x.tecnico_nombre,Number(x.monto),estadoComp(c.estado),c.observacion||'']);const k=x.tecnico_id+'|'+x.tecnico_nombre;resumen[k]??={tecnico:x.tecnico_nombre,instalaciones:0,monto:0,pendiente:0,aprobada:0};resumen[k].instalaciones++;resumen[k].monto+=Number(x.monto);if(c.estado==='pendiente_aprobacion')resumen[k].pendiente+=Number(x.monto);if(['aprobada','pagada'].includes(c.estado))resumen[k].aprobada+=Number(x.monto)}}const r=wb.addWorksheet('Resumen por técnico');r.addRow(['MOVILMAX · RESUMEN DE BONIFICACIONES']);r.addRow(['Periodo',$('compDesde').value+' al '+$('compHasta').value]);r.addRow(['Técnico','Instalaciones','Total generado','Pendiente aprobación','Aprobado / pagado']);Object.values(resumen).sort((a,b)=>a.tecnico.localeCompare(b.tecnico)).forEach(x=>r.addRow([x.tecnico,x.instalaciones,x.monto,x.pendiente,x.aprobada]));for(const ws of [d,r]){ws.getRow(1).font={bold:true,size:14,color:{argb:'FFFFFFFF'}};ws.getRow(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF001F3F'}};ws.getRow(2).font={italic:true,color:{argb:'FF64748B'}};ws.getRow(3).font={bold:true,color:{argb:'FFFFFFFF'}};ws.getRow(3).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0074D9'}};ws.getRow(3).alignment={vertical:'middle',horizontal:'center',wrapText:true};ws.views=[{state:'frozen',ySplit:3}];ws.eachRow((row,n)=>{if(n>=3)row.eachCell(cell=>{cell.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}};if(n>3)cell.alignment={vertical:'middle',wrapText:true}})});ws.columns=ws===d?[{width:18},{width:28},{width:18},{width:23},{width:23},{width:16},{width:28},{width:22},{width:22},{width:40}]:[{width:30},{width:16},{width:20},{width:22},{width:22}];ws.autoFilter={from:{row:3,column:1},to:{row:3,column:ws.columnCount}}}const buf=await wb.xlsx.writeBuffer();downloadBlob(buf,'MOVILMAX_Compensaciones_'+$('compDesde').value+'_al_'+$('compHasta').value+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');msg('compMsg','Excel generado con detalle por instalación y resumen por técnico.')}catch(e){msg('compMsg','No se pudo generar el Excel: '+e.message,true)}}
-</script></body></html>
+</script>
+<script id="movilmax-theme-controller">
+(function(){
+  function applyTheme(theme){
+    document.body.classList.toggle('mm-dark',theme==='dark');
+    var b=document.getElementById('btnTemaMovilmax');
+    if(b){b.textContent=theme==='dark'?'🌙 Oscuro':'☀️ Claro';b.setAttribute('aria-pressed',theme==='dark'?'true':'false');}
+    try{localStorage.setItem('movilmax_theme',theme);}catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var saved='light';try{saved=localStorage.getItem('movilmax_theme')||'light';}catch(e){}
+    applyTheme(saved);
+    var b=document.getElementById('btnTemaMovilmax');
+    if(b)b.addEventListener('click',function(){applyTheme(document.body.classList.contains('mm-dark')?'light':'dark');});
+  });
+})();
+</script>
+</body></html>
