@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<title>MOVILMAX | Calendario público</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--cyan:#36b9d8;--bg:#f3f6fa;--ink:#1c2e40;--muted:#64788b;--line:#e1e9f0;--green:#19a974;--red:#e05252}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(112deg,#10243a,#1769aa);color:#fff;padding:20px clamp(16px,4vw,54px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(19px,3vw,27px)}header p{margin:4px 0 0;color:#d6e7f4;font-size:12px}
+main{max-width:1450px;margin:22px auto;padding:0 16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #10243a0a}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar strong{flex:1;text-align:center;font-size:19px;color:#1c4568}
+button,input{font:inherit;border-radius:8px}button{border:0;background:var(--blue);color:#fff;padding:10px 13px;font-size:12px;font-weight:750;cursor:pointer}button.secondary{background:#eaf1f7;color:#294b68}
+.statusline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:10px}.dot{width:8px;height:8px;border-radius:50%;background:#d69e2e}.dot.live{background:var(--green);box-shadow:0 0 0 3px #19a97420}
+.legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:750;background:#edf2f7;color:#52677b}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dayhead{text-align:center;color:#65788a;font-size:10px;font-weight:800;text-transform:uppercase;padding:8px 2px}
+.day{min-height:126px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;min-width:0}
+.day.other{background:#f8fafc;opacity:.58}.day.today{border:2px solid var(--cyan);padding:6px}
+.daynum{font-size:12px;font-weight:850;color:#40586d;margin-bottom:6px;display:flex;justify-content:space-between}
+.event{border-left:3px solid var(--blue);background:#edf5fb;border-radius:6px;padding:6px;margin:4px 0;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.event.en_ejecucion{border-color:#1769aa;background:#e5f1fb}.event.cerrado{border-color:var(--green);background:#e5f6ef}.event.pendiente_cierre{border-color:#d69e2e;background:#fff5df}.event.observado{border-color:var(--red);background:#fff0f0}.event.pausado{border-color:#64788b;background:#edf0f3}
+.event b{display:block;color:#193d5b;font-size:10px}.event small{display:block;color:#5d7184;font-size:9px;margin-top:2px}.event .progress{height:4px;border-radius:5px;background:#dce5ed;overflow:hidden;margin-top:5px}.event .progress span{display:block;height:100%;background:var(--blue)}
+.empty{color:#718295;font-size:11px;text-align:center;padding:30px 10px}
+.note{color:#64788b;font-size:11px;line-height:1.5;margin:0}
+@media(max-width:760px){main{padding:0 9px;margin:12px auto}.panel{padding:10px}.calendar{gap:3px}.day{min-height:104px;padding:4px}.day.today{padding:3px}.dayhead{font-size:9px;padding:5px 0}.event{padding:4px;margin:3px 0;font-size:9px}.event b{font-size:9px}.event small{font-size:8px}.daynum{font-size:10px}}
+@media(max-width:460px){.calendar{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:84px;padding:3px}.event{padding:3px;border-left-width:2px}.event small{display:none}.toolbar strong{order:-1;flex:1 1 100%;font-size:17px}.toolbar button{flex:1}}
+</style>
+</head>
+<body>
+<header><div><h1>MOVILMAX · Calendario de trabajos</h1><p>Vista pública de consulta · Actualización automática</p></div></header>
+<main>
+ <section class="panel">
+  <div class="toolbar">
+   <button class="secondary" id="prev">← Anterior</button>
+   <strong id="monthTitle">Cargando calendario…</strong>
+   <button class="secondary" id="next">Siguiente →</button>
+   <button id="today">Hoy</button>
+  </div>
+  <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con el calendario…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
+  <div class="legend"><span class="chip">Azul · En proceso</span><span class="chip">Verde · Cerrado</span><span class="chip">Ámbar · Por cerrar</span><span class="chip">Rojo · Observado</span></div>
+ </section>
+ <section class="panel">
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="empty" id="emptyState" hidden>No hay trabajos programados en este mes.</div>
+ </section>
+ <section class="panel"><p class="note">Este calendario es de solo lectura. Muestra código, tipo de trabajo, fecha, horario, prioridad, estado y avance. No publica nombres de técnicos, clientes, direcciones, observaciones, evidencias ni información de asistencia o pagos. Cualquier persona que reciba este enlace podrá consultar esta información.</p></section>
+</main>
+<script>
+const SUPABASE_URL='https://wvxcrurezyslcpnorzgq.supabase.co';
+const SUPABASE_KEY='sb_publishable_U8UQCvwUtv2901riCG5VCQ_k6ZbhR8Z';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let current=new Date();current=new Date(current.getFullYear(),current.getMonth(),1,12);
+let rows=[];
+const stateLabel={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'En ejecución',pausado:'Pausado',pendiente_cierre:'Pendiente de cierre',observado:'Observado',cerrado:'Cerrado'};
+const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function render(){
+ const year=current.getFullYear(),month=current.getMonth();
+ $('monthTitle').textContent=current.toLocaleDateString('es-PE',{month:'long',year:'numeric'});
+ const first=new Date(year,month,1,12),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset,12);
+ const grid=$('calendarGrid');let html=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>'<div class="dayhead">'+x+'</div>').join('');
+ let count=0;
+ for(let i=0;i<42;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const iso=fmtDate(d),items=rows.filter(x=>x.fecha_programada===iso);
+  if(d.getMonth()===month)count+=items.length;
+  html+='<div class="day '+(d.getMonth()!==month?'other ':'')+(iso===fmtDate(new Date())?'today':'')+'"><div class="daynum"><span>'+d.getDate()+'</span>'+(items.length?'<span>'+items.length+'</span>':'')+'</div>'+
+   items.map(x=>'<div class="event '+esc(x.estado)+'"><b>'+esc(x.hora_inicio_programada?String(x.hora_inicio_programada).slice(0,5):'Sin hora')+' · '+esc(x.codigo)+'</b>'+esc(x.tipo)+'<small>'+esc(stateLabel[x.estado]||x.estado)+' · '+esc(x.prioridad||'Normal')+'</small><div class="progress"><span style="width:'+Math.max(0,Math.min(100,Number(x.porcentaje_avance)||0))+'%"></span></div></div>').join('')+'</div>';
+ }
+ grid.innerHTML=html;$('emptyState').hidden=count!==0;
+}
+async function load(){
+ $('liveStatus').textContent='Actualizando…';
+ const from=new Date(current.getFullYear(),current.getMonth()-1,1,12);from.setDate(from.getDate()-45);
+ const to=new Date(current.getFullYear(),current.getMonth()+2,0,12);
+ const {data,error}=await sb.from('calendario_publico').select('trabajo_id,codigo,tipo,fecha_programada,hora_inicio_programada,hora_fin_programada,prioridad,estado,porcentaje_avance').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(1000);
+ if(error){$('liveStatus').textContent='No se pudo cargar el calendario: '+error.message;$('liveDot').classList.remove('live');return;}
+ rows=data||[];render();$('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('liveStatus').textContent='Conectado · Los cambios se reflejan automáticamente';$('liveDot').classList.add('live');
+}
+$('prev').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()-1,1,12);load()});
+$('next').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()+1,1,12);load()});
+$('today').addEventListener('click',()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),1,12);load()});
+sb.channel('calendario-publico-en-vivo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe(status=>{
+ if(status==='SUBSCRIBED'){$('liveStatus').textContent='En vivo · Cambios sincronizados';$('liveDot').classList.add('live');}
+ else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){$('liveStatus').textContent='Conexión en tiempo real interrumpida; actualiza la página.';$('liveDot').classList.remove('live');}
+});
+load();
+</script>
+</body>
+</html>
