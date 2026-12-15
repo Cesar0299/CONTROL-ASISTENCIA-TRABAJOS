@@ -1137,25 +1137,29 @@ async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if
 async function mostrarApp(session){
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
  if(profileError||!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
- perfilActual=profile;rolActual=profile.rol;$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');$('userBar').hidden=true;$('userEmail').textContent=profile.usuario||session.user.email;msg('loginMsg','Acceso validado. Preparando el sistema…');
+ perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;
  if(rolActual==='supervisor'){
   $('supervisorView').classList.remove('hidden');$('tecnicoView').classList.add('hidden');
-  await cargarTecnicos();$('calDesde').value=fechaHoy().slice(0,8)+'01';$('calHasta').value=fechaHoy();let eventoInstalacionPendiente=null;
-
-
-
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();eventoInstalacionPendiente=e;$('btnInstalar').textContent='＋ Instalar aplicación';});
-window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
-$('fecha').value=fechaHoy();$('desde').value=fechaHoy().slice(0,8)+'01';$('hasta').value=fechaHoy();$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('heDiaRevision').value=fechaHoy();$('heDesde').value='';$('heHasta').value='';$('heFiltro').value='';$('gDesde').value=fechaHoy().slice(0,8)+'01';$('gHasta').value=fechaHoy();$('gMes').value=fechaHoy().slice(0,7);$('gFechaControl').value=fechaHoy();restaurarCamposBorrador();await cargarDia();await cargarTrabajos();
+  $('calDesde').value=fechaHoy().slice(0,8)+'01';$('calHasta').value=fechaHoy();let eventoInstalacionPendiente=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();eventoInstalacionPendiente=e;$('btnInstalar').textContent='＋ Instalar aplicación';});
+  window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
+  $('fecha').value=fechaHoy();$('desde').value=fechaHoy().slice(0,8)+'01';$('hasta').value=fechaHoy();$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('heDiaRevision').value=fechaHoy();$('heDesde').value='';$('heHasta').value='';$('heFiltro').value='';$('gDesde').value=fechaHoy().slice(0,8)+'01';$('gHasta').value=fechaHoy();$('gMes').value=fechaHoy().slice(0,7);$('gFechaControl').value=fechaHoy();restaurarCamposBorrador();
  } else if(rolActual==='tecnico'){
   $('supervisorView').classList.add('hidden');$('tecnicoView').classList.remove('hidden');
   const {data:t,error:te}=await sb.from('tecnicos').select('*').eq('id',profile.tecnico_id).single();if(te||!t){await sb.auth.signOut();return msg('loginMsg','No se pudo cargar tu ficha de técnico.',true)}tecnicoActual=t;$('techWelcome').textContent='Hola, '+t.nombre;
   $('techGuardiaFecha').value=fechaHoy();$('techSolicitudDesde').value=fechaHoy();$('techSolicitudHasta').value=fechaHoy();
   if(profile.debe_cambiar_clave){$('tecnicoView').classList.add('hidden');$('techCambiarClave').classList.remove('hidden')}else{$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');}
-  await cargarVistaTecnico();if(!profile.debe_cambiar_clave){await cargarTrabajos();}
  } else {await sb.auth.signOut();return msg('loginMsg','Rol de usuario no reconocido.',true)}
  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userBar').hidden=false;
+ if(rolActual==='supervisor'){
+  try{await cargarTecnicos();}catch(e){console.error('Error cargando técnicos:',e);alert('No se pudieron cargar los técnicos: '+(e.message||e));}
+  try{await cargarDia();}catch(e){console.error('Error cargando asistencia:',e);msg('mensaje','No se pudo cargar la asistencia: '+(e.message||e),true);}
+  try{await cargarTrabajos();}catch(e){console.error('Error cargando trabajos:',e);const el=$('trabajoPlanificador');if(el)el.innerHTML='<p class="note">No se pudieron cargar los trabajos. Usa Actualizar para volver a intentar.</p>';}
+ }else if(!profile.debe_cambiar_clave){
+  try{await cargarVistaTecnico();}catch(e){console.error('Error cargando vista del técnico:',e);}
+  try{await cargarTrabajos();}catch(e){console.error('Error cargando trabajos:',e);}
+ }
 }
 async function cargarTecnicos(){let {data,error}=await sb.from('tecnicos').select('*').eq('activo',true).order('nombre');if(error){alert('No se pudieron cargar los técnicos: '+error.message);return}tecnicos=data||[];if(!tecnicos.length){alert('No hay técnicos activos en la tabla tecnicos de Supabase. Verifica que ejecutaste el SQL inicial.');return}const opts='<option value="">Todos</option>'+tecnicos.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');['filtroHist','filtroResumen','heFiltro'].forEach(id=>$(id).innerHTML=opts);$('heTecnico').innerHTML=tecnicos.filter(t=>t.habilita_horas_extra!==false).map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');$('incTecnico').innerHTML='<option value="">Seleccionar técnico</option>'+tecnicos.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');$('incFiltro').innerHTML='<option value="">Todos los técnicos</option>'+tecnicos.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');$('incFecha').value=fechaHoy();$('incDesde').value=$('repDesde').value||'';$('incHasta').value=$('repHasta').value||'';actualizarDuracionIncidencia();$('gTecnico').innerHTML=tecnicos.filter(t=>t.habilita_guardias!==false).map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');$('mTotal').textContent=tecnicos.length;renderPersonal();if(typeof cargarPersonalAdministrativo==='function')await cargarPersonalAdministrativo()}
 
