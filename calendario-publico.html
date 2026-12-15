@@ -45,7 +45,7 @@ button.secondary{background:#fff;color:#292929}
 .event .progress span{display:block;height:100%;background:#c47b16}
 .event.cerrado .progress span{background:#238653}.event.pendiente_cierre .progress span{background:#d97706}.event.observado .progress span{background:#c74440}
 .empty{color:#777;font-size:11px;text-align:center;padding:30px 10px}
-.note{color:#777;font-size:11px;line-height:1.5;margin:0}
+.note{color:#777;font-size:11px;line-height:1.5;margin:0}.event{cursor:pointer}.event:hover{border-color:#d97706}.detail-overlay{position:fixed;inset:0;background:#171717a8;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:3vh 12px;overflow:auto}.detail-overlay.open{display:flex}.detail-card{width:min(900px,100%);background:#fff;border-radius:14px;padding:20px;box-shadow:0 18px 60px #0004}.detail-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.detail-head h2{font-size:20px;margin:0 0 4px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-field{border:1px solid #e7e3dc;border-radius:9px;padding:10px;min-width:0}.detail-field.wide{grid-column:1/-1}.detail-field label{display:block;font-size:10px;color:#777;font-weight:700;text-transform:uppercase;margin-bottom:4px}.detail-field div{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.detail-section{margin-top:18px}.detail-section h3{font-size:14px;margin:0 0 8px}.detail-list{margin:0;padding-left:20px;font-size:12px}.detail-list li{margin:5px 0}.detail-progress{height:9px;background:#eee9e1;border-radius:20px;overflow:hidden;margin-top:7px}.detail-progress span{display:block;height:100%;background:#d97706}.detail-loading{padding:24px;text-align:center;color:#666}@media(max-width:560px){.detail-card{padding:14px}.detail-grid{grid-template-columns:1fr}.detail-field.wide{grid-column:auto}.detail-head h2{font-size:17px}}
 @media(max-width:760px){body{padding:10px}header{padding:13px;border-radius:12px;gap:10px}header img{width:130px}.panel{padding:10px}.calendar{gap:4px}.day{min-height:112px;padding:5px}.day.today{padding:4px}.dayhead{font-size:9px;padding:5px 0}.event{padding:4px;margin:3px 0;font-size:9px}.event b{font-size:9px}.event small{font-size:8px}.daynum{font-size:10px}}
 @media(max-width:460px){header img{width:105px}header h1{font-size:16px}.calendar{gap:3px}.day{min-height:86px;padding:3px}.event{padding:3px;border-left-width:3px}.event small{display:none}.toolbar strong{order:-1;flex:1 1 100%;font-size:17px}.toolbar button{flex:1}}
 </style>
@@ -68,8 +68,9 @@ button.secondary{background:#fff;color:#292929}
   <div class="calendar" id="calendarGrid"></div>
   <div class="empty" id="emptyState" hidden>No hay trabajos programados en este mes.</div>
  </section>
- <section class="panel"><p class="note">Este calendario es de solo lectura. Muestra código, tipo de trabajo, fecha, horario, prioridad, estado y avance. No publica nombres de técnicos, clientes, direcciones, observaciones, evidencias ni información de asistencia o pagos. Cualquier persona que reciba este enlace podrá consultar esta información.</p></section>
+ <section class="panel"><p class="note">Calendario de consulta de trabajos MOVILMAX. Selecciona cualquier trabajo para ver su ficha completa y los técnicos asignados. La vista pública es de solo lectura.</p></section>
 </main>
+<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this)cerrarDetallePublico()"><div class="detail-card"><div id="detailContent" class="detail-loading">Cargando detalle del trabajo…</div></div></div>
 <script>
 const SUPABASE_URL='https://wvxcrurezyslcpnorzgq.supabase.co';
 const SUPABASE_KEY='sb_publishable_U8UQCvwUtv2901riCG5VCQ_k6ZbhR8Z';
@@ -91,10 +92,25 @@ function render(){
   const d=new Date(start);d.setDate(start.getDate()+i);const iso=fmtDate(d),items=rows.filter(x=>x.fecha_programada===iso);
   if(d.getMonth()===month)count+=items.length;
   html+='<div class="day '+(d.getMonth()!==month?'other ':'')+(iso===fmtDate(new Date())?'today':'')+'"><div class="daynum"><span>'+d.getDate()+'</span>'+(items.length?'<span>'+items.length+'</span>':'')+'</div>'+
-   items.map(x=>'<div class="event '+esc(x.estado)+'"><b>'+esc(x.hora_inicio_programada?String(x.hora_inicio_programada).slice(0,5):'Sin hora')+' · '+esc(x.codigo)+'</b>'+esc(x.tipo)+'<small>'+esc(stateLabel[x.estado]||x.estado)+' · '+esc(x.prioridad||'Normal')+'</small><div class="progress"><span style="width:'+Math.max(0,Math.min(100,Number(x.porcentaje_avance)||0))+'%"></span></div></div>').join('')+'</div>';
+   items.map(x=>'<button type="button" class="event '+esc(x.estado)+'" style="width:100%;text-align:left" onclick="verDetallePublico(\''+x.trabajo_id+'\')"><b>'+esc(x.hora_inicio_programada?String(x.hora_inicio_programada).slice(0,5):'Sin hora')+' · '+esc(x.codigo)+'</b>'+esc(x.tipo)+'<small>'+esc(stateLabel[x.estado]||x.estado)+' · '+esc(x.prioridad||'Normal')+'</small><div class="progress"><span style="width:'+Math.max(0,Math.min(100,Number(x.porcentaje_avance)||0))+'%"></span></div></button>').join('')+'</div>';
  }
  grid.innerHTML=html;$('emptyState').hidden=count!==0;
 }
+function cerrarDetallePublico(){ $('detailOverlay').classList.remove('open'); document.body.style.overflow=''; }
+function fmtStamp(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'});}
+async function verDetallePublico(id){
+ const overlay=$('detailOverlay'),content=$('detailContent');overlay.classList.add('open');document.body.style.overflow='hidden';content.innerHTML='<div class="detail-loading">Cargando ficha completa…</div>';
+ try{
+  const [jr,tr,sr]=await Promise.all([sb.from('calendario_publico_detalle').select('*').eq('trabajo_id',id).single(),sb.from('calendario_publico_tecnicos').select('*').eq('trabajo_id',id).order('es_responsable',{ascending:false}),sb.from('calendario_publico_etapas').select('*').eq('trabajo_id',id).order('orden')]);
+  if(jr.error)throw jr.error;if(tr.error)throw tr.error;if(sr.error)throw sr.error;
+  const t=jr.data,team=tr.data||[],stages=sr.data||[],tm=v=>v?String(v).slice(0,5):'Por definir';
+  const field=(label,value,wide)=>'<div class="detail-field'+(wide?' wide':'')+'"><label>'+label+'</label><div>'+esc(value||'—')+'</div></div>';
+  const techHtml=team.length?team.map(x=>'<li>'+esc(x.tecnico_nombre)+(x.es_responsable?' <b>· Responsable</b>':'')+'</li>').join(''):'<li>Sin técnicos asignados</li>';
+  const stageHtml=stages.length?stages.map(x=>'<li><b>'+esc(x.orden)+'. '+esc(x.nombre)+'</b> · '+esc((x.estado||'pendiente').replaceAll('_',' '))+(x.iniciada_at?' · Inicio: '+esc(fmtStamp(x.iniciada_at)):'')+(x.finalizada_at?' · Fin: '+esc(fmtStamp(x.finalizada_at)):'')+'</li>').join(''):'<li>Sin etapas configuradas</li>';
+  content.innerHTML='<div class="detail-head"><div><h2>'+esc(t.codigo)+' · '+esc(t.cliente||'Sin cliente')+'</h2><div class="detail-sub">'+esc(t.tipo||'Trabajo')+' · '+esc(stateLabel[t.estado]||t.estado||'')+'</div></div><button class="secondary" type="button" onclick="cerrarDetallePublico()">Cerrar ✕</button></div><div class="detail-grid">'+field('Fecha programada',t.fecha_programada)+field('Horario',tm(t.hora_inicio_programada)+' – '+tm(t.hora_fin_programada))+field('Prioridad',t.prioridad)+field('Avance',String(Number(t.porcentaje_avance)||0)+'%')+field('Nodo / zona',t.ubicacion)+field('Dirección',t.direccion)+field('Descripción / indicaciones',t.detalle,true)+field('Observación pendiente',t.observacion_pendiente,true)+field('Observación de cierre',t.observacion_cierre,true)+field('Aceptado',fmtStamp(t.aceptado_at))+field('Inicio',fmtStamp(t.iniciado_at))+field('Finalizado por técnico',fmtStamp(t.finalizado_tecnico_at))+field('Cerrado',fmtStamp(t.cerrado_at))+'</div><div class="detail-field wide" style="margin-top:12px"><label>Avance del trabajo</label><div>'+String(Number(t.porcentaje_avance)||0)+'%</div><div class="detail-progress"><span style="width:'+Math.max(0,Math.min(100,Number(t.porcentaje_avance)||0))+'%"></span></div></div><section class="detail-section"><h3>Técnicos asignados ('+team.length+')</h3><ul class="detail-list">'+techHtml+'</ul></section><section class="detail-section"><h3>Etapas del trabajo</h3><ul class="detail-list">'+stageHtml+'</ul></section><div class="detail-sub" style="margin-top:18px">Última actualización: '+esc(fmtStamp(t.updated_at))+'</div>';
+ }catch(e){content.innerHTML='<div class="detail-head"><h2>No se pudo cargar el detalle</h2><button class="secondary" onclick="cerrarDetallePublico()">Cerrar ✕</button></div><p class="note">'+esc(e.message||String(e))+'</p>';}
+}
+
 async function load(){
  const seq=++loadSequence;
  $('liveStatus').textContent='Consultando los trabajos programados…';
