@@ -843,6 +843,46 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 @media(max-width:700px){#compensaciones .reparto-cols,#compensaciones .reparto-accum-grid{grid-template-columns:1fr}#compensaciones .reparto-preview{grid-template-columns:repeat(2,minmax(0,1fr))}#compensaciones .reparto-form-grid{grid-template-columns:1fr}#compensaciones .reparto-wide{grid-column:auto}}
 @media(max-width:460px){#compensaciones .reparto-admin-row{grid-template-columns:1fr auto}#compensaciones .reparto-admin-row label{grid-column:1/-1}#compensaciones .reparto-tech-select{grid-template-columns:1fr}}
 </style>
+
+<style id="movilmax-calendario-ancho-v30">
+/* Calendario de Seguimiento: aprovechar el ancho real de la pantalla */
+@media (min-width: 901px) {
+  body:has(#supervisorView) main,
+  main { max-width: none !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; padding-left: 14px !important; padding-right: 14px !important; }
+  #supervisorView { width: 100% !important; max-width: none !important; }
+  #supervisorView > .supervisor-shell {
+    width: 100% !important; max-width: none !important;
+    grid-template-columns: 190px minmax(0,1fr) !important;
+    gap: 0 12px !important; padding: 10px !important;
+  }
+  #supervisorView > .supervisor-shell > section.tab#trabajos {
+    width: 100% !important; min-width: 0 !important; max-width: none !important;
+  }
+  #trabajos .trabajo-planificador {
+    display: block !important; width: 100% !important; max-width: none !important;
+    min-width: 0 !important; overflow-x: auto !important; padding: 2px !important;
+  }
+  #trabajos .trabajo-month-grid {
+    width: max(100%, 1120px) !important; min-width: 1120px !important;
+    grid-template-columns: repeat(7, minmax(0,1fr)) !important;
+    gap: 9px !important;
+  }
+  #trabajos .trabajo-day-cell {
+    min-width: 0 !important; min-height: 190px !important;
+    padding: 10px !important;
+  }
+  #trabajos .trabajo-cal-item { font-size: 11px !important; padding: 7px 8px !important; }
+  #trabajos .trabajo-cal-item b { font-size: 11px !important; }
+  #trabajos .trabajo-cal-item span:not(.cal-item-time),
+  #trabajos .trabajo-cal-item small { font-size: 10px !important; }
+  #trabajos .trabajo-week-grid { grid-template-columns: repeat(7, minmax(145px,1fr)) !important; }
+}
+@media (min-width: 1500px) {
+  #supervisorView > .supervisor-shell { grid-template-columns: 205px minmax(0,1fr) !important; }
+  #trabajos .trabajo-month-grid { width: 100% !important; min-width: 0 !important; }
+}
+</style>
+
 </head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
