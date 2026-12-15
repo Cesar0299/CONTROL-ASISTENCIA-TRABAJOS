@@ -59,6 +59,7 @@ button.secondary{background:#fff;color:#292929}
    <strong id="monthTitle">Cargando calendario…</strong>
    <button class="secondary" id="next">Siguiente →</button>
    <button id="today">Hoy</button>
+   <button class="secondary" id="refresh">Actualizar</button>
   </div>
   <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con el calendario…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
   <div class="legend"><span class="chip process">En proceso</span><span class="chip closed">Cerrado</span><span class="chip pending">Por cerrar</span><span class="chip observed">Observado</span></div>
@@ -77,7 +78,8 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let current=new Date();current=new Date(current.getFullYear(),current.getMonth(),1,12);
 let rows=[];
-const stateLabel={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'En ejecución',pausado:'Pausado',pendiente_cierre:'Pendiente de cierre',observado:'Observado',cerrado:'Cerrado'};
+let loadSequence=0;
+const stateLabel={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'En ejecución',pausado:'Pausado',pendiente_cierre:'Pendiente de cierre',observado:'Observado',cerrado:'Cerrado',reprogramado:'Reprogramado'};
 const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function render(){
  const year=current.getFullYear(),month=current.getMonth();
@@ -94,21 +96,42 @@ function render(){
  grid.innerHTML=html;$('emptyState').hidden=count!==0;
 }
 async function load(){
- $('liveStatus').textContent='Actualizando…';
+ const seq=++loadSequence;
+ $('liveStatus').textContent='Consultando los trabajos programados…';
+ $('liveDot').classList.remove('live');
  const from=new Date(current.getFullYear(),current.getMonth()-1,1,12);from.setDate(from.getDate()-45);
  const to=new Date(current.getFullYear(),current.getMonth()+2,0,12);
- const {data,error}=await sb.from('calendario_publico').select('trabajo_id,codigo,tipo,fecha_programada,hora_inicio_programada,hora_fin_programada,prioridad,estado,porcentaje_avance').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(1000);
- if(error){$('liveStatus').textContent='No se pudo cargar el calendario: '+error.message;$('liveDot').classList.remove('live');return;}
- rows=data||[];render();$('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('liveStatus').textContent='Conectado · Los cambios se reflejan automáticamente';$('liveDot').classList.add('live');
+ try{
+  if(!window.supabase?.createClient)throw new Error('No se pudo cargar la librería de conexión. Recarga la página o inténtalo más tarde.');
+  const {data,error}=await sb.from('calendario_publico').select('trabajo_id,codigo,tipo,fecha_programada,hora_inicio_programada,hora_fin_programada,prioridad,estado,porcentaje_avance').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(1000);
+  if(error)throw error;
+  if(seq!==loadSequence)return;
+  rows=data||[];render();
+  $('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  $('liveStatus').textContent=rows.length?'Conectado · '+rows.length+' trabajo(s) cargado(s) · Sincronización automática':'Conectado · No hay trabajos programados en este periodo';
+  $('liveDot').classList.add('live');
+ }catch(error){
+  if(seq!==loadSequence)return;
+  console.error('Error al cargar calendario público:',error);
+  render();
+  $('liveStatus').textContent='No se pudo cargar: '+(error?.message||String(error));
+  $('lastUpdate').textContent='Puedes volver a intentar con «Actualizar».';
+  $('liveDot').classList.remove('live');
+ }
 }
-$('prev').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()-1,1,12);load()});
-$('next').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()+1,1,12);load()});
-$('today').addEventListener('click',()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),1,12);load()});
-sb.channel('calendario-publico-en-vivo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe(status=>{
- if(status==='SUBSCRIBED'){$('liveStatus').textContent='En vivo · Cambios sincronizados';$('liveDot').classList.add('live');}
- else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){$('liveStatus').textContent='Conexión en tiempo real interrumpida; actualiza la página.';$('liveDot').classList.remove('live');}
-});
+$('prev').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()-1,1,12);render();load()});
+$('next').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()+1,1,12);render();load()});
+$('today').addEventListener('click',()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),1,12);render();load()});
+$('refresh').addEventListener('click',()=>load());
+render();
 load();
+try{
+ sb.channel('calendario-publico-en-vivo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe(status=>{
+  if(status==='SUBSCRIBED'){$('liveStatus').textContent='En vivo · Cambios sincronizados';$('liveDot').classList.add('live');}
+  else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){$('liveStatus').textContent='Actualización en vivo no disponible; se seguirá consultando automáticamente.';$('liveDot').classList.remove('live');}
+ });
+}catch(realtimeError){console.warn('Realtime no disponible; se usará actualización periódica:',realtimeError)}
+setInterval(()=>load(),45000);
 </script>
 </body>
 </html>
