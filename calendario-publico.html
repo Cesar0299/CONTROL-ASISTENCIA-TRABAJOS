@@ -48,27 +48,37 @@ button.secondary{background:#fff;color:#292929}
 .note{color:#777;font-size:11px;line-height:1.5;margin:0}.event{cursor:pointer}.event:hover{border-color:#d97706}.detail-overlay{position:fixed;inset:0;background:#171717a8;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:3vh 12px;overflow:auto}.detail-overlay.open{display:flex}.detail-card{width:min(900px,100%);background:#fff;border-radius:14px;padding:20px;box-shadow:0 18px 60px #0004}.detail-head{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.detail-head h2{font-size:20px;margin:0 0 4px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-field{border:1px solid #e7e3dc;border-radius:9px;padding:10px;min-width:0}.detail-field.wide{grid-column:1/-1}.detail-field label{display:block;font-size:10px;color:#777;font-weight:700;text-transform:uppercase;margin-bottom:4px}.detail-field div{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.detail-section{margin-top:18px}.detail-section h3{font-size:14px;margin:0 0 8px}.detail-list{margin:0;padding-left:20px;font-size:12px}.detail-list li{margin:5px 0}.detail-progress{height:9px;background:#eee9e1;border-radius:20px;overflow:hidden;margin-top:7px}.detail-progress span{display:block;height:100%;background:#d97706}.detail-loading{padding:24px;text-align:center;color:#666}@media(max-width:560px){.detail-card{padding:14px}.detail-grid{grid-template-columns:1fr}.detail-field.wide{grid-column:auto}.detail-head h2{font-size:17px}}
 @media(max-width:760px){body{padding:10px}header{padding:13px;border-radius:12px;gap:10px}header img{width:130px}.panel{padding:10px}.calendar{gap:4px}.day{min-height:112px;padding:5px}.day.today{padding:4px}.dayhead{font-size:9px;padding:5px 0}.event{padding:4px;margin:3px 0;font-size:9px}.event b{font-size:9px}.event small{font-size:8px}.daynum{font-size:10px}}
 @media(max-width:460px){header img{width:105px}header h1{font-size:16px}.calendar{gap:3px}.day{min-height:86px;padding:3px}.event{padding:3px;border-left-width:3px}.event small{display:none}.toolbar strong{order:-1;flex:1 1 100%;font-size:17px}.toolbar button{flex:1}}
+
+/* Planificador público: misma jerarquía visual del módulo principal, solo lectura */
+.work-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.work-kpi{background:#fff;border:1px solid #dfe6ee;border-radius:9px;padding:10px}.work-kpi b{display:block;font-size:22px;color:#173d5e}.work-kpi span{font-size:11px;color:#64748b}
+.pub-controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pub-controls label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px;font-size:10px;text-transform:uppercase;font-weight:700;color:#64788b}.pub-controls input,.pub-controls select{font:inherit;text-transform:none;font-size:12px;border:1px solid #d5dfe8;border-radius:9px;padding:10px;min-height:40px}
+.work-views{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.work-views button.active{background:#173d5e;color:#fff}.work-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px;background:#fff;border:1px solid #dfe6ee;border-radius:9px}.work-nav strong{flex:1;text-align:center;text-transform:capitalize}
+.work-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.work-day-head{text-align:center;font-size:11px;font-weight:bold;color:#64748b;padding:6px}.work-day{background:#fff;border:1px solid #dfe6ee;border-radius:7px;min-height:118px;padding:6px;overflow:hidden;min-width:0}.work-day.other{opacity:.45}.work-day.today{border:2px solid #1769aa}.work-day-number{font-size:12px;font-weight:bold;margin-bottom:5px;display:flex;justify-content:space-between}.work-event{display:block;width:100%;text-align:left;white-space:normal;margin:3px 0;padding:5px 6px;border-radius:5px;background:#eaf2fb;color:#17446c;font-size:10px;line-height:1.25;overflow:hidden;border:0}.work-event b,.work-event small{display:block}.work-event small{margin-top:3px;color:inherit}.work-event.pendiente_cierre{background:#fff0d3;color:#956000}.work-event.en_ejecucion,.work-event.aceptado{background:#e5efff;color:#1454a0}.work-event.cerrado{background:#d9f5e5;color:#14713d}.work-event.observado{background:#ffe0e0;color:#a32222}
+.work-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.work-week-col{background:#fff;border:1px solid #dfe6ee;border-radius:8px;padding:8px;min-height:180px;min-width:0}.work-week-col h4{font-size:12px;margin:0 0 8px}.work-card{background:#fff;border:1px solid #dfe6ee;border-radius:9px;padding:10px;margin:6px 0}.work-card-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.work-card h4{margin:0 0 5px;font-size:13px}.work-state{font-size:10px;font-weight:750;border-radius:20px;padding:4px 7px;background:#edf2f7}.work-state.cerrado{background:#d9f5e5;color:#14713d}.work-state.en_ejecucion,.work-state.aceptado{background:#e5efff;color:#1454a0}.work-state.pendiente_cierre{background:#fff0d3;color:#956000}.work-state.observado{background:#ffe0e0;color:#a32222}.work-type{font-size:11px;color:#1769aa;font-weight:750;margin-bottom:6px}.work-info{display:grid;gap:4px;font-size:11px;color:#40566b}.work-progress{height:6px;background:#e9eff4;border-radius:10px;overflow:hidden;margin-top:8px}.work-progress span{display:block;height:100%;background:#1769aa}.work-progress-label{font-size:10px;color:#64788b;margin-top:3px}.work-day-list{display:grid;gap:8px}.work-day-row{display:grid;grid-template-columns:100px 1fr;gap:10px;background:#fff;border:1px solid #dfe6ee;border-radius:8px;padding:10px}.work-day-row time{font-weight:bold;color:#1454a0}.timeline-wrap{overflow:auto}.timeline-head{display:grid;grid-template-columns:220px repeat(17,minmax(36px,1fr));min-width:830px;background:#f4f7fa;border:1px solid #dfe6ee}.timeline-head div{padding:7px 4px;text-align:center;border-left:1px solid #e1e8f0;font-size:10px}.timeline-row{display:grid;grid-template-columns:220px minmax(612px,1fr);min-width:830px;border:1px solid #e1e8f0;border-top:0;background:#fff}.timeline-name{padding:8px;font-size:11px}.timeline-track{position:relative;height:48px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(5.882% - 1px),#e7edf3 calc(5.882% - 1px),#e7edf3 5.882%)}.timeline-bar{position:absolute;top:8px;height:30px;border-radius:5px;background:#1454a0;color:#fff;font-size:10px;overflow:hidden;white-space:nowrap;padding:7px 6px;min-width:30px;border:0}.timeline-bar.cerrado{background:#16834a}.timeline-bar.pendiente_cierre{background:#b7791f}.timeline-bar.observado{background:#b83232}
+[hidden]{display:none!important}@media(max-width:760px){.work-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.work-month,.work-week{grid-template-columns:repeat(2,minmax(0,1fr))}.work-day{min-height:90px}.work-day-row{grid-template-columns:1fr}}@media(max-width:460px){.work-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.work-month{gap:3px}.work-day{min-height:82px;padding:3px}.work-event{font-size:9px;padding:3px}.work-event small{display:none}.toolbar strong{order:-1;flex:1 1 100%}.work-week{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><img src="./icons/logo.png" alt="MOVILMAX"><div><h1>Calendario de trabajos</h1><p>Vista pública de consulta · Actualización automática</p></div></header>
 <main>
- <section class="panel">
-  <div class="toolbar">
-   <button class="secondary" id="prev">← Anterior</button>
-   <strong id="monthTitle">Cargando calendario…</strong>
-   <button class="secondary" id="next">Siguiente →</button>
-   <button id="today">Hoy</button>
-   <button class="secondary" id="refresh">Actualizar</button>
-  </div>
-  <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con el calendario…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
-  <div class="legend"><span class="chip process">En proceso</span><span class="chip closed">Cerrado</span><span class="chip pending">Por cerrar</span><span class="chip observed">Observado</span></div>
- </section>
- <section class="panel">
-  <div class="calendar" id="calendarGrid"></div>
-  <div class="empty" id="emptyState" hidden>No hay trabajos programados en este mes.</div>
- </section>
- <section class="panel"><p class="note">Calendario de consulta de trabajos MOVILMAX. Selecciona cualquier trabajo para ver su ficha completa y los técnicos asignados. La vista pública es de solo lectura.</p></section>
+<section class="panel">
+ <div class="toolbar"><button id="pubPrev">← Anterior</button><strong id="pubTitle">Cargando planificador…</strong><button id="pubNext">Siguiente →</button><button id="pubToday">Hoy</button><button id="pubRefresh">Actualizar</button></div>
+ <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con MOVILMAX…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
+ <div class="legend"><span class="chip process">En ejecución</span><span class="chip closed">Cerrado</span><span class="chip pending">Por cerrar</span><span class="chip observed">Observado</span></div>
+</section>
+<section class="panel"><div class="work-kpis" id="pubKpis"></div>
+ <div class="pub-controls">
+  <label>Buscar trabajo<input id="pubSearch" placeholder="Ticket, cliente, tipo, nodo, dirección o técnico…"></label>
+  <label>Estado<select id="pubState"><option value="">Todos los estados</option><option value="pendiente_aceptacion">Pendiente de aceptación</option><option value="aceptado">Aceptado</option><option value="en_ejecucion">En ejecución</option><option value="pausado">Pausado</option><option value="pendiente_cierre">Pendiente de cierre</option><option value="observado">Observado</option><option value="cerrado">Cerrado</option><option value="reprogramado">Reprogramado</option><option value="cancelado">Cancelado</option></select></label>
+  <label>Técnico<select id="pubTech"><option value="">Todos los técnicos</option></select></label>
+  <label>Fecha específica<input type="date" id="pubDate"></label>
+ </div>
+ <div class="work-views"><button class="active" data-view="mes">Calendario mensual</button><button data-view="semana">Vista semanal</button><button data-view="dia">Vista diaria</button><button data-view="lista">Lista operativa</button><button data-view="linea">Línea de tiempo</button></div>
+ <div class="work-nav"><button id="pubBack">←</button><strong id="pubRange">—</strong><button id="pubForward">→</button><input type="date" id="pubCalendarDate"><button id="pubJumpDate">Ir a fecha</button></div>
+ <div id="pubCalendar"></div>
+ <div id="pubList" hidden><div class="table-wrap"><table><thead><tr><th>MVX / Cliente</th><th>Tipo / detalle</th><th>Técnicos</th><th>Fecha / horario</th><th>Avance</th><th>Estado</th><th>Consulta</th></tr></thead><tbody id="pubTable"></tbody></table></div></div>
+ <p class="note">Reflejo del planificador principal. Consulta y filtros disponibles; todas las acciones de modificación están deshabilitadas.</p>
+</section>
 </main>
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" onclick="if(event.target===this)cerrarDetallePublico()"><div class="detail-card"><div id="detailContent" class="detail-loading">Cargando detalle del trabajo…</div></div></div>
 <script>
@@ -78,23 +88,27 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let current=new Date();current=new Date(current.getFullYear(),current.getMonth(),1,12);
-let rows=[];
-let loadSequence=0;
-const stateLabel={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'En ejecución',pausado:'Pausado',pendiente_cierre:'Pendiente de cierre',observado:'Observado',cerrado:'Cerrado',reprogramado:'Reprogramado'};
+let rows=[],techRows=[],loadSequence=0,view='mes';
+const stateLabel={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'En ejecución',pausado:'Pausado',pendiente_cierre:'Pendiente de cierre',observado:'Observado',cerrado:'Cerrado',reprogramado:'Reprogramado',cancelado:'Cancelado'};
 const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromIso=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d,12)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const weekStart=d=>addDays(d,-((d.getDay()+6)%7));
+const techNames=id=>techRows.filter(x=>String(x.trabajo_id)===String(id)).map(x=>x.tecnico_nombre).filter(Boolean);
+function filtered(){const q=$('pubSearch').value.trim().toLowerCase(),st=$('pubState').value,tech=$('pubTech').value,fd=$('pubDate').value;return rows.filter(t=>{const names=techNames(t.trabajo_id).join(' '),hay=[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle,names].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!st||t.estado===st)&&(!tech||techRows.some(a=>String(a.trabajo_id)===String(t.trabajo_id)&&String(a.tecnico_id)===tech))&&(!fd||view!=='dia'||t.fecha_programada===fd)})}
+function stateClass(s){return ['cerrado','en_ejecucion','aceptado','pendiente_cierre','observado','pausado'].includes(s)?s:''}
+function workCard(t){const names=techNames(t.trabajo_id).join(', ')||'Sin equipo',start=t.hora_inicio_programada?String(t.hora_inicio_programada).slice(0,5):'Sin hora',end=t.hora_fin_programada?String(t.hora_fin_programada).slice(0,5):'Por definir',pct=Math.max(0,Math.min(100,Number(t.porcentaje_avance)||0));return '<article class="work-card"><div class="work-card-head"><h4>'+esc(t.codigo)+' · '+esc(t.cliente||'Sin cliente')+'</h4><span class="work-state '+stateClass(t.estado)+'">'+esc(stateLabel[t.estado]||t.estado||'Pendiente')+'</span></div><div class="work-type">'+esc(t.tipo||'Trabajo')+'</div><div class="work-info"><div><b>Horario:</b> '+esc(start)+' – '+esc(end)+'</div><div><b>Qué se hará:</b> '+esc(t.detalle||'Sin descripción registrada')+'</div><div><b>Ubicación:</b> '+esc([t.ubicacion,t.direccion].filter(Boolean).join(' · ')||'Por definir')+'</div><div><b>Técnicos:</b> '+esc(names)+'</div></div><div class="work-progress"><span style="width:'+pct+'%"></span></div><div class="work-progress-label">'+pct+'% · '+esc(t.estado==='cerrado'?'Completado':t.estado==='cancelado'?'Cancelado':t.estado==='pendiente_cierre'?'Finalización reportada':'Programado')+'</div><div class="work-card-actions"><button type="button" onclick="verDetallePublico(\''+esc(t.trabajo_id)+'\')">Ver detalle</button></div></article>'}
 function render(){
- const year=current.getFullYear(),month=current.getMonth();
- $('monthTitle').textContent=current.toLocaleDateString('es-PE',{month:'long',year:'numeric'});
- const first=new Date(year,month,1,12),offset=(first.getDay()+6)%7,start=new Date(year,month,1-offset,12);
- const grid=$('calendarGrid');let html=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>'<div class="dayhead">'+x+'</div>').join('');
- let count=0;
- for(let i=0;i<42;i++){
-  const d=new Date(start);d.setDate(start.getDate()+i);const iso=fmtDate(d),items=rows.filter(x=>x.fecha_programada===iso);
-  if(d.getMonth()===month)count+=items.length;
-  html+='<div class="day '+(d.getMonth()!==month?'other ':'')+(iso===fmtDate(new Date())?'today':'')+'"><div class="daynum"><span>'+d.getDate()+'</span>'+(items.length?'<span>'+items.length+'</span>':'')+'</div>'+
-   items.map(x=>'<button type="button" class="event '+esc(x.estado)+'" style="width:100%;text-align:left" onclick="verDetallePublico(\''+x.trabajo_id+'\')"><b>'+esc(x.hora_inicio_programada?String(x.hora_inicio_programada).slice(0,5):'Sin hora')+' · '+esc(x.codigo)+'</b>'+esc(x.tipo)+'<small>'+esc(stateLabel[x.estado]||x.estado)+' · '+esc(x.prioridad||'Normal')+'</small><div class="progress"><span style="width:'+Math.max(0,Math.min(100,Number(x.porcentaje_avance)||0))+'%"></span></div></button>').join('')+'</div>';
- }
- grid.innerHTML=html;$('emptyState').hidden=count!==0;
+ const rs=filtered(),all=rows,stats=[['Total',all.length],['Pendientes',all.filter(t=>t.estado==='pendiente_aceptacion').length],['En ejecución',all.filter(t=>t.estado==='en_ejecucion').length],['Por cerrar',all.filter(t=>t.estado==='pendiente_cierre').length],['Observados',all.filter(t=>t.estado==='observado').length],['Cerrados',all.filter(t=>t.estado==='cerrado').length]];
+ $('pubKpis').innerHTML=stats.map(([l,v])=>'<div class="work-kpi"><b>'+v+'</b><span>'+l+'</span></div>').join('');
+ document.querySelectorAll('.work-views button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ $('pubList').hidden=view!=='lista';$('pubCalendar').hidden=view==='lista';$('pubCalendarDate').value=fmtDate(current);
+ const title=(d,o)=>d.toLocaleDateString('es-PE',o);
+ if(view==='mes'){const first=new Date(current.getFullYear(),current.getMonth(),1,12),start=weekStart(first),cells=[];for(let i=0;i<42;i++){const d=addDays(start,i),iso=fmtDate(d),day=rs.filter(t=>t.fecha_programada===iso);cells.push('<div class="work-day '+(d.getMonth()!==current.getMonth()?'other ':'')+(iso===fmtDate(new Date())?'today':'')+'"><div class="work-day-number"><span>'+d.getDate()+'</span>'+(day.length?'<span>'+day.length+'</span>':'')+'</div>'+day.slice(0,4).map(t=>'<button type="button" class="work-event '+stateClass(t.estado)+'" onclick="verDetallePublico(\''+esc(t.trabajo_id)+'\')"><b>'+esc((t.hora_inicio_programada||'Sin hora').slice(0,5))+' · '+esc(t.codigo)+'</b>'+esc(t.tipo||'Trabajo')+' · '+esc(t.cliente||'Sin cliente')+'<small>'+esc(techNames(t.trabajo_id).join(', ')||'Sin equipo')+' · '+esc(stateLabel[t.estado]||t.estado)+'</small></button>').join('')+(day.length>4?'<small>+'+(day.length-4)+' más</small>':'')+'</div>')}$('pubRange').textContent=title(current,{month:'long',year:'numeric'});$('pubCalendar').innerHTML='<div class="work-month">'+['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>'<div class="work-day-head">'+x+'</div>').join('')+cells.join('')+'</div>'}
+ else if(view==='semana'){const start=weekStart(current),days=Array.from({length:7},(_,i)=>addDays(start,i));$('pubRange').textContent='Semana '+title(days[0],{day:'2-digit',month:'short'})+' – '+title(days[6],{day:'2-digit',month:'short',year:'numeric'});$('pubCalendar').innerHTML='<div class="work-week">'+days.map(d=>{const day=rs.filter(t=>t.fecha_programada===fmtDate(d)).sort((a,b)=>String(a.hora_inicio_programada||'').localeCompare(String(b.hora_inicio_programada||'')));return '<div class="work-week-col"><h4>'+title(d,{weekday:'short',day:'2-digit',month:'short'})+'</h4>'+(day.map(workCard).join('')||'<p class="note">Sin trabajos</p>')+'</div>'}).join('')+'</div>'}
+ else if(view==='dia'){const day=rs.filter(t=>t.fecha_programada===fmtDate(current)).sort((a,b)=>String(a.hora_inicio_programada||'').localeCompare(String(b.hora_inicio_programada||'')));$('pubRange').textContent=title(current,{weekday:'long',day:'2-digit',month:'long',year:'numeric'});$('pubCalendar').innerHTML='<h3>'+day.length+' trabajo(s) programado(s)</h3><div class="work-day-list">'+(day.map(t=>'<div class="work-day-row"><time>'+esc((t.hora_inicio_programada||'Sin hora').slice(0,5))+' – '+esc((t.hora_fin_programada||'').slice(0,5))+'</time><div>'+workCard(t)+'</div></div>').join('')||'<p class="empty">No hay trabajos para esta fecha.</p>')+'</div>'}
+ else if(view==='linea'){const day=rs.filter(t=>t.fecha_programada===fmtDate(current)).sort((a,b)=>String(a.hora_inicio_programada||'').localeCompare(String(b.hora_inicio_programada||''))),hours=Array.from({length:17},(_,i)=>i+6);$('pubRange').textContent='Línea de tiempo · '+title(current,{weekday:'long',day:'2-digit',month:'long',year:'numeric'});$('pubCalendar').innerHTML='<div class="timeline-wrap"><div class="timeline-head"><div style="text-align:left">Trabajo / equipo</div>'+hours.map(x=>'<div>'+String(x).padStart(2,'0')+':00</div>').join('')+'</div>'+(day.map(t=>{const [sh,sm]=String(t.hora_inicio_programada||'08:00').slice(0,5).split(':').map(Number),[eh,em]=String(t.hora_fin_programada||'09:00').slice(0,5).split(':').map(Number),left=Math.max(0,Math.min(100,((sh+sm/60-6)/17)*100)),width=Math.max(2,Math.min(100-left,((Math.max(30,(eh+em/60)-(sh+sm/60)))/17)*100));return '<div class="timeline-row"><div class="timeline-name"><b>'+esc(t.codigo)+'</b><br>'+esc(t.tipo)+'<br><small>'+esc(techNames(t.trabajo_id).join(', '))+'</small></div><div class="timeline-track"><button type="button" class="timeline-bar '+stateClass(t.estado)+'" style="left:'+left+'%;width:'+width+'%" onclick="verDetallePublico(\''+esc(t.trabajo_id)+'\')">'+esc((t.hora_inicio_programada||'').slice(0,5))+' '+esc(t.codigo)+' · '+esc(stateLabel[t.estado]||t.estado)+'</button></div></div>'}).join('')||'<p class="empty">No hay trabajos con horario para esta fecha.</p>')+'</div>'}
+ if(view==='lista'){$('pubRange').textContent=rs.length+' trabajo(s) encontrados';$('pubTable').innerHTML=rs.slice().sort((a,b)=>String(b.fecha_programada||'').localeCompare(String(a.fecha_programada||''))).map(t=>'<tr><td><b>'+esc(t.codigo)+'</b><br>'+esc(t.cliente||'Sin cliente')+'</td><td>'+esc(t.tipo)+'<br><small>'+esc(t.detalle||'')+'</small></td><td>'+esc(techNames(t.trabajo_id).join(', ')||'Sin equipo')+'</td><td>'+esc(t.fecha_programada)+'<br><small>'+esc((t.hora_inicio_programada||'').slice(0,5))+' – '+esc((t.hora_fin_programada||'').slice(0,5))+'</small></td><td>'+Number(t.porcentaje_avance||0)+'%</td><td>'+esc(stateLabel[t.estado]||t.estado)+'</td><td><button type="button" onclick="verDetallePublico(\''+esc(t.trabajo_id)+'\')">Ver detalle</button></td></tr>').join('')||'<tr><td colspan="7">No hay trabajos con estos filtros.</td></tr>'}
 }
 function cerrarDetallePublico(){ $('detailOverlay').classList.remove('open'); document.body.style.overflow=''; }
 function fmtStamp(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'});}
@@ -151,42 +165,30 @@ async function verDetallePublico(id){
 }
 
 async function load(){
- const seq=++loadSequence;
- $('liveStatus').textContent='Consultando los trabajos programados…';
- $('liveDot').classList.remove('live');
- const from=new Date(current.getFullYear(),current.getMonth()-1,1,12);from.setDate(from.getDate()-45);
- const to=new Date(current.getFullYear(),current.getMonth()+2,0,12);
+ const seq=++loadSequence;$('liveStatus').textContent='Consultando trabajos y asignaciones…';$('liveDot').classList.remove('live');
+ const from=new Date(current.getFullYear(),current.getMonth()-2,1,12),to=new Date(current.getFullYear(),current.getMonth()+3,0,12);
  try{
-  if(!window.supabase?.createClient)throw new Error('No se pudo cargar la librería de conexión. Recarga la página o inténtalo más tarde.');
-  const {data,error}=await sb.from('calendario_publico').select('trabajo_id,codigo,tipo,fecha_programada,hora_inicio_programada,hora_fin_programada,prioridad,estado,porcentaje_avance').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(1000);
-  if(error)throw error;
-  if(seq!==loadSequence)return;
-  rows=data||[];render();
-  $('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  $('liveStatus').textContent=rows.length?'Conectado · '+rows.length+' trabajo(s) cargado(s) · Sincronización automática':'Conectado · No hay trabajos programados en este periodo';
-  $('liveDot').classList.add('live');
- }catch(error){
-  if(seq!==loadSequence)return;
-  console.error('Error al cargar calendario público:',error);
-  render();
-  $('liveStatus').textContent='No se pudo cargar: '+(error?.message||String(error));
-  $('lastUpdate').textContent='Puedes volver a intentar con «Actualizar».';
-  $('liveDot').classList.remove('live');
- }
+  const [w,t]=await Promise.all([
+   sb.from('calendario_publico_detalle').select('*').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(2000),
+   sb.from('calendario_publico_tecnicos').select('trabajo_id,tecnico_id,tecnico_nombre,es_responsable,estado_asignacion').limit(5000)
+  ]);
+  if(w.error)throw w.error;if(t.error)throw t.error;if(seq!==loadSequence)return;
+  rows=w.data||[];const ids=new Set(rows.map(x=>String(x.trabajo_id)));techRows=(t.data||[]).filter(x=>ids.has(String(x.trabajo_id)));
+  const techs=[...new Map(techRows.map(x=>[String(x.tecnico_id),{id:String(x.tecnico_id),name:x.tecnico_nombre}])).values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),keep=$('pubTech').value;
+  $('pubTech').innerHTML='<option value="">Todos los técnicos</option>'+techs.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');$('pubTech').value=techs.some(x=>x.id===keep)?keep:'';
+  render();$('liveStatus').textContent='Sincronizado · '+rows.length+' trabajo(s) · Reflejo del planificador principal';$('liveDot').classList.add('live');$('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
+ }catch(e){if(seq!==loadSequence)return;console.error(e);$('liveStatus').textContent='No se pudo cargar: '+(e.message||String(e));$('liveDot').classList.remove('live')}
 }
-$('prev').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()-1,1,12);render();load()});
-$('next').addEventListener('click',()=>{current=new Date(current.getFullYear(),current.getMonth()+1,1,12);render();load()});
-$('today').addEventListener('click',()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),1,12);render();load()});
-$('refresh').addEventListener('click',()=>load());
-render();
-load();
-try{
- sb.channel('calendario-publico-en-vivo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe(status=>{
-  if(status==='SUBSCRIBED'){$('liveStatus').textContent='En vivo · Cambios sincronizados';$('liveDot').classList.add('live');}
-  else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){$('liveStatus').textContent='Actualización en vivo no disponible; se seguirá consultando automáticamente.';$('liveDot').classList.remove('live');}
- });
-}catch(realtimeError){console.warn('Realtime no disponible; se usará actualización periódica:',realtimeError)}
-setInterval(()=>load(),45000);
-</script>
+document.querySelectorAll('.work-views button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render()}));
+['pubSearch','pubState','pubTech','pubDate'].forEach(id=>$(id).addEventListener(id==='pubSearch'?'input':'change',render));
+function move(n){current=view==='mes'?new Date(current.getFullYear(),current.getMonth()+n,1,12):addDays(current,n*(view==='semana'?7:1));render()}
+$('pubPrev').onclick=$('pubBack').onclick=()=>move(-1);$('pubNext').onclick=$('pubForward').onclick=()=>move(1);
+$('pubToday').onclick=()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);render()};
+$('pubRefresh').onclick=()=>load();$('pubJumpDate').onclick=()=>{if($('pubCalendarDate').value){current=fromIso($('pubCalendarDate').value);render()}};
+$('pubCalendarDate').addEventListener('change',()=>{if($('pubCalendarDate').value){current=fromIso($('pubCalendarDate').value);render()}});
+render();load();
+try{sb.channel('calendario-publico-reflejo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe()}catch(e){console.warn('Realtime no disponible',e)}
+setInterval(load,45000);
+
 </body>
 </html>
