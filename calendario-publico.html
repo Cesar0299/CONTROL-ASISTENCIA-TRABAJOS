@@ -7,32 +7,27 @@
 <title>MOVILMAX | Calendario público</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#10243a;--blue:#1769aa;--cyan:#36b9d8;--bg:#f3f6fa;--ink:#1c2e40;--muted:#64788b;--line:#e1e9f0;--green:#19a974;--red:#e05252}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(112deg,#10243a,#1769aa);color:#fff;padding:20px clamp(16px,4vw,54px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-header h1{margin:0;font-size:clamp(19px,3vw,27px)}header p{margin:4px 0 0;color:#d6e7f4;font-size:12px}
-main{max-width:1450px;margin:22px auto;padding:0 16px}
-.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 18px #10243a0a}
-.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar strong{flex:1;text-align:center;font-size:19px;color:#1c4568}
-button,input{font:inherit;border-radius:8px}button{border:0;background:var(--blue);color:#fff;padding:10px 13px;font-size:12px;font-weight:750;cursor:pointer}button.secondary{background:#eaf1f7;color:#294b68}
-.statusline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:10px}.dot{width:8px;height:8px;border-radius:50%;background:#d69e2e}.dot.live{background:var(--green);box-shadow:0 0 0 3px #19a97420}
-.legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:750;background:#edf2f7;color:#52677b}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dayhead{text-align:center;color:#65788a;font-size:10px;font-weight:800;text-transform:uppercase;padding:8px 2px}
-.day{min-height:126px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px;min-width:0}
-.day.other{background:#f8fafc;opacity:.58}.day.today{border:2px solid var(--cyan);padding:6px}
-.daynum{font-size:12px;font-weight:850;color:#40586d;margin-bottom:6px;display:flex;justify-content:space-between}
-.event{border-left:3px solid var(--blue);background:#edf5fb;border-radius:6px;padding:6px;margin:4px 0;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
-.event.en_ejecucion{border-color:#1769aa;background:#e5f1fb}.event.cerrado{border-color:var(--green);background:#e5f6ef}.event.pendiente_cierre{border-color:#d69e2e;background:#fff5df}.event.observado{border-color:var(--red);background:#fff0f0}.event.pausado{border-color:#64788b;background:#edf0f3}
-.event b{display:block;color:#193d5b;font-size:10px}.event small{display:block;color:#5d7184;font-size:9px;margin-top:2px}.event .progress{height:4px;border-radius:5px;background:#dce5ed;overflow:hidden;margin-top:5px}.event .progress span{display:block;height:100%;background:var(--blue)}
-.empty{color:#718295;font-size:11px;text-align:center;padding:30px 10px}
-.note{color:#64788b;font-size:11px;line-height:1.5;margin:0}
-@media(max-width:760px){main{padding:0 9px;margin:12px auto}.panel{padding:10px}.calendar{gap:3px}.day{min-height:104px;padding:4px}.day.today{padding:3px}.dayhead{font-size:9px;padding:5px 0}.event{padding:4px;margin:3px 0;font-size:9px}.event b{font-size:9px}.event small{font-size:8px}.daynum{font-size:10px}}
-@media(max-width:460px){.calendar{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:84px;padding:3px}.event{padding:3px;border-left-width:2px}.event small{display:none}.toolbar strong{order:-1;flex:1 1 100%;font-size:17px}.toolbar button{flex:1}}
+:root{--navy:#0f172a;--blue:#2563eb;--bg:#f4f7fb;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;--green:#059669;--red:#dc2626;--amber:#d97706}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(ellipse at 8% 0%,#e5efff 0,transparent 34%),#f5f7fb;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+header{max-width:1400px;margin:0 auto 16px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 24px rgba(15,35,60,.055)}
+header img{width:170px;max-width:35vw;height:auto;object-fit:contain;background:#0f172a;padding:9px 11px;border-radius:8px}header h1{margin:0 0 3px;font-size:clamp(18px,2vw,23px);font-weight:750;color:#0f172a}header p{margin:0;color:#475569;font-size:12px}
+main{max-width:1400px;margin:0 auto;padding:0}.panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 3px 12px rgba(15,23,42,.045)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar strong{flex:1;text-align:center;font-size:16px;font-weight:750;color:#0f172a;white-space:nowrap}
+button{font:inherit;cursor:pointer;border:1px solid #cbd5e1;border-radius:8px;padding:8px 12px;background:#fff;color:#0f172a;font-size:12px;font-weight:650}button:hover{background:#f8fafc;border-color:#94a3b8}button.secondary{background:#fff;color:#0f172a}#today{background:#2563eb;border-color:#2563eb;color:#fff}
+.statusline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin-top:12px;flex-wrap:wrap}.dot{width:8px;height:8px;border-radius:50%;background:#d69e2e;flex:0 0 auto}.dot.live{background:var(--green);box-shadow:0 0 0 3px #05966920}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #e2e8f0;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:750;background:#fff;color:#334155}.chip:before{content:"";width:8px;height:8px;border-radius:50%;background:#64748b}.chip.process:before{background:#2563eb}.chip.closed:before{background:#059669}.chip.pending:before{background:#d97706}.chip.observed:before{background:#dc2626}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:0}.dayhead{text-align:center;color:#475569;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.02em;padding:8px 4px}
+.day{min-height:150px;background:#fff;border:1px solid #d1d5db;border-radius:11px;padding:8px;min-width:0;overflow:hidden}.day.other{background:#f8fafc;opacity:.58}.day.today{border:2px solid #2563eb;padding:7px}
+.daynum{font-size:13px;font-weight:750;color:#0f172a;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}.daynum span:last-child:not(:first-child){display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#dbeafe;color:#1d4ed8;font-size:11px}
+.event{border:1px solid #e2e8f0;border-left:4px solid #64748b;border-radius:8px;background:#fff;color:#0f172a;padding:7px;margin:5px 0;font-size:10px;line-height:1.32;overflow-wrap:anywhere;box-shadow:0 1px 2px #0f172a0d}.event.en_ejecucion{border-left-color:#2563eb}.event.cerrado{border-left-color:#059669}.event.pendiente_cierre{border-left-color:#d97706}.event.observado{border-left-color:#dc2626}.event.pausado{border-left-color:#64748b}
+.event b{display:block;color:#0f172a;font-size:10px}.event small{display:block;color:#475569;font-size:9px;margin-top:3px}.event .progress{height:4px;border-radius:5px;background:#e2e8f0;overflow:hidden;margin-top:6px}.event .progress span{display:block;height:100%;background:#2563eb}.event.cerrado .progress span{background:#059669}.event.pendiente_cierre .progress span{background:#d97706}.event.observado .progress span{background:#dc2626}
+.empty{color:#64748b;font-size:11px;text-align:center;padding:30px 10px}.note{color:#64748b;font-size:11px;line-height:1.5;margin:0}
+@media(max-width:760px){body{padding:10px}header{padding:13px;border-radius:12px;gap:10px}header img{width:130px}.panel{padding:10px}.calendar{gap:4px}.day{min-height:112px;padding:5px}.day.today{padding:4px}.dayhead{font-size:9px;padding:5px 0}.event{padding:4px;margin:3px 0;font-size:9px}.event b{font-size:9px}.event small{font-size:8px}.daynum{font-size:10px}}
+@media(max-width:460px){header img{width:105px}header h1{font-size:16px}.calendar{gap:3px}.day{min-height:86px;padding:3px}.event{padding:3px;border-left-width:3px}.event small{display:none}.toolbar strong{order:-1;flex:1 1 100%;font-size:17px}.toolbar button{flex:1}}
 </style>
 </head>
 <body>
-<header><div><h1>MOVILMAX · Calendario de trabajos</h1><p>Vista pública de consulta · Actualización automática</p></div></header>
+<header><img src="./icons/logo.png" alt="MOVILMAX"><div><h1>Calendario de trabajos</h1><p>Vista pública de consulta · Actualización automática</p></div></header>
 <main>
  <section class="panel">
   <div class="toolbar">
@@ -42,7 +37,7 @@ button,input{font:inherit;border-radius:8px}button{border:0;background:var(--blu
    <button id="today">Hoy</button>
   </div>
   <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con el calendario…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
-  <div class="legend"><span class="chip">Azul · En proceso</span><span class="chip">Verde · Cerrado</span><span class="chip">Ámbar · Por cerrar</span><span class="chip">Rojo · Observado</span></div>
+  <div class="legend"><span class="chip process">En proceso</span><span class="chip closed">Cerrado</span><span class="chip pending">Por cerrar</span><span class="chip observed">Observado</span></div>
  </section>
  <section class="panel">
   <div class="calendar" id="calendarGrid"></div>
