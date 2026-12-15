@@ -279,6 +279,30 @@ body.mm-dark .public-calendar-actions{background:#10283c!important;border-color:
 body.mm-dark .public-calendar-actions span{color:#c2d6e6!important}
 body.mm-dark #btnToggleSupervisorMenu{background:#1b3a53!important;color:#e5f2fb!important;border-color:#315c79!important}
 
+
+/* Ajustes táctiles y de lectura en móvil */
+@media(max-width:600px){
+  html{ -webkit-text-size-adjust:100%; }
+  body{overflow-x:hidden!important}
+  input,select,textarea{font-size:16px!important;max-width:100%}
+  button,.btn,.nav-public-link{min-height:42px}
+  .tabs{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .tabs button{scroll-snap-align:start;flex:0 0 auto}
+  .table-wrap{width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .table-wrap table{min-width:760px}
+  .panel,.metric,.photo-box{min-width:0;max-width:100%}
+  .controls .field{min-width:0!important;width:100%!important}
+  .controls button{flex:1 1 calc(50% - 8px);white-space:normal}
+  .trabajo-lista{grid-template-columns:minmax(0,1fr)!important}
+  .trabajos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  .trabajos-grid{grid-template-columns:minmax(0,1fr)}
+  .cards{gap:7px}
+  .metric{padding:10px!important}
+  .metric strong{font-size:20px!important}
+  body>header img{max-width:31vw!important}
+}
 </style>
 <style id="estilo-coordinador-tareas">
 /* Identidad visual unificada con Coordinador de Tareas v11 */
@@ -1344,7 +1368,7 @@ async function cargarMisRegistrosTecnico(){
   $('techMisRegistros').innerHTML=rows.slice(0,30).map(x=>`<tr><td>${esc(x.fecha)}</td><td>${esc(x.tipo)}</td><td>${esc(x.detalle||'')}</td><td>${esc(x.estado||'pendiente')}</td></tr>`).join('')||'<tr><td colspan="4">Aún no tienes registros.</td></tr>';
  }catch(e){console.error('Resumen del técnico:',e);msg('techAsistenciaMsg','No se pudo actualizar tu resumen: '+e.message,true)}
 }
-async function cambiarClaveTecnico(){const a=$('techNuevaClave').value,b=$('techRepetirClave').value;if(a.length<10)return msg('techClaveMsg','Usa al menos 10 caracteres.',true);if(a!==b)return msg('techClaveMsg','Las contraseñas no coinciden.',true);try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;const {error:rpc}=await sb.rpc('confirmar_cambio_clave_tecnico');if(rpc)throw rpc;perfilActual.debe_cambiar_clave=false;$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');msg('techClaveMsg','Contraseña actualizada.');await cargarVistaTecnico();await cargarTrabajos();await cargarTickets()}catch(e){msg('techClaveMsg','No se pudo actualizar la contraseña: '+e.message,true)}}
+async function cambiarClaveTecnico(){const a=$('techNuevaClave').value,b=$('techRepetirClave').value;if(a.length<10)return msg('techClaveMsg','Usa al menos 10 caracteres.',true);if(a!==b)return msg('techClaveMsg','Las contraseñas no coinciden.',true);try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;const {error:rpc}=await sb.rpc('confirmar_cambio_clave_tecnico',{p_password:a});if(rpc)throw rpc;perfilActual.debe_cambiar_clave=false;$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');msg('techClaveMsg','Contraseña actualizada.');await cargarVistaTecnico();await cargarTrabajos();await cargarTickets()}catch(e){msg('techClaveMsg','No se pudo actualizar la contraseña: '+e.message,true)}}
 // Bandeja del supervisor: cada proceso se valida por separado.
 async function cargarValidaciones(){if(rolActual!=='supervisor')return;try{const [a,g,p]=await Promise.all([sb.from('asistencias').select('id,fecha,tecnico_id,hora_entrada,hora_salida,foto_entrada_path,foto_salida_path,entrada_latitud,entrada_longitud,entrada_precision_m,salida_latitud,salida_longitud,salida_precision_m,estado_revision_entrada,estado_revision_salida,observacion,tecnicos(nombre,pais,ciudad,zona_horaria,hora_inicio_peru,hora_fin_peru,tolerancia_minutos)').eq('estado_revision','pendiente').order('fecha'),sb.from('guardias_control_diario').select('id,fecha,disponibilidad,observacion,guardias_on_call!inner(tecnico_id,tecnicos(nombre,pais,ciudad,zona_horaria,hora_inicio_peru,hora_fin_peru,tolerancia_minutos))').eq('estado_revision','pendiente').order('fecha'),sb.from('solicitudes_permisos').select('id,tecnico_id,tipo,fecha_inicio,fecha_fin,motivo,archivo_path,tecnicos(nombre,pais,ciudad,zona_horaria,hora_inicio_peru,hora_fin_peru,tolerancia_minutos)').eq('estado','pendiente').order('creado_at')]);if(a.error)throw a.error;if(g.error)throw g.error;if(p.error)throw p.error;
  $('tablaValAsistencia').innerHTML=(a.data||[]).map(x=>{const e=x.estado_revision_entrada||'pendiente',s=x.estado_revision_salida||(x.hora_salida?'pendiente':'sin marcar');const ev=x.foto_entrada_path?`<button class="small secondary" onclick="abrirFotoAsistencia('${esc(x.foto_entrada_path)}')">Ver foto</button><br><small>GPS ${x.entrada_precision_m==null?'—':Math.round(x.entrada_precision_m)+' m'}</small>${x.entrada_latitud!=null&&x.entrada_longitud!=null?`<br><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.entrada_latitud},${x.entrada_longitud}">Ver ubicación</a>`:''}`:'Sin foto';const sv=x.foto_salida_path?`<button class="small secondary" onclick="abrirFotoAsistencia('${esc(x.foto_salida_path)}')">Ver foto</button><br><small>GPS ${x.salida_precision_m==null?'—':Math.round(x.salida_precision_m)+' m'}</small>${x.salida_latitud!=null&&x.salida_longitud!=null?`<br><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${x.salida_latitud},${x.salida_longitud}">Ver ubicación</a>`:''}`:'Sin foto';return `<tr><td>${x.fecha}</td><td>${esc(x.tecnicos?.nombre||'')}</td><td>${x.hora_entrada||'—'}<br>${ev}<br><b>${e.toUpperCase()}</b></td><td>${x.hora_salida||'—'}<br>${sv}<br><b>${s.toUpperCase()}</b></td><td>${esc(x.observacion||'')}</td><td class="actions">${x.hora_entrada&&e==='pendiente'?`<button class="small success" onclick="validarAsistencia(${x.id},'entrada','aprobada')">Aprobar entrada</button><button class="small danger" onclick="validarAsistencia(${x.id},'entrada','rechazada')">Rechazar</button>`:e.toUpperCase()}</td><td class="actions">${x.hora_salida&&s==='pendiente'?`<button class="small success" onclick="validarAsistencia(${x.id},'salida','aprobada')">Aprobar salida</button><button class="small danger" onclick="validarAsistencia(${x.id},'salida','rechazada')">Rechazar</button>`:s.toUpperCase()}</td></tr>`}).join('')||'<tr><td colspan="7">No hay asistencias pendientes.</td></tr>';
