@@ -1271,13 +1271,14 @@ $('incInicio').addEventListener('input',actualizarDuracionIncidencia);$('incFin'
 
 // --- Portal técnico con acceso restringido por perfil y RLS ---
 function esFinDeSemana(f){const d=new Date(f+'T12:00:00').getDay();return d===0||d===6}
+let tecnicoEstaDeVacacionesHoy=false;
 async function cargarVistaTecnico(){
  const hoy=fechaHoyTecnico(tecnicoActual),tz=tecnicoActual?.zona_horaria||'America/Lima',jornada=horarioLocalTecnico(tecnicoActual,hoy);$('techGuardiaFecha').value=hoy;$('techSolicitudDesde').value=hoy;$('techSolicitudHasta').value=hoy;
  if(esFinDeSemana(hoy)){const {error}=await sb.rpc('generar_asistencia_fin_semana',{p_fecha:hoy});if(error)console.warn('No se pudo comprobar asistencia automática de fin de semana:',error.message)}
  const {data:vac,error:vacError}=await sb.from('solicitudes_permisos').select('id').eq('tecnico_id',tecnicoActual.id).eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',hoy).gte('fecha_fin',hoy).limit(1);
  if(vacError)throw vacError;
  const {data:a,error}=await sb.from('asistencias').select('*').eq('tecnico_id',tecnicoActual.id).eq('fecha',hoy).maybeSingle();if(error)throw error;asistenciaTecnicoHoy=a||null;
- const fin=esFinDeSemana(hoy),enVacaciones=(vac||[]).length>0;
+ const fin=esFinDeSemana(hoy),enVacaciones=(vac||[]).length>0;tecnicoEstaDeVacacionesHoy=enVacaciones;
  $('techEstadoDia').textContent=enVacaciones?'Vacaciones aprobadas':(fin?'Asistencia automática':(a?.estado||'Pendiente'));$('techEstadoValidacion').textContent=enVacaciones?'No requiere marcación':(a?(a.estado_revision_entrada||'—')+' / '+(a.estado_revision_salida||'—'):(fin?'Automática':'Sin enviar'));
  $('techDiaInfo').textContent=enVacaciones?'Tienes vacaciones aprobadas para hoy. No necesitas registrar ingreso ni salida.':(fin?'Hoy es sábado o domingo: la asistencia se registra automáticamente, salvo corrección del supervisor.':(a?`Ingreso: ${a.hora_entrada||'Pendiente'} (${a.estado_revision_entrada||a.estado_revision}) · Salida: ${a.hora_salida||'Pendiente'} (${a.estado_revision_salida||'pendiente'})`:`Horario ${jornada.inicio} a ${jornada.fin} (${tecnicoActual?.ciudad||'Lima'}, ${tecnicoActual?.pais||'Perú'}). Hora local ${tz}. Registra ingreso y salida.`));
  $('btnEntrada').disabled=enVacaciones||fin||!!a?.hora_entrada;$('btnSalida').disabled=enVacaciones||fin||!a?.hora_entrada||!!a?.hora_salida;
@@ -1324,7 +1325,7 @@ async function marcarAsistenciaTecnico(tipo){
   const m=e?.message||'Ocurrió un error inesperado. No se pudo confirmar tu marcación.';
   console.error('Error de marcación:',e);msg('techAsistenciaMsg',m,true);
   try{await cargarVistaTecnico()}catch(refreshError){console.error('No se pudo refrescar el estado de asistencia:',refreshError)}
- }finally{btn.disabled=false;try{const hoy=fechaHoyTecnico(tecnicoActual);const a=asistenciaTecnicoHoy;const fin=esFinDeSemana(hoy);$('btnEntrada').disabled=fin||!!a?.hora_entrada;$('btnSalida').disabled=fin||!a?.hora_entrada||!!a?.hora_salida;}catch(_){}}
+ }finally{btn.disabled=false;try{const hoy=fechaHoyTecnico(tecnicoActual);const a=asistenciaTecnicoHoy;const fin=esFinDeSemana(hoy);$('btnEntrada').disabled=tecnicoEstaDeVacacionesHoy||fin||!!a?.hora_entrada;$('btnSalida').disabled=tecnicoEstaDeVacacionesHoy||fin||!a?.hora_entrada||!!a?.hora_salida;}catch(_){}}
 }
 function datoHoraMarcacion(v){return v||'registrada'}
 async function enviarGuardiaTecnico(){try{const guardia_id=$('techGuardia').value,fecha=$('techGuardiaFecha').value;if(!guardia_id)return msg('techGuardiaMsg','No tienes guardia asignada para esta fecha.',true);const {data:{user},error:authError}=await sb.auth.getUser();if(authError)throw authError;if(!user?.id)throw new Error('La sesión del técnico no está activa. Cierra sesión e ingresa nuevamente.');const row={guardia_id,fecha,disponibilidad:$('techGuardiaEstado').value,observacion:$('techGuardiaObs').value.trim(),estado_revision:'pendiente',origen_registro:'tecnico',registrado_por:user.id,validado_por:null,validado_por_uid:null,validado_at:null};const {error}=await sb.from('guardias_control_diario').upsert(row,{onConflict:'guardia_id,fecha'});if(error)throw error;msg('techGuardiaMsg','Disponibilidad enviada correctamente. Quedará pendiente hasta la validación del supervisor.');await cargarMisRegistrosTecnico()}catch(e){msg('techGuardiaMsg','No se pudo enviar la guardia: '+(e?.message||String(e)),true)}}
