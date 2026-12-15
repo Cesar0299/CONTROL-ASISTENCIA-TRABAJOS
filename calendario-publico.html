@@ -99,16 +99,55 @@ function render(){
 function cerrarDetallePublico(){ $('detailOverlay').classList.remove('open'); document.body.style.overflow=''; }
 function fmtStamp(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleString('es-PE',{dateStyle:'short',timeStyle:'short'});}
 async function verDetallePublico(id){
- const overlay=$('detailOverlay'),content=$('detailContent');overlay.classList.add('open');document.body.style.overflow='hidden';content.innerHTML='<div class="detail-loading">Cargando ficha completa…</div>';
+ const overlay=$('detailOverlay'),content=$('detailContent');
+ overlay.classList.add('open');document.body.style.overflow='hidden';
+ content.innerHTML='<div class="detail-loading">Cargando ficha y seguimiento completo…</div>';
  try{
-  const [jr,tr,sr]=await Promise.all([sb.from('calendario_publico_detalle').select('*').eq('trabajo_id',id).single(),sb.from('calendario_publico_tecnicos').select('*').eq('trabajo_id',id).order('es_responsable',{ascending:false}),sb.from('calendario_publico_etapas').select('*').eq('trabajo_id',id).order('orden')]);
-  if(jr.error)throw jr.error;if(tr.error)throw tr.error;if(sr.error)throw sr.error;
-  const t=jr.data,team=tr.data||[],stages=sr.data||[],tm=v=>v?String(v).slice(0,5):'Por definir';
+  const [jr,tr,sr,hr,cr,er,ctr,evr,rpr]=await Promise.all([
+   sb.from('calendario_publico_detalle').select('*').eq('trabajo_id',id).single(),
+   sb.from('calendario_publico_tecnicos').select('*').eq('trabajo_id',id).order('es_responsable',{ascending:false}),
+   sb.from('calendario_publico_etapas').select('*').eq('trabajo_id',id).order('orden'),
+   sb.from('calendario_publico_historial').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(50),
+   sb.from('calendario_publico_comentarios').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(100),
+   sb.from('calendario_publico_evidencias').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}),
+   sb.from('calendario_publico_control_tecnico').select('*').eq('trabajo_id',id),
+   sb.from('calendario_publico_eventos_tecnico').select('*').eq('trabajo_id',id).order('ocurrido_at',{ascending:false}),
+   sb.from('calendario_publico_reprogramaciones').select('*').eq('trabajo_id',id).order('created_at',{ascending:false})
+  ]);
+  for(const q of [jr,tr,sr,hr,cr,er,ctr,evr,rpr])if(q.error)throw q.error;
+  const t=jr.data,team=tr.data||[],stages=sr.data||[],hist=hr.data||[],comments=cr.data||[],files=er.data||[],control=ctr.data||[],events=evr.data||[],repros=rpr.data||[];
+  const tm=v=>v?String(v).slice(0,5):'Por definir';
   const field=(label,value,wide)=>'<div class="detail-field'+(wide?' wide':'')+'"><label>'+label+'</label><div>'+esc(value||'—')+'</div></div>';
-  const techHtml=team.length?team.map(x=>'<li>'+esc(x.tecnico_nombre)+(x.es_responsable?' <b>· Responsable</b>':'')+'</li>').join(''):'<li>Sin técnicos asignados</li>';
-  const stageHtml=stages.length?stages.map(x=>'<li><b>'+esc(x.orden)+'. '+esc(x.nombre)+'</b> · '+esc((x.estado||'pendiente').replaceAll('_',' '))+(x.iniciada_at?' · Inicio: '+esc(fmtStamp(x.iniciada_at)):'')+(x.finalizada_at?' · Fin: '+esc(fmtStamp(x.finalizada_at)):'')+'</li>').join(''):'<li>Sin etapas configuradas</li>';
-  content.innerHTML='<div class="detail-head"><div><h2>'+esc(t.codigo)+' · '+esc(t.cliente||'Sin cliente')+'</h2><div class="detail-sub">'+esc(t.tipo||'Trabajo')+' · '+esc(stateLabel[t.estado]||t.estado||'')+'</div></div><button class="secondary" type="button" onclick="cerrarDetallePublico()">Cerrar ✕</button></div><div class="detail-grid">'+field('Fecha programada',t.fecha_programada)+field('Horario',tm(t.hora_inicio_programada)+' – '+tm(t.hora_fin_programada))+field('Prioridad',t.prioridad)+field('Avance',String(Number(t.porcentaje_avance)||0)+'%')+field('Nodo / zona',t.ubicacion)+field('Dirección',t.direccion)+field('Descripción / indicaciones',t.detalle,true)+field('Observación pendiente',t.observacion_pendiente,true)+field('Observación de cierre',t.observacion_cierre,true)+field('Aceptado',fmtStamp(t.aceptado_at))+field('Inicio',fmtStamp(t.iniciado_at))+field('Finalizado por técnico',fmtStamp(t.finalizado_tecnico_at))+field('Cerrado',fmtStamp(t.cerrado_at))+'</div><div class="detail-field wide" style="margin-top:12px"><label>Avance del trabajo</label><div>'+String(Number(t.porcentaje_avance)||0)+'%</div><div class="detail-progress"><span style="width:'+Math.max(0,Math.min(100,Number(t.porcentaje_avance)||0))+'%"></span></div></div><section class="detail-section"><h3>Técnicos asignados ('+team.length+')</h3><ul class="detail-list">'+techHtml+'</ul></section><section class="detail-section"><h3>Etapas del trabajo</h3><ul class="detail-list">'+stageHtml+'</ul></section><div class="detail-sub" style="margin-top:18px">Última actualización: '+esc(fmtStamp(t.updated_at))+'</div>';
- }catch(e){content.innerHTML='<div class="detail-head"><h2>No se pudo cargar el detalle</h2><button class="secondary" onclick="cerrarDetallePublico()">Cerrar ✕</button></div><p class="note">'+esc(e.message||String(e))+'</p>';}
+  const list=(items,empty)=>items.length?items.join(''):('<li>'+empty+'</li>');
+  const techHtml=list(team.map(x=>'<li>'+esc(x.tecnico_nombre)+(x.es_responsable?' <b>· Responsable</b>':'')+'</li>'),'Sin técnicos asignados');
+  const stageHtml=list(stages.map(x=>{
+   const phaseComments=comments.filter(z=>z.etapa_id===x.id);
+   return '<li><b>'+esc(x.orden)+'. '+esc(x.nombre)+'</b> · '+esc((x.estado||'pendiente').replaceAll('_',' '))+
+    (x.iniciada_at?' · Inicio: '+esc(fmtStamp(x.iniciada_at)):'')+
+    (x.finalizada_at?' · Fin: '+esc(fmtStamp(x.finalizada_at)):'')+
+    (phaseComments.length?'<ul>'+phaseComments.map(z=>'<li>'+esc(fmtStamp(z.created_at))+' · '+esc(z.mensaje)+'</li>').join('')+'</ul>':'')+'</li>';
+  }),'Sin etapas configuradas');
+  const controlHtml=control.length?control.map(x=>'<tr><td>'+esc(x.tecnico_nombre||'—')+'</td><td>'+esc((x.estado||'').replaceAll('_',' '))+'</td><td>'+esc(fmtStamp(x.aceptado_at))+'</td><td>'+esc(fmtStamp(x.iniciado_at))+'</td><td>'+esc(fmtStamp(x.finalizado_at))+'</td><td>'+esc(x.duracion_efectiva_segundos!=null?(Math.floor(Number(x.duracion_efectiva_segundos)/3600)+' h '+Math.floor((Number(x.duracion_efectiva_segundos)%3600)/60)+' min'):'—')+'</td><td>'+esc(x.motivo_no_realizado||'—')+'</td></tr>').join(''):'<tr><td colspan="7">Aún no hay acciones individuales registradas.</td></tr>';
+  const eventHtml=list(events.map(x=>'<li>'+esc(fmtStamp(x.ocurrido_at))+' · '+esc(x.tecnico_nombre||'—')+' · '+esc(x.evento||'')+(x.observacion?' · '+esc(x.observacion):'')+'</li>'),'Sin eventos individuales');
+  const histHtml=list(hist.map(x=>'<li>'+esc(fmtStamp(x.created_at))+' · '+esc(x.evento||'')+' '+esc(x.estado_anterior||'')+' → '+esc(x.estado_nuevo||'')+' '+esc(x.detalle||'')+'</li>'),'Sin movimientos registrados');
+  const commentsHtml=list(comments.map(x=>'<li>'+esc(fmtStamp(x.created_at))+' · '+esc(x.mensaje||'')+'</li>'),'Sin comentarios');
+  const filesHtml=list(files.map(x=>'<li>'+esc(x.nombre_archivo||'Archivo')+' · '+esc(x.tipo||'evidencia')+' · '+esc(fmtStamp(x.created_at))+'</li>'),'Sin evidencias registradas');
+  const reproHtml=list(repros.map(x=>'<li>'+esc(fmtStamp(x.created_at))+' · '+esc(x.fecha_anterior)+' ('+esc(tm(x.hora_inicio_anterior))+'–'+esc(tm(x.hora_fin_anterior))+') → <b>'+esc(x.fecha_nueva)+'</b> ('+esc(tm(x.hora_inicio_nueva))+'–'+esc(tm(x.hora_fin_nueva))+')<br>Equipo anterior: '+esc(x.tecnicos_anteriores||'—')+'<br>Equipo nuevo: '+esc(x.tecnicos_nuevos||'—')+'<br>Observación: '+esc(x.observacion||'Sin observación')+'</li>'),'Sin reprogramaciones');
+  content.innerHTML='<div class="detail-head"><div><h2>'+esc(t.codigo)+' · '+esc(t.cliente||'Sin cliente')+'</h2><div class="detail-sub">'+esc(t.tipo||'Trabajo')+' · '+esc(stateLabel[t.estado]||t.estado||'')+'</div></div><button class="secondary" type="button" onclick="cerrarDetallePublico()">Cerrar ✕</button></div>'+
+   '<div class="detail-grid">'+field('Fecha programada',t.fecha_programada)+field('Horario',tm(t.hora_inicio_programada)+' – '+tm(t.hora_fin_programada))+field('Prioridad',t.prioridad)+field('Avance',String(Number(t.porcentaje_avance)||0)+'%')+field('Nodo / zona',t.ubicacion)+field('Dirección',t.direccion)+field('Descripción / indicaciones',t.detalle,true)+field('Observación pendiente',t.observacion_pendiente,true)+field('Observación de cierre',t.observacion_cierre,true)+field('Aceptado',fmtStamp(t.aceptado_at))+field('Inicio',fmtStamp(t.iniciado_at))+field('Finalizado por técnico',fmtStamp(t.finalizado_tecnico_at))+field('Cerrado',fmtStamp(t.cerrado_at))+'</div>'+
+   '<div class="detail-field wide" style="margin-top:12px"><label>Avance del trabajo</label><div>'+String(Number(t.porcentaje_avance)||0)+'%</div><div class="detail-progress"><span style="width:'+Math.max(0,Math.min(100,Number(t.porcentaje_avance)||0))+'%"></span></div></div>'+
+   '<section class="detail-section"><h3>Técnicos asignados ('+team.length+')</h3><ul class="detail-list">'+techHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Etapas y comentarios</h3><ul class="detail-list">'+stageHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Historial de reprogramaciones</h3><ul class="detail-list">'+reproHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Control individual por técnico</h3><div class="table-wrap"><table><thead><tr><th>Técnico</th><th>Estado</th><th>Aceptado</th><th>Inicio real</th><th>Fin real</th><th>Tiempo efectivo</th><th>Motivo</th></tr></thead><tbody>'+controlHtml+'</tbody></table></div></section>'+
+   '<section class="detail-section"><h3>Eventos individuales</h3><ul class="detail-list">'+eventHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Historial general</h3><ul class="detail-list">'+histHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Comentarios generales</h3><ul class="detail-list">'+commentsHtml+'</ul></section>'+
+   '<section class="detail-section"><h3>Evidencias registradas ('+files.length+')</h3><ul class="detail-list">'+filesHtml+'</ul><p class="detail-sub">Por seguridad, esta vista pública muestra los datos de las evidencias, no las rutas privadas de los archivos.</p></section>'+
+   '<div class="detail-sub" style="margin-top:18px">Última actualización: '+esc(fmtStamp(t.updated_at))+'</div>';
+ }catch(e){
+  content.innerHTML='<div class="detail-head"><h2>No se pudo cargar el detalle</h2><button class="secondary" onclick="cerrarDetallePublico()">Cerrar ✕</button></div><p class="note">'+esc(e.message||String(e))+'</p>';
+ }
 }
 
 async function load(){
