@@ -663,6 +663,134 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 }
 @media(max-width:420px){#supervisorView>.cards{grid-template-columns:1fr 1fr!important}}
 </style>
+
+<style id="movilmax-trabajos-claro-a">
+/* Opción A — rediseño completo y legible del módulo Seguimiento de trabajos */
+#trabajos{
+  --ta-ink:#172b43;--ta-muted:#526579;--ta-line:#d8e2ec;--ta-soft:#f5f8fc;
+  color:var(--ta-ink)!important;background:#f8fafc!important;
+  border:1px solid #e2e8f0!important;border-radius:16px!important;
+  padding:clamp(12px,2vw,22px)!important;
+}
+#trabajos h2,#trabajos h3,#trabajos h4,#trabajos strong,#trabajos b{color:#172b43}
+#trabajos h2{font-size:clamp(20px,2vw,26px)!important;font-weight:850!important;letter-spacing:-.45px}
+#trabajos h3{font-size:16px!important;font-weight:800!important}
+#trabajos p,#trabajos .note{color:#526579!important;line-height:1.55}
+#trabajos .note{background:#f0f6fc!important;border:1px solid #d9e7f4!important;border-left:4px solid #5b9bd5!important;border-radius:10px!important;padding:11px 14px!important}
+#trabajos .panel,#trabajos .trabajo-card,#trabajos .trabajo-kpi,#trabajos .trabajo-cal-nav,
+#trabajos .trabajo-day-cell,#trabajos .trabajo-week-col,#trabajos .trabajo-day-row,
+#trabajos .trabajo-plan-card,#trabajos .trabajo-modal-card{
+  background:#fff!important;color:#172b43!important;border:1px solid #dbe4ee!important;
+  border-radius:12px!important;box-shadow:0 2px 8px rgba(25,55,85,.045)!important;
+}
+#trabajos .panel{padding:clamp(12px,1.7vw,20px)!important}
+#trabajos label{color:#334b63!important;font-size:12px!important;font-weight:750!important}
+#trabajos input,#trabajos select,#trabajos textarea{
+  background:#fff!important;color:#172b43!important;border:1px solid #cbd8e5!important;
+  border-radius:9px!important;min-height:40px!important;font-size:13px!important;
+}
+#trabajos input::placeholder,#trabajos textarea::placeholder{color:#8292a3!important;opacity:1!important}
+#trabajos input:focus,#trabajos select:focus,#trabajos textarea:focus{
+  outline:none!important;border-color:#5b9bd5!important;box-shadow:0 0 0 3px #5b9bd526!important;
+}
+#trabajos button{font-weight:750!important;text-shadow:none!important;opacity:1!important}
+#trabajos button.secondary{
+  background:#fff!important;color:#334b63!important;border:1px solid #cbd8e5!important;
+  border-radius:9px!important;box-shadow:none!important;
+}
+#trabajos button.secondary:hover{background:#f0f6fc!important;border-color:#9eb8d0!important}
+#trabajos button.success{background:#16845b!important;color:#fff!important;border-color:#16845b!important}
+#trabajos button.danger{background:#c83e48!important;color:#fff!important;border-color:#c83e48!important}
+#trabajos .public-calendar-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid #dbe4ee;border-radius:11px}
+#trabajos .public-calendar-actions span{color:#526579!important;font-size:12px;font-weight:650}
+#trabajos .trabajos-grid{gap:12px!important}
+#trabajos .trabajo-equipo{background:#f8fafc!important;border:1px solid #dbe4ee!important;border-radius:10px!important;padding:10px!important;color:#334b63!important}
+#trabajos .trabajo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#trabajos .trabajo-kpis{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:10px!important;margin:14px 0!important}
+#trabajos .trabajo-kpi{padding:13px!important;background:linear-gradient(145deg,#fff,#f7faff)!important}
+#trabajos .trabajo-kpi b{font-size:25px!important;color:#174f7d!important}
+#trabajos .trabajo-kpi span,#trabajos .trabajo-kpi small{color:#526579!important;font-weight:650!important}
+#trabajos .trabajo-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;background:#fff;border:1px solid #dbe4ee;border-radius:12px}
+#trabajos .trabajo-toolbar input,#trabajos .trabajo-toolbar select{flex:1 1 170px;min-width:145px}
+#trabajos .trabajo-vistas{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+#trabajos .trabajo-vistas button{background:#fff!important;color:#334b63!important;border:1px solid #cbd8e5!important;border-radius:9px!important;padding:9px 12px!important}
+#trabajos .trabajo-vistas button.active{background:#176b9b!important;color:#fff!important;border-color:#176b9b!important;box-shadow:0 3px 9px #176b9b26!important}
+#trabajos .trabajo-cal-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0;padding:12px!important}
+#trabajos .trabajo-cal-nav strong{flex:1 1 190px;text-align:center;color:#172b43!important;font-size:18px!important;font-weight:850!important;text-transform:capitalize}
+#trabajos .trabajo-cal-nav input{max-width:165px}
+#trabajos .trabajo-planificador{width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:2px}
+#trabajos .trabajo-month-grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important}
+#trabajos .trabajo-day-head{padding:10px 4px!important;text-align:center;color:#526579!important;font-size:11px!important;font-weight:850!important;letter-spacing:.045em;text-transform:uppercase}
+#trabajos .trabajo-day-cell{min-width:0!important;min-height:205px!important;height:auto!important;padding:9px!important;background:#fff!important;overflow:visible!important}
+#trabajos .trabajo-day-cell.other{background:#f1f5f9!important;opacity:1!important}
+#trabajos .trabajo-day-cell.today{border:2px solid #5b9bd5!important;background:#f8fbff!important}
+#trabajos .trabajo-day-number{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px;color:#172b43!important;font-size:14px!important;font-weight:850!important}
+#trabajos .trabajo-day-number .count,#trabajos .trabajo-day-number .day-count{background:#e5f1fb!important;color:#175b8c!important;border-radius:20px;padding:3px 7px;font-size:10px!important;font-weight:850!important}
+#trabajos .trabajo-cal-item{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+ margin:6px 0!important;padding:9px!important;text-align:left!important;white-space:normal!important;
+ background:#f0f6fc!important;color:#172b43!important;border:1px solid #d4e3f0!important;
+ border-left:4px solid #5b9bd5!important;border-radius:9px!important;box-shadow:none!important;
+ font-size:11px!important;line-height:1.4!important;overflow-wrap:anywhere!important;
+}
+#trabajos .trabajo-cal-item .cal-item-time{display:block!important;color:#315b7b!important;font-size:10px!important;font-weight:850!important;line-height:1.35!important}
+#trabajos .trabajo-cal-item b{display:block!important;color:#172b43!important;font-size:11px!important;font-weight:850!important;line-height:1.4!important}
+#trabajos .trabajo-cal-item span:not(.cal-item-time){display:block!important;color:#40576d!important;font-size:10px!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+#trabajos .trabajo-cal-item small{display:block!important;color:#526579!important;font-size:10px!important;line-height:1.4!important;white-space:normal!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+#trabajos .trabajo-cal-item em{display:block!important;color:#315b7b!important;font-size:10px!important;font-style:normal!important;font-weight:850!important}
+#trabajos .trabajo-cal-item.pendiente_aceptacion,#trabajos .trabajo-cal-item.aceptado{background:#f1f6fb!important;border-left-color:#8299ad!important}
+#trabajos .trabajo-cal-item.en_ejecucion{background:#eaf4fc!important;border-left-color:#3b82b8!important}
+#trabajos .trabajo-cal-item.pausado{background:#fff8e8!important;border-left-color:#d39a35!important}
+#trabajos .trabajo-cal-item.pendiente_cierre{background:#fff6e9!important;border-left-color:#d58a24!important}
+#trabajos .trabajo-cal-item.cerrado{background:#edf8f1!important;border-left-color:#36a269!important}
+#trabajos .trabajo-cal-item.observado,#trabajos .trabajo-cal-item.cancelado{background:#fff0f0!important;border-left-color:#d45a5a!important}
+#trabajos .trabajo-cal-item.reprogramado{background:#f4efff!important;border-left-color:#8b6ac5!important}
+#trabajos .trabajo-cal-item:hover{filter:none!important;background:#e8f2fa!important;border-color:#a9c5dc!important;transform:none!important}
+#trabajos .trabajo-week-grid{display:grid!important;grid-template-columns:repeat(7,minmax(175px,1fr))!important;gap:9px!important;overflow-x:auto!important}
+#trabajos .trabajo-week-col{min-width:0!important;padding:11px!important;background:#fff!important}
+#trabajos .trabajo-week-col h4{color:#31536f!important;font-size:12px!important;font-weight:850!important;border-bottom:1px solid #e5edf4;padding-bottom:9px}
+#trabajos .trabajo-day-list{display:grid;gap:10px}
+#trabajos .trabajo-day-row{display:grid!important;grid-template-columns:minmax(95px,145px) minmax(0,1fr)!important;gap:12px!important;padding:12px!important}
+#trabajos .trabajo-day-row time{color:#315b7b!important;font-size:13px!important;font-weight:850!important}
+#trabajos .trabajo-plan-card{padding:14px!important;margin:8px 0!important}
+#trabajos .trabajo-plan-card h3,#trabajos .trabajo-card h3{color:#172b43!important}
+#trabajos .trabajo-plan-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#trabajos .trabajo-plan-actions button{padding:7px 10px!important;font-size:11px!important}
+#trabajos .trabajo-progress{height:9px!important;background:#e6edf4!important;border-radius:20px!important;overflow:hidden}
+#trabajos .trabajo-progress span{background:#4d9acb!important;border-radius:20px!important}
+#trabajos .trabajo-estado{display:inline-flex;align-items:center;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:850}
+#trabajos .table-wrap{background:#fff!important;border:1px solid #dbe4ee!important;border-radius:11px!important;overflow:auto!important}
+#trabajos table{color:#263e55!important}
+#trabajos th{background:#eaf1f8!important;color:#294963!important;font-size:11px!important;font-weight:850!important}
+#trabajos td{color:#334b63!important;font-size:12px!important;line-height:1.45!important}
+#trabajos tbody tr:nth-child(even){background:#f8fafc!important}
+#trabajos tbody tr:hover{background:#eef6fc!important}
+#trabajos .trabajo-timeline-hours{background:#f1f6fb!important;color:#526579!important;border-color:#dbe4ee!important}
+#trabajos .trabajo-timeline-hours .timeline-label,#trabajos .trabajo-timeline-name{background:#fff!important;color:#294963!important}
+#trabajos .trabajo-timeline-row{border-color:#e1e9f0!important}
+#trabajos .trabajo-timeline-bar{background:#5b9bd5!important;color:#fff!important;border-radius:7px!important}
+#trabajos .trabajo-modal{background:rgba(15,35,55,.48)!important;backdrop-filter:blur(3px)}
+#trabajos .trabajo-modal-card{max-width:900px!important;padding:18px!important}
+#trabajos .message{color:#294963!important}
+@media(max-width:900px){
+ #trabajos .trabajo-month-grid{min-width:820px!important}
+ #trabajos .trabajo-day-cell{min-height:180px!important}
+ #trabajos .trabajo-week-grid{grid-template-columns:repeat(7,minmax(165px,1fr))!important}
+}
+@media(max-width:600px){
+ #trabajos{padding:10px!important}
+ #trabajos .trabajo-month-grid{min-width:790px!important}
+ #trabajos .trabajo-day-cell{min-height:150px!important;padding:7px!important}
+ #trabajos .trabajo-cal-item{padding:7px!important}
+ #trabajos .trabajo-cal-nav strong{flex-basis:100%;order:-1}
+ #trabajos .trabajo-day-row{grid-template-columns:1fr!important}
+ #trabajos .trabajo-toolbar>*{width:100%;min-width:0}
+ #trabajos .trabajo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #trabajos .trabajos-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){#trabajos *{transition:none!important}}
+</style>
 </head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
