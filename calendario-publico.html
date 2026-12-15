@@ -190,5 +190,6 @@ render();load();
 try{sb.channel('calendario-publico-reflejo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe()}catch(e){console.warn('Realtime no disponible',e)}
 setInterval(load,45000);
 
+</script>
 </body>
 </html>
