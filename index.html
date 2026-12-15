@@ -791,6 +791,58 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 }
 @media(prefers-reduced-motion:reduce){#trabajos *{transition:none!important}}
 </style>
+<style id="movilmax-compensacion-repartos">
+#compensaciones .reparto-panel{margin:16px 0!important;padding:18px!important}
+#compensaciones .reparto-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#compensaciones .reparto-head h3{margin:0 0 7px;color:#173d5d!important}
+#compensaciones .reparto-head .note{margin:0;max-width:780px}
+#compensaciones .reparto-tag{background:#e8f3fb;color:#175b8c;border:1px solid #cfe2f1;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:850}
+#compensaciones .reparto-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#compensaciones .reparto-wide{grid-column:1/-1}
+#compensaciones .reparto-form-grid input{width:100%}
+#compensaciones .reparto-cols{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+#compensaciones .reparto-group{min-width:0;background:#f8fbfe;border:1px solid #dbe7f1;border-radius:12px;padding:13px}
+#compensaciones .reparto-group-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #e1eaf2;margin-bottom:10px}
+#compensaciones .reparto-group-title b{display:block;color:#173d5d;font-size:14px}
+#compensaciones .reparto-group-title small{display:block;color:#617589;font-size:11px;margin-top:3px}
+#compensaciones .reparto-group-title strong{color:#176b9b;font-size:18px;white-space:nowrap}
+#compensaciones .reparto-admin-list{display:grid;gap:8px}
+#compensaciones .reparto-admin-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) auto;align-items:center;gap:8px}
+#compensaciones .reparto-admin-row label{font-size:11px;color:#536b80;font-weight:750}
+#compensaciones .reparto-admin-row input{min-width:0;width:100%;min-height:36px!important;font-size:12px!important}
+#compensaciones .reparto-admin-row b{font-size:12px;color:#174f7d;white-space:nowrap}
+#compensaciones .reparto-tech-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#compensaciones .reparto-tech-option{display:flex;align-items:center;gap:7px;padding:8px;background:#fff;border:1px solid #dce7f0;border-radius:8px;color:#29465f;font-size:11px;font-weight:650;min-width:0}
+#compensaciones .reparto-tech-option input{width:16px;height:16px;min-height:16px!important;accent-color:#2878ad;flex:0 0 auto}
+#compensaciones .reparto-tech-summary{margin-top:10px;color:#536b80;font-size:11px;font-weight:700}
+#compensaciones .reparto-preview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#compensaciones .reparto-preview>div{background:#f0f6fc;border:1px solid #dbe8f3;border-radius:9px;padding:10px}
+#compensaciones .reparto-preview small{display:block;color:#617589;font-size:10px;font-weight:700}
+#compensaciones .reparto-preview b{display:block;color:#174f7d;font-size:16px;margin-top:4px}
+#compensaciones .reparto-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#compensaciones .reparto-actions .message{margin:0}
+#compensaciones .reparto-accum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#compensaciones .reparto-accum-grid>div{background:#f8fbfe;border:1px solid #dbe7f1;border-radius:11px;padding:12px}
+#compensaciones .reparto-accum-grid h4{margin:0 0 9px;color:#31536f}
+#compensaciones .reparto-acum-list{display:grid;gap:6px}
+#compensaciones .reparto-acum-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 9px;background:#fff;border:1px solid #e2eaf1;border-radius:8px}
+#compensaciones .reparto-acum-row span{color:#40596f;font-size:12px;font-weight:650}
+#compensaciones .reparto-acum-row b{color:#176b9b;font-size:13px;white-space:nowrap}
+#compensaciones .reparto-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px}
+#compensaciones .reparto-history-head h3{margin:0}
+#compensaciones .reparto-history-head span{font-size:11px;color:#64788a;font-weight:750}
+#compensaciones .reparto-history-item{background:#fff;border:1px solid #dce6ef;border-radius:11px;padding:12px;margin:8px 0}
+#compensaciones .reparto-history-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#compensaciones .reparto-history-top b{color:#173d5d;font-size:14px}
+#compensaciones .reparto-history-top small{display:block;color:#607589;font-size:11px;margin-top:4px}
+#compensaciones .reparto-history-total{font-size:17px!important;color:#176b9b!important;white-space:nowrap}
+#compensaciones .reparto-history-split{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0;color:#536b80;font-size:11px}
+#compensaciones .reparto-history-split span{background:#f0f6fc;padding:5px 8px;border-radius:7px}
+#compensaciones .reparto-history-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+#compensaciones .reparto-history-actions button{font-size:11px!important;padding:6px 9px!important}
+@media(max-width:700px){#compensaciones .reparto-cols,#compensaciones .reparto-accum-grid{grid-template-columns:1fr}#compensaciones .reparto-preview{grid-template-columns:repeat(2,minmax(0,1fr))}#compensaciones .reparto-form-grid{grid-template-columns:1fr}#compensaciones .reparto-wide{grid-column:auto}}
+@media(max-width:460px){#compensaciones .reparto-admin-row{grid-template-columns:1fr auto}#compensaciones .reparto-admin-row label{grid-column:1/-1}#compensaciones .reparto-tech-select{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
@@ -920,6 +972,43 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
    <div class="controls"><div class="field"><label>Desde</label><input type="date" id="compDesde"></div><div class="field"><label>Hasta</label><input type="date" id="compHasta"></div><button type="button" onclick="cargarCompensaciones()">Filtrar</button><button type="button" class="secondary" onclick="exportarCompensacionesExcel()">Exportar Excel</button></div><div id="compLista" class="comp-list"><p class="note">Cargando registros...</p></div>
   </div>
  </div>
+ 
+ <div class="panel comp-panel reparto-panel" id="compRepartoPanel">
+  <div class="reparto-head"><div><h3>Calculadora de reparto 50 / 50</h3><p class="note">Registra un fondo y distribuye automáticamente la mitad entre 4 administrativos y la otra mitad entre los técnicos seleccionados. Cada registro se acumula en el historial.</p></div><span class="reparto-tag">Acumulativo</span></div>
+  <div class="reparto-form-grid">
+   <div class="field"><label for="repartoMonto">Monto total a distribuir (S/)</label><input id="repartoMonto" type="number" min="0.01" step="0.01" placeholder="Ej. 1500.00" oninput="calcularVistaReparto()"></div>
+   <div class="field"><label for="repartoFecha">Fecha del ingreso</label><input id="repartoFecha" type="date"></div>
+   <div class="field reparto-wide"><label for="repartoConcepto">Concepto / referencia</label><input id="repartoConcepto" type="text" maxlength="180" placeholder="Ej. Reparto de fondo de diciembre"></div>
+  </div>
+  <div class="reparto-cols">
+   <div class="reparto-group">
+    <div class="reparto-group-title"><div><b>Administrativos</b><small>50% del monto · 4 personas</small></div><strong id="repartoAdminTotal">S/ 0.00</strong></div>
+    <div class="reparto-admin-list">
+     <div class="reparto-admin-row"><label for="repartoAdmin1">Administrativo 1</label><input id="repartoAdmin1" type="text" maxlength="90" value="Administrativo 1" oninput="calcularVistaReparto()"><b id="repartoAdminMonto1">S/ 0.00</b></div><div class="reparto-admin-row"><label for="repartoAdmin2">Administrativo 2</label><input id="repartoAdmin2" type="text" maxlength="90" value="Administrativo 2" oninput="calcularVistaReparto()"><b id="repartoAdminMonto2">S/ 0.00</b></div><div class="reparto-admin-row"><label for="repartoAdmin3">Administrativo 3</label><input id="repartoAdmin3" type="text" maxlength="90" value="Administrativo 3" oninput="calcularVistaReparto()"><b id="repartoAdminMonto3">S/ 0.00</b></div><div class="reparto-admin-row"><label for="repartoAdmin4">Administrativo 4</label><input id="repartoAdmin4" type="text" maxlength="90" value="Administrativo 4" oninput="calcularVistaReparto()"><b id="repartoAdminMonto4">S/ 0.00</b></div>
+    </div>
+   </div>
+   <div class="reparto-group">
+    <div class="reparto-group-title"><div><b>Técnicos</b><small>50% del monto · normalmente 3</small></div><strong id="repartoTechTotal">S/ 0.00</strong></div>
+    <div id="repartoTecnicosSelect" class="reparto-tech-select"><span class="note">Cargando técnicos activos...</span></div>
+    <div class="reparto-tech-summary" id="repartoTechSummary">Selecciona los técnicos que participarán.</div>
+   </div>
+  </div>
+  <div class="reparto-preview">
+   <div><small>Fondo ingresado</small><b id="repartoPreviewTotal">S/ 0.00</b></div>
+   <div><small>50% administrativos</small><b id="repartoPreviewAdmin">S/ 0.00</b></div>
+   <div><small>50% técnicos</small><b id="repartoPreviewTech">S/ 0.00</b></div>
+   <div><small>Saldo sin distribuir</small><b id="repartoPreviewSaldo">S/ 0.00</b></div>
+  </div>
+  <div class="field"><label for="repartoObservacion">Observaciones (opcional)</label><textarea id="repartoObservacion" rows="2" maxlength="500" placeholder="Anotaciones del reparto..."></textarea></div>
+  <div class="reparto-actions"><button type="button" class="success" id="btnGuardarReparto" onclick="guardarRepartoCompensacion()">Guardar reparto y acumular</button><button type="button" class="secondary hidden" id="btnCancelarEdicionReparto" onclick="cancelarEdicionReparto()">Cancelar edición</button><span id="repartoMsg" class="message" role="status" aria-live="polite"></span></div>
+ </div>
+ <div class="panel comp-panel" id="compRepartoAcumulado">
+  <div class="reparto-head"><div><h3>Acumulado por persona</h3><p class="note">Suma histórica de todos los repartos registrados. Al editar o eliminar un reparto, estos totales se recalculan.</p></div><button type="button" class="secondary" onclick="cargarRepartosCompensacion()">Actualizar</button></div>
+  <div class="reparto-accum-grid"><div><h4>Administrativos</h4><div id="repartoAcumAdmins" class="reparto-acum-list">Sin registros.</div></div><div><h4>Técnicos</h4><div id="repartoAcumTechs" class="reparto-acum-list">Sin registros.</div></div></div>
+  <div class="reparto-history-head"><h3>Historial de repartos</h3><span id="repartoHistorialCount">0 registros</span></div>
+  <div id="repartoHistorial" class="reparto-history-list"><p class="note">Cargando historial...</p></div>
+ </div>
+
  <div class="panel comp-panel"><h3>Detalle por técnico</h3><p class="note">Cada fila corresponde a un técnico seleccionado en una instalación.</p><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Cliente</th><th>Inicio real</th><th>Fin real</th><th>Días</th><th>Técnico</th><th>Bonificación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="compDetalleTabla"><tr><td colspan="9">Sin registros.</td></tr></tbody></table></div></div>
 </section>
 </div></div>
@@ -1085,7 +1174,7 @@ async function copiarEnlaceCalendarioPublico(){
  }catch(e){prompt('Copia este enlace para compartir el calendario:',url);}
 }
 function toggleMenuSupervisor(){const shell=document.querySelector('#supervisorView .supervisor-shell');const btn=$('btnToggleSupervisorMenu');if(!shell||!btn)return;const collapsed=shell.classList.toggle('menu-collapsed');btn.setAttribute('aria-expanded',String(!collapsed));const label=btn.querySelector('.menu-toggle-label');if(label)label.textContent=collapsed?'Mostrar menú':'Ocultar menú';}
-function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones')cargarCompensaciones();document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
+function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones'){cargarCompensaciones();if(typeof cargarRepartosCompensacion==='function')cargarRepartosCompensacion();}document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
 async function cargarDia(){
  const f=$('fecha').value;
@@ -1951,4 +2040,23 @@ document.addEventListener('DOMContentLoaded',function(){
   btn.addEventListener('click',function(){try{localStorage.setItem('movilmax_menu_collapsed',shell.classList.contains('menu-collapsed')?'1':'0')}catch(e){}});
  }catch(e){}
 });
-</script></body></html>
+</script>
+<script id="movilmax-compensacion-repartos-js">
+let repartosCompensacionCache=[];
+let repartoEdicionId=null;
+const repartoDinero=n=>'S/ '+(Number(n)||0).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function repartoCentimos(total){return Math.round((Number(total)||0)*100)}
+function repartoDistribuir(centimos,cantidad){if(!cantidad)return[];const base=Math.floor(centimos/cantidad),resto=centimos%cantidad;return Array.from({length:cantidad},(_,i)=>(base+(i<resto?1:0))/100)}
+function repartoTecnicosSeleccionados(){return [...document.querySelectorAll('.reparto-tech-check:checked')].map(x=>Number(x.value)).filter(Number.isFinite)}
+function repartoPintarTecnicos(seleccionados=[]){const box=document.getElementById('repartoTecnicosSelect');if(!box)return;const activos=(tecnicos||[]).filter(t=>t.activo!==false);if(!activos.length){box.innerHTML='<span class="note">No hay técnicos activos para seleccionar.</span>';return}box.innerHTML=activos.map(t=>'<label class="reparto-tech-option"><input type="checkbox" class="reparto-tech-check" value="'+Number(t.id)+'" '+(seleccionados.includes(Number(t.id))?'checked':'')+' onchange="calcularVistaReparto()"> '+esc(t.nombre)+'</label>').join('');}
+function calcularVistaReparto(){const total=repartoCentimos(document.getElementById('repartoMonto')?.value||0);const adminPool=Math.round(total/2),techPool=total-adminPool;const adminNames=[1,2,3,4].map(n=>(document.getElementById('repartoAdmin'+n)?.value||('Administrativo '+n)).trim()||('Administrativo '+n));const adminParts=repartoDistribuir(adminPool,4),ids=repartoTecnicosSeleccionados();const techParts=repartoDistribuir(techPool,ids.length);document.getElementById('repartoAdminTotal').textContent=repartoDinero(adminPool/100);document.getElementById('repartoTechTotal').textContent=repartoDinero(techPool/100);[1,2,3,4].forEach((n,i)=>{const el=document.getElementById('repartoAdminMonto'+n);if(el)el.textContent=repartoDinero(adminParts[i])});document.getElementById('repartoPreviewTotal').textContent=repartoDinero(total/100);document.getElementById('repartoPreviewAdmin').textContent=repartoDinero(adminPool/100);document.getElementById('repartoPreviewTech').textContent=repartoDinero(techPool/100);document.getElementById('repartoPreviewSaldo').textContent=repartoDinero(0);const names=ids.map(id=>(tecnicos||[]).find(t=>Number(t.id)===id)?.nombre||('Técnico '+id));document.getElementById('repartoTechSummary').textContent=ids.length?ids.length+' técnico(s) seleccionados · '+names.map((n,i)=>n+': '+repartoDinero(techParts[i])).join(' · '):'Selecciona los técnicos que participarán.';return{total:total/100,administrativos:adminNames.map((nombre,i)=>({nombre,monto:adminParts[i]})),tecnicos:ids.map((id,i)=>({id,nombre:names[i],monto:techParts[i]}))};}
+function repartoMensaje(texto,error=false){const el=document.getElementById('repartoMsg');if(el){el.textContent=texto;el.className='message '+(error?'error':'success')}}
+async function cargarRepartosCompensacion(){if(rolActual!=='supervisor')return;try{const {data,error}=await sb.from('compensacion_repartos').select('*').order('fecha',{ascending:false}).order('created_at',{ascending:false}).limit(1000);if(error)throw error;repartosCompensacionCache=data||[];renderRepartosCompensacion();if(!repartoEdicionId&&document.getElementById('repartoFecha')&&!document.getElementById('repartoFecha').value)document.getElementById('repartoFecha').value=fechaHoy();if(document.getElementById('repartoTecnicosSelect')&&!document.querySelector('.reparto-tech-check'))repartoPintarTecnicos((tecnicos||[]).filter(t=>t.activo!==false).slice(0,3).map(t=>Number(t.id)));calcularVistaReparto()}catch(e){console.error('Repartos de compensación:',e);const el=document.getElementById('repartoHistorial');if(el)el.innerHTML='<p class="note">No se pudo cargar el historial: '+esc(e.message||String(e))+'</p>';repartoMensaje('Error al cargar repartos: '+(e.message||String(e)),true)}}
+async function guardarRepartoCompensacion(){try{if(rolActual!=='supervisor')throw new Error('Solo el supervisor puede registrar repartos.');const dist=calcularVistaReparto();if(!(dist.total>0))throw new Error('Ingresa un monto mayor que cero.');if(dist.tecnicos.length<1)throw new Error('Selecciona al menos un técnico.');if(new Set(dist.administrativos.map(x=>x.nombre.toLowerCase())).size!==4)throw new Error('Los cuatro nombres administrativos deben ser distintos.');const fecha=document.getElementById('repartoFecha').value;if(!fecha)throw new Error('Selecciona la fecha del ingreso.');const {data:user,error:userErr}=await sb.auth.getUser();if(userErr)throw userErr;if(!user?.user?.id)throw new Error('La sesión expiró. Inicia sesión nuevamente.');const payload={fecha,monto_total:dist.total,observacion:document.getElementById('repartoObservacion').value.trim()||document.getElementById('repartoConcepto').value.trim()||null,administrativos:dist.administrativos,tecnicos:dist.tecnicos,updated_at:new Date().toISOString()};let result;if(repartoEdicionId){result=await sb.from('compensacion_repartos').update(payload).eq('id',repartoEdicionId).select('id').single()}else{result=await sb.from('compensacion_repartos').insert({...payload,creado_por:user.user.id}).select('id').single()}if(result.error)throw result.error;repartoMensaje(repartoEdicionId?'Reparto actualizado. Los acumulados se recalcularon.':'Reparto guardado y acumulado correctamente.');cancelarEdicionReparto(false);await cargarRepartosCompensacion()}catch(e){console.error(e);repartoMensaje('No se pudo guardar: '+(e.message||String(e)),true)}}
+function editarRepartoCompensacion(id){const r=repartosCompensacionCache.find(x=>x.id===id);if(!r)return;repartoEdicionId=id;document.getElementById('repartoMonto').value=Number(r.monto_total).toFixed(2);document.getElementById('repartoFecha').value=r.fecha;document.getElementById('repartoConcepto').value=r.observacion||'';document.getElementById('repartoObservacion').value=r.observacion||'';(r.administrativos||[]).forEach((x,i)=>{const el=document.getElementById('repartoAdmin'+(i+1));if(el)el.value=x.nombre||('Administrativo '+(i+1))});repartoPintarTecnicos((r.tecnicos||[]).map(x=>Number(x.id)));document.getElementById('btnGuardarReparto').textContent='Guardar cambios del reparto';document.getElementById('btnCancelarEdicionReparto').classList.remove('hidden');calcularVistaReparto();document.getElementById('compRepartoPanel').scrollIntoView({behavior:'smooth',block:'start'});repartoMensaje('Editando reparto. Al guardar se reemplazará su distribución anterior.')}
+function cancelarEdicionReparto(limpiar=true){repartoEdicionId=null;document.getElementById('repartoMonto').value='';document.getElementById('repartoConcepto').value='';document.getElementById('repartoObservacion').value='';document.getElementById('repartoFecha').value=fechaHoy();[1,2,3,4].forEach(n=>document.getElementById('repartoAdmin'+n).value='Administrativo '+n);repartoPintarTecnicos((tecnicos||[]).filter(t=>t.activo!==false).slice(0,3).map(t=>Number(t.id)));document.getElementById('btnGuardarReparto').textContent='Guardar reparto y acumular';document.getElementById('btnCancelarEdicionReparto').classList.add('hidden');calcularVistaReparto();if(limpiar)repartoMensaje('Edición cancelada.')}
+async function eliminarRepartoCompensacion(id){const r=repartosCompensacionCache.find(x=>x.id===id);if(!r)return;if(!confirm('¿Eliminar este reparto de '+repartoDinero(r.monto_total)+'? Se descontará de los acumulados de todos los participantes. Esta acción no se puede deshacer.'))return;try{const {error}=await sb.from('compensacion_repartos').delete().eq('id',id);if(error)throw error;repartoMensaje('Reparto eliminado y acumulados recalculados.');if(repartoEdicionId===id)cancelarEdicionReparto(false);await cargarRepartosCompensacion()}catch(e){repartoMensaje('No se pudo eliminar: '+(e.message||String(e)),true)}}
+function renderRepartosCompensacion(){const admins={},techs={};let total=0;for(const r of repartosCompensacionCache){total+=Number(r.monto_total)||0;for(const x of r.administrativos||[]){const k=String(x.nombre||'Administrativo');admins[k]=(admins[k]||0)+Number(x.monto||0)}for(const x of r.tecnicos||[]){const k=String(x.id??x.nombre);if(!techs[k])techs[k]={nombre:x.nombre||('Técnico '+k),monto:0};techs[k].monto+=Number(x.monto||0)}}const renderRows=obj=>Object.entries(obj).sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([n,v])=>'<div class="reparto-acum-row"><span>'+esc(typeof v==='object'?v.nombre:n)+'</span><b>'+repartoDinero(typeof v==='object'?v.monto:v)+'</b></div>').join('')||'<p class="note">Sin registros acumulados.</p>';document.getElementById('repartoAcumAdmins').innerHTML=renderRows(admins);document.getElementById('repartoAcumTechs').innerHTML=renderRows(techs);document.getElementById('repartoHistorialCount').textContent=repartosCompensacionCache.length+' registro(s) · '+repartoDinero(total)+' total';document.getElementById('repartoHistorial').innerHTML=repartosCompensacionCache.map(r=>{const ad=(r.administrativos||[]).map(x=>esc(x.nombre)+': '+repartoDinero(x.monto)).join(' · '),te=(r.tecnicos||[]).map(x=>esc(x.nombre)+': '+repartoDinero(x.monto)).join(' · ');return '<article class="reparto-history-item"><div class="reparto-history-top"><div><b>'+esc(r.observacion||'Reparto de fondo')+'</b><small>'+esc(r.fecha)+' · '+(r.tecnicos||[]).length+' técnico(s) · 4 administrativos</small></div><b class="reparto-history-total">'+repartoDinero(r.monto_total)+'</b></div><div class="reparto-history-split"><span>Administrativos 50%: '+repartoDinero((r.administrativos||[]).reduce((s,x)=>s+Number(x.monto||0),0))+'</span><span>Técnicos 50%: '+repartoDinero((r.tecnicos||[]).reduce((s,x)=>s+Number(x.monto||0),0))+'</span></div><small class="comp-muted">'+ad+'</small><br><small class="comp-muted">'+te+'</small><div class="reparto-history-actions"><button type="button" class="small secondary" onclick="editarRepartoCompensacion(\''+r.id+'\')">Editar</button><button type="button" class="small danger" onclick="eliminarRepartoCompensacion(\''+r.id+'\')">Eliminar</button></div></article>'}).join('')||'<p class="note">Todavía no hay repartos registrados.</p>'}
+</script>
+
+</body></html>
