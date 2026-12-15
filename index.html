@@ -2086,20 +2086,25 @@ async function guardarEdicionCompensacion(){
  }catch(e){msg('compMsg','No se pudieron guardar los cambios: '+e.message,true)}
 }
 async function eliminarCompensacion(id){
- try{
-  if(rolActual!=='supervisor')throw new Error('Solo el supervisor puede eliminar registros.');
-  const c=compensacionesCache.find(x=>String(x.id)===String(id));
-  if(!c)throw new Error('No se encontró el registro.');
-  if(c.estado==='pagada')throw new Error('No se puede eliminar un registro pagado; conserva el historial financiero.');
-  if(!confirm('¿Eliminar por completo la compensación del ticket '+(c.ticket_codigo||'')+'? Se eliminará el registro principal y TODOS sus participantes y montos. Esta acción no se puede deshacer.'))return;
-  const r=await sb.from('compensaciones').delete().eq('id',id).select('id').maybeSingle();
-  if(r.error)throw r.error;
-  if(!r.data)throw new Error('No se eliminó el registro. Verifica los permisos de supervisor.');
-  cancelarEdicionCompensacion();await cargarCompensaciones();
-  msg('compMsg','Registro principal eliminado junto con todos sus participantes y montos.');
- }catch(e){msg('compMsg','No se pudo eliminar: '+e.message,true)}
+  try{
+   if(rolActual!=='supervisor')throw new Error('Solo el supervisor puede eliminar registros.');
+   const c=compensacionesCache.find(x=>String(x.id)===String(id));
+   if(!c)throw new Error('No se encontró el registro.');
+   if(c.estado==='pagada')throw new Error('No se puede eliminar un registro pagado; conserva el historial financiero.');
+   if(!confirm('¿Eliminar por completo la compensación del ticket '+(c.ticket_codigo||'')+'? Se eliminará el registro principal y TODOS sus participantes y montos. Esta acción no se puede deshacer.'))return;
+   const r=await sb.from('compensaciones').delete().eq('id',id).select('id').maybeSingle();
+   if(r.error)throw r.error;
+   if(!r.data)throw new Error('No se eliminó el registro. Verifica los permisos de supervisor.');
+   // La eliminación ya fue confirmada por Supabase. No ejecutar el helper del editor:
+   // evita que un error de estado interno se muestre como si la eliminación hubiera fallado.
+   const editBox=document.getElementById('compEditBox');if(editBox)editBox.remove();
+   msg('compMsg','Registro principal eliminado junto con todos sus participantes y montos.');
+   try{await cargarCompensaciones()}catch(refreshError){
+    console.error('El registro se eliminó, pero no se pudo refrescar la lista:',refreshError);
+    msg('compMsg','El registro fue eliminado correctamente. Actualiza la lista para ver los cambios.',true);
+   }
+  }catch(e){msg('compMsg','No se pudo eliminar: '+e.message,true)}
 }
-
 async function aprobarCompensacion(id){if(!confirm('¿Aprobar esta compensación?'))return;try{const {data:u}=await sb.auth.getUser();const r=await sb.from('compensaciones').update({estado:'aprobada',aprobado_por_uid:u.user.id,aprobado_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',id).eq('estado','pendiente_aprobacion');if(r.error)throw r.error;await cargarCompensaciones();msg('compMsg','Compensación aprobada.')}catch(e){msg('compMsg','No se pudo aprobar: '+e.message,true)}}
 async function rechazarCompensacion(id){const motivo=prompt('Motivo del rechazo:');if(motivo===null)return;try{const r=await sb.from('compensaciones').update({estado:'rechazada',observacion:motivo.trim()||'Rechazada por supervisor',updated_at:new Date().toISOString()}).eq('id',id).eq('estado','pendiente_aprobacion');if(r.error)throw r.error;await cargarCompensaciones();msg('compMsg','Compensación rechazada.')}catch(e){msg('compMsg','No se pudo rechazar: '+e.message,true)}}
 async function reactivarCompensacion(id){if(!confirm('¿Reactivar esta compensación para volver a revisarla?'))return;try{const r=await sb.from('compensaciones').update({estado:'pendiente_aprobacion',aprobado_por_uid:null,aprobado_at:null,updated_at:new Date().toISOString()}).eq('id',id).eq('estado','rechazada');if(r.error)throw r.error;await cargarCompensaciones()}catch(e){msg('compMsg','No se pudo reactivar: '+e.message,true)}}
