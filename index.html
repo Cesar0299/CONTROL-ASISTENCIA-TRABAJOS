@@ -1311,21 +1311,8 @@ async function subirFoto(tipo,id){const f=fotos[tipo];if(!f)return null;const pa
 async function buscarGuardiaActiva(tecnico_id,fecha){const {data,error}=await sb.from('guardias_on_call').select('id,tecnico_id,fecha_inicio,fecha_fin,bono_fijo,sla_limite_minutos,estado').eq('tecnico_id',tecnico_id).lte('fecha_inicio',fecha).gte('fecha_fin',fecha).eq('estado','asignada').order('fecha_inicio',{ascending:false}).limit(1);if(error)throw error;return data?.[0]||null}
 function minutosSla(aviso,solucion){if(!aviso||!solucion)return null;return Math.round((new Date(solucion)-new Date(aviso))/60000)}
 function duracionEntre(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/60000)}
-async function actualizarSlaVista(consultarGuardia=true){
- const ti=$('heTecnicoInicio').value,tf=$('heTecnicoFin').value,ni=$('heNocInicio').value,nf=$('heNocFin').value,mi=$('heMedicionInicio').value,tecnicoId=$('heTecnico')?.value,t=tecnicoPorId(tecnicoId),tz=t?.zona_horaria||'America/Lima';
- const mt=duracionEntreZonas(ti,tf,tz,tz),mn=duracionEntreZonas(ni,nf,'America/Lima','America/Lima'),sla=duracionEntreZonas(mi,nf,tz,'America/Lima');
- const mostrarDuracion=n=>n===null?'':!Number.isFinite(n)?'Revisar fecha/hora':n<0?'Revisar fechas':fmtMin(n);
- $('heTecnicoDuracion').value=mostrarDuracion(mt);
- $('heNocDuracion').value=mostrarDuracion(mn);
- $('heMedicionDuracion').value=mostrarDuracion(sla);
- let limite=Number(configSistemaCache.guardias?.sla_minutos??240);
- if(consultarGuardia&&tecnicoId&&$('heFecha')?.value){try{const g=await buscarGuardiaActiva(tecnicoId,$('heFecha').value);if(g?.sla_limite_minutos)limite=Number(g.sla_limite_minutos)}catch(e){console.warn('No se pudo leer el SLA de la guardia:',e.message)}}
- $('heSlaTecnicoResultado').value=sla===null?'Pendiente: falta medición o cierre NOC':!Number.isFinite(sla)?'Revisar fecha/hora':sla<0?'Revisar fechas':sla<=limite?`CUMPLE · ${fmtMin(sla)}`:`INCUMPLE · ${fmtMin(sla)}`;
- $('heSlaNocResultado').value=mn===null?'Pendiente de horarios NOC':!Number.isFinite(mn)?'Revisar fecha/hora':mn<0?'Revisar fechas':fmtMin(mn);
-}
-// Delegación de eventos: también funciona si la vista del formulario se vuelve a renderizar.
-const camposCalculoHoras=new Set(['heTecnicoInicio','heTecnicoFin','heNocInicio','heNocFin','heMedicionInicio']);
-document.addEventListener('input',e=>{if(camposCalculoHoras.has(e.target?.id))actualizarSlaVista(false);});
+// El cálculo de intervención se gestiona en el módulo independiente al final del documento.
+});
 document.addEventListener('change',e=>{if(camposCalculoHoras.has(e.target?.id)||e.target?.id==='heTecnico'||e.target?.id==='heFecha')actualizarSlaVista(true);});
 actualizarSlaVista(false);
 async function guardarHoraExtra(){const editingId=$('heId').value||null,storageId=editingId||crypto.randomUUID(),tecnico_id=$('heTecnico').value,fecha=$('heFecha').value,ti=$('heTecnicoInicio').value,tf=$('heTecnicoFin').value,ni=$('heNocInicio').value,nf=$('heNocFin').value,mi=$('heMedicionInicio').value;if(!tecnico_id||!fecha||!$('heTicket').value.trim()||!ti||!tf||!ni||!nf||!mi)return msg('heMsg','Completa técnico, ticket, horario del técnico, horario NOC y hora de medición inicial.',true);if(!fotos.inicio&&!editingId)return msg('heMsg','Adjunta la foto de inicio del técnico.',true);if(!fotos.fin&&!editingId)return msg('heMsg','Adjunta la foto de fin del técnico.',true);if(!fotos.medicion&&!editingId)return msg('heMsg','Adjunta la tercera foto de medición.',true);const tz=tecnicoPorId(tecnico_id)?.zona_horaria||'America/Lima',minsTec=duracionEntreZonas(ti,tf,tz,tz),minsNoc=duracionEntreZonas(ni,nf,'America/Lima','America/Lima'),minsSla=duracionEntreZonas(mi,nf,tz,'America/Lima');if([minsTec,minsNoc,minsSla].some(x=>x!==null&&x<0))return msg('heMsg','Revisa las fechas: cada hora final debe ser posterior a su hora inicial.',true);if(minsSla===null)return msg('heMsg','Para calcular el SLA On Call se necesita la medición inicial y el cierre del ticket NOC.',true);const rutasSubidas=[];try{const guardia=await buscarGuardiaActiva(tecnico_id,fecha);let old={};if(editingId){const {data,error}=await sb.from('horas_extra').select('foto_inicio,foto_fin,foto_medicion').eq('id',editingId).single();if(error)throw error;old=data||{}}const foto_inicio=fotos.inicio?await subirFoto('inicio',storageId):old.foto_inicio||null;if(fotos.inicio&&!editingId)rutasSubidas.push(foto_inicio);const foto_fin=fotos.fin?await subirFoto('fin',storageId):old.foto_fin||null;if(fotos.fin&&!editingId)rutasSubidas.push(foto_fin);const foto_medicion=fotos.medicion?await subirFoto('medicion',storageId):old.foto_medicion||null;if(fotos.medicion&&!editingId)rutasSubidas.push(foto_medicion);const tecnico_inicio_at=instanteZona(ti,tz).toISOString(),tecnico_fin_at=instanteZona(tf,tz).toISOString(),noc_inicio_at=instanteZona(ni,'America/Lima').toISOString(),noc_fin_at=instanteZona(nf,'America/Lima').toISOString(),medicion_inicio_at=instanteZona(mi,tz).toISOString();const limiteSla=Number(guardia?.sla_limite_minutos??configSistemaCache.guardias?.sla_minutos??240),slaOk=minsSla<=limiteSla;const row={tecnico_id,fecha,ticket:$('heTicket').value.trim(),tipo:$('heTipo').value,inicio:tecnico_inicio_at,fin:tecnico_fin_at,descripcion:$('heDescripcion').value.trim(),foto_inicio,foto_fin,foto_medicion,tecnico_inicio_at,tecnico_fin_at,noc_inicio_at,noc_fin_at,medicion_inicio_at,guardia_id:guardia?.id||null,hora_aviso:medicion_inicio_at,hora_solucion:noc_fin_at,sla_minutos:minsSla,sla_cumple:slaOk,sla_tecnico_minutos:minsTec,sla_tecnico_cumple:null};const {error}=editingId?await sb.from('horas_extra').update(row).eq('id',editingId):await sb.from('horas_extra').insert(row);if(error)throw error;msg('heMsg',`Intervención guardada. Técnico: ${fmtMin(minsTec)} · Gestión NOC: ${minsNoc===null?'Pendiente':fmtMin(minsNoc)} · SLA On Call (medición → cierre NOC): ${fmtMin(minsSla)} · ${slaOk?'CUMPLE':'INCUMPLE'}. ${guardia?'Vinculada a guardia.':''}`);limpiarHoras();await listarHorasExtra();await listarGuardias()}catch(e){if(!editingId&&rutasSubidas.length){try{const {error:cleanupError}=await sb.storage.from(BUCKET).remove(rutasSubidas);if(cleanupError)console.warn('No se pudieron limpiar evidencias de un registro que no se guardó:',cleanupError.message)}catch(cleanupError){console.warn('Limpieza de evidencias fallida:',cleanupError)}}msg('heMsg','Error al guardar: '+e.message,true)}}
@@ -2318,6 +2305,124 @@ function editarRepartoCompensacion(id){const r=repartosCompensacionCache.find(x=
 function cancelarEdicionReparto(limpiar=true){repartoEdicionId=null;document.getElementById('repartoMonto').value='';document.getElementById('repartoConcepto').value='';document.getElementById('repartoObservacion').value='';repartoPintarTecnicos((tecnicos||[]).filter(t=>t.activo!==false&&t.habilita_compensaciones!==false).slice(0,3).map(t=>Number(t.id)));repartoPintarAdministrativos([]);document.getElementById('btnGuardarReparto').textContent='Guardar reparto y acumular';document.getElementById('btnCancelarEdicionReparto').classList.add('hidden');calcularVistaReparto();if(limpiar)repartoMensaje('Edición cancelada.')}
 async function eliminarRepartoCompensacion(id){const r=repartosCompensacionCache.find(x=>x.id===id);if(!r)return;if(!confirm('¿Eliminar este reparto de '+repartoDinero(r.monto_total)+'? Se descontará de los acumulados de todos los participantes. Esta acción no se puede deshacer.'))return;try{const {error}=await sb.from('compensacion_repartos').delete().eq('id',id);if(error)throw error;repartoMensaje('Reparto eliminado y acumulados recalculados.');if(repartoEdicionId===id)cancelarEdicionReparto(false);await cargarRepartosCompensacion()}catch(e){repartoMensaje('No se pudo eliminar: '+(e.message||String(e)),true)}}
 function renderRepartosCompensacion(){const admins={},techs={};let total=0;for(const r of repartosCompensacionCache){total+=Number(r.monto_total)||0;for(const x of r.administrativos||[]){const k=String(x.id??x.nombre);if(!admins[k])admins[k]={nombre:x.nombre||'Administrativo',monto:0};admins[k].monto+=Number(x.monto||0)}for(const x of r.tecnicos||[]){const k=String(x.id??x.nombre);if(!techs[k])techs[k]={nombre:x.nombre||'Técnico',monto:0};techs[k].monto+=Number(x.monto||0)}}const renderRows=obj=>Object.entries(obj).sort((a,b)=>a[1].nombre.localeCompare(b[1].nombre,'es')).map(([,v])=>'<div class="reparto-acum-row"><span>'+esc(v.nombre)+'</span><b>'+repartoDinero(v.monto)+'</b></div>').join('')||'<p class="note">Sin registros acumulados.</p>';document.getElementById('repartoAcumAdmins').innerHTML=renderRows(admins);document.getElementById('repartoAcumTechs').innerHTML=renderRows(techs);document.getElementById('repartoHistorialCount').textContent=repartosCompensacionCache.length+' registro(s) · '+repartoDinero(total)+' total';document.getElementById('repartoHistorial').innerHTML=repartosCompensacionCache.map(r=>{const people=[...(r.administrativos||[]),...(r.tecnicos||[])],lines=people.map(x=>esc(x.nombre)+': '+repartoDinero(x.monto)).join(' · ');return '<article class="reparto-history-item"><div class="reparto-history-top"><div><b>'+esc(r.concepto||'Distribución de ganancia')+'</b><small>'+esc(r.fecha)+' · '+people.length+' participante(s) · partes iguales</small></div><b class="reparto-history-total">'+repartoDinero(r.monto_total)+'</b></div><div class="comp-muted">'+lines+'</div><div class="reparto-history-actions"><button type="button" class="small secondary" onclick="editarRepartoCompensacion(\''+r.id+'\')">Editar</button><button type="button" class="small danger" onclick="eliminarRepartoCompensacion(\''+r.id+'\')">Eliminar</button></div></article>'}).join('')||'<p class="note">Todavía no hay repartos registrados.</p>'}
+</script>
+
+<script id="movilmax-intervention-calculator">
+(function(){
+  const $id = id => document.getElementById(id);
+  const ids = ['heTecnicoInicio','heTecnicoFin','heNocInicio','heNocFin','heMedicionInicio'];
+  let limiteSla = 240;
+  let consultaActual = 0;
+
+  function instanteEnZona(valor, zona){
+    if(!valor) return null;
+    const partes = valor.split('T');
+    if(partes.length !== 2) return null;
+    const [y,mes,dia] = partes[0].split('-').map(Number);
+    const [hora,minuto] = partes[1].split(':').map(Number);
+    if(![y,mes,dia,hora,minuto].every(Number.isFinite)) return null;
+    const objetivo = Date.UTC(y,mes-1,dia,hora,minuto,0);
+    let estimado = objetivo;
+    try {
+      for(let i=0;i<4;i++){
+        const p = new Intl.DateTimeFormat('en-CA',{
+          timeZone:zona,year:'numeric',month:'2-digit',day:'2-digit',
+          hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+        }).formatToParts(new Date(estimado)).reduce((o,x)=>(o[x.type]=x.value,o),{});
+        const representado = Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second));
+        estimado += objetivo-representado;
+      }
+      return new Date(estimado);
+    } catch(e) {
+      console.warn('Zona horaria inválida en cálculo de intervención:',zona,e);
+      return new Date(valor);
+    }
+  }
+
+  function minutosEntre(a,b,zonaA,zonaB){
+    if(!a||!b) return null;
+    const inicio=instanteEnZona(a,zonaA),fin=instanteEnZona(b,zonaB);
+    if(!inicio||!fin||!Number.isFinite(inicio.getTime())||!Number.isFinite(fin.getTime())) return NaN;
+    return Math.round((fin-inicio)/60000);
+  }
+
+  function formatoMinutos(n){
+    n=Math.max(0,Math.round(n||0));
+    return Math.floor(n/60)+' h '+String(n%60).padStart(2,'0')+' min';
+  }
+
+  function zonaTecnico(){
+    const id=$id('heTecnico')?.value;
+    try {
+      if(typeof tecnicoPorId==='function'){
+        const t=tecnicoPorId(id);
+        if(t?.zona_horaria) return t.zona_horaria;
+      }
+    } catch(e) { console.warn('No se pudo leer la zona horaria del técnico:',e); }
+    return 'America/Lima';
+  }
+
+  function recalcular(){
+    const ti=$id('heTecnicoInicio')?.value||'';
+    const tf=$id('heTecnicoFin')?.value||'';
+    const ni=$id('heNocInicio')?.value||'';
+    const nf=$id('heNocFin')?.value||'';
+    const mi=$id('heMedicionInicio')?.value||'';
+    const tz=zonaTecnico();
+    const mt=minutosEntre(ti,tf,tz,tz);
+    const mn=minutosEntre(ni,nf,'America/Lima','America/Lima');
+    const sla=minutosEntre(mi,nf,tz,'America/Lima');
+    const mostrar=n=>n===null?'':!Number.isFinite(n)?'Revisar fecha/hora':n<0?'Revisar fechas':formatoMinutos(n);
+
+    if($id('heTecnicoDuracion')) $id('heTecnicoDuracion').value=mostrar(mt);
+    if($id('heNocDuracion')) $id('heNocDuracion').value=mostrar(mn);
+    if($id('heMedicionDuracion')) $id('heMedicionDuracion').value=mostrar(sla);
+    if($id('heSlaTecnicoResultado')){
+      $id('heSlaTecnicoResultado').value=sla===null?'Pendiente: falta medición o cierre NOC':
+        !Number.isFinite(sla)?'Revisar fecha/hora':sla<0?'Revisar fechas':
+        sla<=limiteSla?'CUMPLE · '+formatoMinutos(sla):'INCUMPLE · '+formatoMinutos(sla);
+    }
+    if($id('heSlaNocResultado')){
+      $id('heSlaNocResultado').value=mn===null?'Pendiente de horarios NOC':
+        !Number.isFinite(mn)?'Revisar fecha/hora':mn<0?'Revisar fechas':formatoMinutos(mn);
+    }
+  }
+
+  async function actualizarLimiteGuardia(){
+    const version=++consultaActual;
+    let limite=240;
+    try {
+      if(typeof configSistemaCache!=='undefined'&&configSistemaCache?.guardias?.sla_minutos!=null){
+        limite=Number(configSistemaCache.guardias.sla_minutos)||240;
+      }
+      const tecnicoId=$id('heTecnico')?.value;
+      const fecha=$id('heFecha')?.value;
+      if(tecnicoId&&fecha&&typeof buscarGuardiaActiva==='function'){
+        const g=await buscarGuardiaActiva(tecnicoId,fecha);
+        if(g?.sla_limite_minutos) limite=Number(g.sla_limite_minutos)||limite;
+      }
+    } catch(e) { console.warn('Se usará el SLA configurado por defecto:',e); }
+    if(version===consultaActual){limiteSla=limite;recalcular();}
+  }
+
+  window.actualizarSlaVista=function(consultarGuardia=true){
+    recalcular();
+    if(consultarGuardia) actualizarLimiteGuardia();
+  };
+
+  ids.forEach(id=>{
+    const el=$id(id);
+    if(!el) return;
+    el.addEventListener('input',()=>recalcular());
+    el.addEventListener('change',()=>recalcular());
+    el.addEventListener('blur',()=>recalcular());
+  });
+  ['heTecnico','heFecha'].forEach(id=>{
+    const el=$id(id);
+    if(el) el.addEventListener('change',()=>window.actualizarSlaVista(true));
+  });
+  window.actualizarSlaVista(false);
+})();
 </script>
 
 </body></html>
