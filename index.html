@@ -906,6 +906,7 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
   <button type="button" onclick="abrirTab('personal',this)">♙ Personal</button>
   <button type="button" onclick="abrirTab('validaciones',this)">✓ Validaciones <span id="badgePendientes"></span></button>
   <button type="button" onclick="abrirTab('compensaciones',this)">＄ Compensaciones</button>
+  <button type="button" onclick="abrirTab('configuraciones',this)">⚙ Configuraciones</button>
  </div></details>
  <details class="nav-group"><summary>Gestión de trabajos</summary><div class="nav-group-items">
   <button type="button" onclick="abrirTab('trabajos',this)">▦ Programación</button>
@@ -943,6 +944,17 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 <div class="table-wrap"><table style="min-width:520px"><thead><tr><th>Fecha</th><th>Descripción</th><th>Acción</th></tr></thead><tbody id="tablaFeriados"><tr><td colspan="3">Cargando calendario...</td></tr></tbody></table></div>
 <h3>Procesar fechas pendientes</h3><p class="note">Permite recuperar fechas anteriores. No duplica ni modifica registros existentes ni correcciones del supervisor.</p>
 <div class="controls"><div class="field"><label>Desde</label><input type="date" id="calDesde"></div><div class="field"><label>Hasta</label><input type="date" id="calHasta"></div><button type="button" onclick="procesarCalendario()">Procesar fechas seleccionadas</button></div></section>
+<section id="configuraciones" class="tab"><h2>Configuraciones</h2><p class="note">Administra los tipos de trabajo disponibles para las nuevas programaciones. Puedes agregar, editar, activar, desactivar o eliminar tipos. Los trabajos anteriores conservan su información.</p> <div class="panel" id="trabajosTiposAdminPanel" style="margin-top:12px">
+  <h3 style="margin-top:0">Administrar tipos de trabajo</h3>
+  <p class="note">Puedes agregar, cambiar el nombre o eliminar tipos. Los cambios afectan las nuevas programaciones; los tickets anteriores conservan el tipo con el que fueron creados.</p>
+  <div class="controls">
+   <div class="field grow"><label>Nombre del tipo</label><input id="trabajoTipoNuevoNombre" maxlength="100" placeholder="Ej. Tendido de fibra aérea"></div>
+   <button type="button" class="success" id="btnGuardarTipoTrabajo" onclick="guardarTipoTrabajo()">＋ Agregar tipo</button>
+   <button type="button" class="secondary hidden" id="btnCancelarTipoTrabajo" onclick="cancelarEdicionTipoTrabajo()">Cancelar edición</button>
+  </div>
+  <div id="trabajosTiposAdminLista"></div>
+  <div id="trabajosTiposAdminMsg" class="message" role="status" aria-live="polite"></div>
+ </div></section>
 <section id="validaciones" class="tab"><h2>Validaciones pendientes</h2><p class="note">Solo lo aprobado se incorpora a los reportes oficiales. Puedes revisar y corregir desde los historiales después de validar.</p><h3>Asistencia diaria</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Ingreso / evidencia</th><th>Salida / evidencia</th><th>Observación</th><th>Validar entrada</th><th>Validar salida</th></tr></thead><tbody id="tablaValAsistencia"></tbody></table></div><h3>Guardias ON CALL</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Disponibilidad reportada</th><th>Observación</th><th>Acción</th></tr></thead><tbody id="tablaValGuardias"></tbody></table></div><h3>Permisos, descansos médicos y justificaciones</h3><div class="table-wrap"><table><thead><tr><th>Periodo</th><th>Técnico</th><th>Tipo</th><th>Motivo</th><th>Documento</th><th>Acción</th></tr></thead><tbody id="tablaValPermisos"></tbody></table></div><div id="valMsg" class="message"></div></section>
 <section id="trabajos" class="tab">
  <h2>Calendario y seguimiento de trabajos</h2>
@@ -971,17 +983,7 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
   <div class="trabajo-actions"><button type="button" class="success" onclick="crearTrabajoMovilmax()">＋ Crear y asignar trabajo</button></div>
   <div id="trabajoSupervisorMsg" class="message" role="status" aria-live="polite"></div>
  </div>
- <div class="panel" id="trabajosTiposAdminPanel" style="margin-top:12px">
-  <h3 style="margin-top:0">Administrar tipos de trabajo</h3>
-  <p class="note">Puedes agregar, cambiar el nombre o eliminar tipos. Los cambios afectan las nuevas programaciones; los tickets anteriores conservan el tipo con el que fueron creados.</p>
-  <div class="controls">
-   <div class="field grow"><label>Nombre del tipo</label><input id="trabajoTipoNuevoNombre" maxlength="100" placeholder="Ej. Tendido de fibra aérea"></div>
-   <button type="button" class="success" id="btnGuardarTipoTrabajo" onclick="guardarTipoTrabajo()">＋ Agregar tipo</button>
-   <button type="button" class="secondary hidden" id="btnCancelarTipoTrabajo" onclick="cancelarEdicionTipoTrabajo()">Cancelar edición</button>
-  </div>
-  <div id="trabajosTiposAdminLista"></div>
-  <div id="trabajosTiposAdminMsg" class="message" role="status" aria-live="polite"></div>
- </div>
+
  <div class="trabajo-kpis" id="trabajoKpis"></div>
  <div class="trabajo-toolbar">
   <input id="trabajoBuscar" placeholder="Buscar ticket, tipo, nodo, dirección o técnico..." oninput="renderPlanificadorTrabajos()">
@@ -1201,7 +1203,7 @@ async function copiarEnlaceCalendarioPublico(){
  }catch(e){prompt('Copia este enlace para compartir el calendario:',url);}
 }
 function toggleMenuSupervisor(){const shell=document.querySelector('#supervisorView .supervisor-shell');const btn=$('btnToggleSupervisorMenu');if(!shell||!btn)return;const collapsed=shell.classList.toggle('menu-collapsed');btn.setAttribute('aria-expanded',String(!collapsed));const label=btn.querySelector('.menu-toggle-label');if(label)label.textContent=collapsed?'Mostrar menú':'Ocultar menú';}
-function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones'){cargarCompensaciones();}document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
+function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones'){cargarCompensaciones();}document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='configuraciones')cargarTiposTrabajos();if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
 async function cargarDia(){
  const f=$('fecha').value;
