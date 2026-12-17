@@ -1167,7 +1167,7 @@ async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if
 async function mostrarApp(session){
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
  if(profileError||!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
- perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;await cargarConfiguracionSistemaBase();
+ perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;if(rolActual==='supervisor')await cargarConfiguracionSistemaBase();
  if(rolActual==='supervisor'){
   $('supervisorView').classList.remove('hidden');$('tecnicoView').classList.add('hidden');
   $('calDesde').value=fechaHoy().slice(0,8)+'01';$('calHasta').value=fechaHoy();let eventoInstalacionPendiente=null;
