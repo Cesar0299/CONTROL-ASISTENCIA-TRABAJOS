@@ -1810,7 +1810,7 @@ async function guardarTipoTrabajo(){
  try{
   let q;if(trabajoTipoEditandoId)q=await sb.from('trabajos_tipos').update({nombre,updated_at:new Date().toISOString()}).eq('id',trabajoTipoEditandoId);else q=await sb.from('trabajos_tipos').insert({nombre,orden:(trabajosTiposCache.reduce((m,x)=>Math.max(m,Number(x.orden)||0),0)+10)});
   if(q.error)throw q.error;
-  cancelarEdicionTipoTrabajo();await cargarTiposTrabajos();mensajeTiposTrabajo(trabajoTipoEditandoId?'Tipo actualizado.':'Tipo agregado correctamente.');
+  const fueEdicion=Boolean(trabajoTipoEditandoId);cancelarEdicionTipoTrabajo();await cargarTiposTrabajos();mensajeTiposTrabajo(fueEdicion?'Tipo actualizado.':'Tipo agregado correctamente.');
  }catch(e){mensajeTiposTrabajo('No se pudo guardar: '+(e.message||e),true)}
 }
 function editarTipoTrabajo(id){const x=trabajosTiposCache.find(t=>Number(t.id)===Number(id));if(!x)return;trabajoTipoEditandoId=id;$('trabajoTipoNuevoNombre').value=x.nombre;$('btnGuardarTipoTrabajo').textContent='Guardar cambios';$('btnCancelarTipoTrabajo').classList.remove('hidden');$('trabajoTipoNuevoNombre').focus()}
