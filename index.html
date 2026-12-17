@@ -1127,7 +1127,7 @@ function horaDe(ts){if(!ts)return '';const d=new Date(ts);return `${String(d.get
 function fechaDe(ts){if(!ts)return '';const d=new Date(ts);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function stamp(f,h){return new Date(`${f}T${h}:00`).toISOString()}
 function duracion(inicio,fin){if(!inicio||!fin)return 0;return Math.max(0,Math.round((new Date(fin)-new Date(inicio))/60000))}
-function tecnicoPorId(id){return (tecnicos||[]).find(t=>String(t.id)===String(id))||(tecnicoActual&&String(tecnicoActual.id)===String(id)?tecnicoActual:null)||{pais:'Perú',ciudad:'Lima',zona_horaria:'America/Lima',hora_inicio_peru:'08:00:00',hora_fin_peru:'17:00:00',tolerancia_minutos:10}}
+function tecnicoPorId(id){return (tecnicos||[]).find(t=>String(t.id)===String(id))||(tecnicoActual&&String(tecnicoActual.id)===String(id)?tecnicoActual:null)||{pais:'Perú',ciudad:'Lima',zona_horaria:'America/Lima',hora_inicio_peru:(configSistemaCache?.asistencia?.hora_inicio||'08:00')+':00',hora_fin_peru:(configSistemaCache?.asistencia?.hora_fin||'17:00')+':00',tolerancia_minutos:Number(configSistemaCache?.asistencia?.tolerancia_minutos??10)}}
 function fechaEnZona(zona='America/Lima'){return new Intl.DateTimeFormat('en-CA',{timeZone:zona,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function horaEnZona(zona='America/Lima'){return new Intl.DateTimeFormat('en-GB',{timeZone:zona,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())}
 function configFechaVigente(seccion,fecha){const actualizado=configSistemaCache?.[seccion]?.updated_at;if(!actualizado||!fecha)return true;return String(fecha)>=String(actualizado).slice(0,10)}
