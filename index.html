@@ -1813,7 +1813,6 @@ function filtrarMisTrabajos(){
 let trabajosTiposCache=[];
 let trabajoTipoEditandoId=null;
 function mensajeTiposTrabajo(t,error=false){const el=$('trabajosTiposAdminMsg');if(el){el.textContent=t;el.style.color=error?'#b83232':'#16834a'}}
-async 
 async function cargarConfiguracionSistemaBase(){
  try{const {data,error}=await sb.from('configuracion_sistema').select('*').eq('id',1).maybeSingle();if(error)throw error;if(data){configSistemaCache={asistencia:{...configSistemaCache.asistencia,...(data.asistencia||{})},horas_extra:{...configSistemaCache.horas_extra,...(data.horas_extra||{})},guardias:{...configSistemaCache.guardias,...(data.guardias||{})}};}}
  catch(e){console.warn('No se pudo cargar la configuración global; se mantienen valores predeterminados:',e.message||e)}
@@ -1857,7 +1856,7 @@ async function cargarHistorialConfiguraciones(){
  el.innerHTML=(data||[]).map(x=>'<div class="trabajo-plan-card"><b>'+esc(({asistencia:'Asistencia',horas_extra:'Horas extra',guardias:'Guardias'})[x.seccion]||x.seccion)+'</b><br><small>'+esc(new Date(x.creado_at).toLocaleString('es-PE'))+' · Usuario: '+esc(x.actor_id||'Sistema')+'</small><details style="margin-top:7px"><summary>Ver valores modificados</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px">Antes: '+esc(JSON.stringify(x.antes||{},null,2))+'\nDespués: '+esc(JSON.stringify(x.despues||{},null,2))+'</pre></details></div>').join('')||'<p class="note">Todavía no hay cambios registrados.</p>';
 }
 
-function cargarTiposTrabajos(){
+async function cargarTiposTrabajos(){
  const {data,error}=await sb.from('trabajos_tipos').select('id,nombre,activo,orden').order('orden').order('nombre');
  if(error)throw error;
  trabajosTiposCache=data||[];
