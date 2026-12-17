@@ -1220,6 +1220,9 @@ async function copiarEnlaceCalendarioPublico(){
  }catch(e){prompt('Copia este enlace para compartir el calendario:',url);}
 }
 function toggleMenuSupervisor(){const shell=document.querySelector('#supervisorView .supervisor-shell');const btn=$('btnToggleSupervisorMenu');if(!shell||!btn)return;const collapsed=shell.classList.toggle('menu-collapsed');btn.setAttribute('aria-expanded',String(!collapsed));const label=btn.querySelector('.menu-toggle-label');if(label)label.textContent=collapsed?'Mostrar menú':'Ocultar menú';}
+// Estado del catálogo declarado antes de cualquier rutina de inicio que pueda cargar Configuraciones.
+var trabajosTiposCache=[];
+var trabajoTipoEditandoId=null;
 async function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones'){cargarCompensaciones();}document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(b)b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();}if(id==='validaciones')cargarValidaciones();if(id==='configuraciones'){const lista=$('trabajosTiposAdminLista');if(lista)lista.innerHTML='<p class="note">Cargando tipos de trabajo...</p>';try{await cargarTiposTrabajos()}catch(e){mensajeTiposTrabajo('No se pudieron cargar los tipos: '+(e.message||e),true)}cargarConfiguracionesSistema();}if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
 async function cargarDia(){
@@ -1811,8 +1814,7 @@ function filtrarMisTrabajos(){
  const cards=[...document.querySelectorAll('#listaMisTrabajos [data-tech-job]')];let visibles=0;cards.forEach(card=>{const t=(window._misTrabajosDatos||[]).find(x=>String(x.id)===card.dataset.techJob);if(!t)return;const fecha=t.fecha_programada||'',okFecha=modo==='todos'||(!a&&!b)||(fecha>=a&&fecha<=b),texto=[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle].join(' ').toLowerCase(),okTexto=!q||texto.includes(q);card.classList.toggle('hidden',!(okFecha&&okTexto));if(okFecha&&okTexto)visibles++});const total=cards.length;const label=$('techTrabajoConteo');if(label)label.textContent=`Mostrando ${visibles} de ${total} trabajos asignados${modo==='todos'?' (sin filtro de fecha).':'.'}`;
 }
 
-let trabajosTiposCache=[];
-let trabajoTipoEditandoId=null;
+
 function mensajeTiposTrabajo(t,error=false){const el=$('trabajosTiposAdminMsg');if(el){el.textContent=t;el.style.color=error?'#b83232':'#16834a'}}
 async function cargarConfiguracionSistemaBase(){
  try{const {data,error}=await sb.from('configuracion_sistema').select('*').eq('id',1).maybeSingle();if(error)throw error;if(data){configSistemaCache={asistencia:{...configSistemaCache.asistencia,...(data.asistencia||{})},horas_extra:{...configSistemaCache.horas_extra,...(data.horas_extra||{})},guardias:{...configSistemaCache.guardias,...(data.guardias||{})}};}}
