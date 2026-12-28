@@ -1271,7 +1271,9 @@ function restaurarCamposBorrador(){if(rolActual!=='supervisor')return;try{const 
 function restaurarAsistenciaBorrador(){if(rolActual!=='supervisor')return;const d=leerBorrador();if(!d?.asistencia?.length||d.fechaAsistencia!==$('fecha').value)return;d.asistencia.forEach(r=>{const tr=document.querySelector(`#tablaDia tr[data-id="${CSS.escape(String(r.id))}"]`);if(!tr)return;/* Los datos persistidos en Supabase siempre prevalecen sobre borradores locales. */const yaGuardado=(asistencias||[]).some(x=>String(x.tecnico_id)===String(r.id));if(yaGuardado)return;tr.querySelector('.estado').value=r.estado||'';tr.querySelector('.entrada').value=r.hora_entrada||'';tr.querySelector('.salida').value=r.hora_salida||'';tr.querySelector('.obs').value=r.observacion||'';if(tr.querySelector('.extraManual'))tr.querySelector('.extraManual').value=horasManualDecimal(r.horas_extra_manual_min||0);if(tr.querySelector('.motivoExtra'))tr.querySelector('.motivoExtra').value=r.horas_extra_motivo||'';actualizarFila(tr)});}
 function borrarBorrador(){try{localStorage.removeItem(claveBorrador());localStorage.removeItem(DRAFT_LEGACY_KEY)}catch(e){}}
 document.addEventListener('input',e=>{if(e.target.closest('#appView')&&e.target.type!=='file')guardarBorrador()});
-document.addEventListener('change',e=>{if(e.target.closest('#appView')&&e.target.type!=='file')guardarBorrador()});
+document.addEventListener('change',e=>{if(e.target.closest('#appView')&&e.target.type!=='file'&&e.target.id!=='fecha')guardarBorrador()});
+// Al cambiar la fecha, consultar directamente ese día sin mezclar el borrador del día anterior.
+$('fecha').addEventListener('change',async e=>{e.stopPropagation();const boton=document.querySelector('#dia .controls button[onclick="cargarDia()"]');if(boton){boton.disabled=true;boton.textContent='Consultando...'}try{await cargarDia();}catch(err){console.error('Error consultando la fecha de asistencia:',err);msg('mensaje','No se pudo cargar la fecha seleccionada: '+(err.message||err),true)}finally{if(boton){boton.disabled=false;boton.textContent='Consultar fecha'}}});
 restaurarCamposBorrador();
 function abrirCalendarioPublico(){window.open('./calendario-publico.html','_blank','noopener');}
 async function copiarEnlaceCalendarioPublico(){
@@ -1292,6 +1294,7 @@ function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','V
 async function cargarDia(){
  const f=$('fecha').value;
  if(!f)return;
+ const aviso=$('mensaje');if(aviso){aviso.textContent='Consultando asistencias del '+f+'...';aviso.style.color='#315b78';}
  if(esFinDeSemana(f)){
   const gen=await sb.rpc('generar_asistencia_fin_semana',{p_fecha:f});
   if(gen.error)console.warn('No se pudo generar asistencia automática del fin de semana:',gen.error.message);
