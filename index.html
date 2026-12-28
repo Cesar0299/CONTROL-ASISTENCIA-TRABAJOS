@@ -1153,6 +1153,8 @@ window.mmTrabajosTiposCache=window.mmTrabajosTiposCache||[];
 
 // Estado inicializado antes de cualquier callback de navegación o carga.
 var trabajosCompensacionCache=[], compensacionesCache=[], detallesCompensacionCache=[], pagosCompensacionCache=[];
+// Estado del portal técnico disponible desde el inicio, antes de callbacks de autenticación.
+let asistenciaTecnicoHoy=null, tecnicoEstaDeVacacionesHoy=false;
 
 const SUPABASE_URL='https://wvxcrurezyslcpnorzgq.supabase.co';
 const SUPABASE_KEY='sb_publishable_U8UQCvwUtv2901riCG5VCQ_k6ZbhR8Z';
@@ -1716,9 +1718,6 @@ $('incInicio').addEventListener('input',actualizarDuracionIncidencia);$('incFin'
 
 // --- Portal técnico con acceso restringido por perfil y RLS ---
 function esFinDeSemana(f){const d=new Date(f+'T12:00:00').getDay();return d===0||d===6}
-let tecnicoEstaDeVacacionesHoy=false;
-// Registro diario del técnico: inicializado antes de consultar o marcar ingreso/salida.
-let asistenciaTecnicoHoy=null;
 async function cargarVistaTecnico(){
  // Las estadísticas se consultan primero e independientemente del resto de la vista.
  try{await cargarMisRegistrosTecnico()}catch(e){console.error('Error cargando estadísticas del técnico:',e);const box=$('techPerfilOperativo');if(box)box.innerHTML='<p class="error">No se pudieron cargar tus estadísticas: '+esc(e.message||e)+'</p>';}
