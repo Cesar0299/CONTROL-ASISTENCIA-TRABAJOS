@@ -1352,8 +1352,10 @@ function bonoGuardia(g,rs,diasIncumplidos=0,diasPendientes=0,registrosDiarios=[]
  // Descuenta únicamente fechas registradas expresamente como "incumplio".
  const incumplimientos=(registrosDiarios||[]).filter(x=>x.disponibilidad==='incumplio'&&x.fecha&&(x.estado_revision==='aprobada'||!!x.validado_at));
  let descuento=incumplimientos.reduce((sum,x)=>{const d=new Date(x.fecha+'T12:00:00');return sum+base/new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},0);
- descuento=Math.min(fijoBruto,descuento);
- const fijoNeto=Math.max(0,fijoBruto-descuento);
+ // Redondear cada concepto a céntimos antes de calcular el neto evita errores como 233.87 en vez de 233.88.
+ fijoBruto=Math.round((fijoBruto+Number.EPSILON)*100)/100;
+ descuento=Math.round((Math.min(fijoBruto,descuento)+Number.EPSILON)*100)/100;
+ const fijoNeto=Math.round((Math.max(0,fijoBruto-descuento)+Number.EPSILON)*100)/100;
  return {evaluables,cumplen,incumplen,porcentaje,guardiaCompleta,estadoBono,fijoBruto,diasAsignados,adicional,descuento,fijoNeto,total:fijoNeto+adicional};
 }
 async function guardarGuardia(){const tecnico_id=$('gTecnico').value,desde=$('gDesde').value,hasta=$('gHasta').value;if(!tecnico_id||!desde||!hasta||hasta<desde)return msg('gMsg','Selecciona técnico y un periodo válido.',true);const {data:solape,error:err}=await sb.from('guardias_on_call').select('id').eq('tecnico_id',tecnico_id).eq('estado','asignada').lte('fecha_inicio',hasta).gte('fecha_fin',desde);if(err)return msg('gMsg',err.message,true);if(solape?.length)return msg('gMsg','Este técnico ya tiene una guardia asignada que se cruza con ese periodo.',true);const cfg=configSistemaCache.guardias||{};const {error}=await sb.from('guardias_on_call').insert({tecnico_id,fecha_inicio:desde,fecha_fin:hasta,bono_fijo:Number(cfg.bono_base??250),sla_limite_minutos:Number(cfg.sla_minutos??240),umbral_sla_intermedio:Number(cfg.umbral_intermedio??60),bono_sla_intermedio:Number(cfg.bono_intermedio??50),umbral_sla_completo:Number(cfg.umbral_completo??100),bono_sla_completo:Number(cfg.bono_completo??150),exigir_disponibilidad_total:cfg.exigir_disponibilidad_total!==false,estado:'asignada'});if(error)return msg('gMsg','No se pudo asignar: '+error.message,true);msg('gMsg','Guardia asignada correctamente.');await listarGuardias();await cargarReporteGuardias()}
