@@ -1178,6 +1178,11 @@ function abrirModuloTecnico(modulo,boton){
  document.querySelectorAll('.tech-module-nav button').forEach(b=>{const active=b===boton;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});
 }
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Registrar y actualizar la PWA para TODOS los perfiles, incluidos técnicos.
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(err=>console.warn('No se pudo actualizar la aplicación:',err)));
+}
+
 function fechaHoy(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function inicializarFechasHoy(root){if(!root)return;root.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=fechaHoy()})}
 function mins(h){if(!h)return 0;const p=h.split(':').map(Number);return p[0]*60+p[1]}
@@ -1233,7 +1238,6 @@ async function mostrarApp(session){
   $('calDesde').value=fechaHoy().slice(0,8)+'01';$('calHasta').value=fechaHoy();let eventoInstalacionPendiente=null;
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();eventoInstalacionPendiente=e;$('btnInstalar').textContent='＋ Instalar aplicación';});
   window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
   $('fecha').value=fechaHoy();$('desde').value=fechaHoy().slice(0,8)+'01';$('hasta').value=fechaHoy();$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('heDiaRevision').value=fechaHoy();$('heDesde').value='';$('heHasta').value='';$('heFiltro').value='';$('gDesde').value=fechaHoy().slice(0,8)+'01';$('gHasta').value=fechaHoy();$('gMes').value=fechaHoy().slice(0,7);$('gFechaControl').value=fechaHoy();inicializarFechasHoy($('supervisorView'));restaurarCamposBorrador();
  } else if(rolActual==='tecnico'){
   $('supervisorView').classList.add('hidden');$('tecnicoView').classList.remove('hidden');
@@ -1849,6 +1853,7 @@ async function cargarMisRegistrosTecnico(){
  const body=$('techMisRegistros');if(body)body.innerHTML=rows.slice(0,60).map(x=>`<tr><td>${esc(x.fecha||'—')}</td><td>${esc(x.tipo)}</td><td>${esc(x.detalle||'')}</td><td>${esc(x.estado||'pendiente')}</td></tr>`).join('')||'<tr><td colspan="4">Aún no tienes registros visibles.</td></tr>';
  const perfilBox=$('techPerfilOperativo');
  if(perfilBox){perfilBox.innerHTML='<h3>Mi información operativa</h3><div class="cards"><div class="metric"><span>Asistencias aprobadas</span><strong>'+nAsist+'</strong></div><div class="metric"><span>Tardanzas</span><strong>'+tard+'</strong></div><div class="metric"><span>Permisos / vacaciones aprobados</span><strong>'+permisoDias.size+'</strong></div><div class="metric"><span>Guardias asignadas (días)</span><strong>'+diasAsignados+'</strong></div><div class="metric"><span>Guardias cumplidas</span><strong>'+gCum+'</strong></div><div class="metric"><span>Horas extra registradas</span><strong>'+fmtMin(hrs)+'</strong></div><div class="metric"><span>Trabajos asignados</span><strong>'+asigs.length+'</strong></div><div class="metric"><span>Solicitudes pendientes</span><strong>'+sol.filter(x=>x.estado==='pendiente').length+'</strong></div></div><p class="note">Estos datos corresponden únicamente a tu cuenta. La validación final de asistencia, guardias y solicitudes la realiza el supervisor.</p>';}
+ if(perfilBox&&errores.length){perfilBox.innerHTML+='<p class="error" role="alert">No se pudieron cargar algunos datos: '+esc(errores.join(' | '))+'</p>';}
  const msgBox=$('techAsistenciaMsg');
  if(msgBox){if(errores.length){msgBox.textContent='Algunos datos no se pudieron consultar: '+errores.join(' | ');msgBox.classList.add('error')}else if(msgBox.classList.contains('error')){msgBox.textContent='';msgBox.classList.remove('error')}}
 }
