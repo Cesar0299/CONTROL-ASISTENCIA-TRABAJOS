@@ -1690,6 +1690,8 @@ $('incInicio').addEventListener('input',actualizarDuracionIncidencia);$('incFin'
 // --- Portal técnico con acceso restringido por perfil y RLS ---
 function esFinDeSemana(f){const d=new Date(f+'T12:00:00').getDay();return d===0||d===6}
 let tecnicoEstaDeVacacionesHoy=false;
+// Registro diario del técnico: inicializado antes de consultar o marcar ingreso/salida.
+let asistenciaTecnicoHoy=null;
 async function cargarVistaTecnico(){
  // Las estadísticas se consultan primero e independientemente del resto de la vista.
  try{await cargarMisRegistrosTecnico()}catch(e){console.error('Error cargando estadísticas del técnico:',e);const box=$('techPerfilOperativo');if(box)box.innerHTML='<p class="error">No se pudieron cargar tus estadísticas: '+esc(e.message||e)+'</p>';}
@@ -1789,7 +1791,7 @@ async function marcarAsistenciaTecnico(tipo){
   if(tipo==='salida'&&!asistenciaTecnicoHoy?.hora_entrada)throw new Error('Primero debes registrar tu entrada para poder registrar tu salida.');
   if(tipo==='salida'&&asistenciaTecnicoHoy?.hora_salida)throw new Error('Tu salida de hoy ya fue registrada.');
   const foto=window.archivoMarcacionSeleccionado;
-  if(!foto)throw new Error('Debes tomar una fotografía con la cámara o seleccionarla desde Archivos/Galería antes de continuar.');
+  if(!foto){const aviso=$('techAsistenciaMsg');if(aviso){aviso.innerHTML='📸 <strong>Falta tu fotografía.</strong> Antes de marcar '+(tipo==='entrada'?'el ingreso':'la salida')+', toma una foto con la cámara o selecciónala desde Archivos/Galería.';aviso.classList.add('error');} $('btnCamaraAsistencia')?.focus();throw new Error('Falta la fotografía obligatoria. Usa “Cámara / elegir aplicación” o “Elegir desde Archivos / Galería” y vuelve a marcar.');}
   if(!navigator.onLine)throw new Error('No hay conexión a Internet. Tu marcación no se ha enviado. Verifica la conexión e inténtalo nuevamente.');
   msg('techAsistenciaMsg','Obteniendo coordenadas de ubicación…');
   const gps=await obtenerGPSMarcacion();
