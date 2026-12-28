@@ -1351,7 +1351,7 @@ function bonoGuardia(g,rs,diasIncumplidos=0,diasPendientes=0,registrosDiarios=[]
  }
  // Descuenta únicamente fechas registradas expresamente como "incumplio".
  const incumplimientos=(registrosDiarios||[]).filter(x=>x.disponibilidad==='incumplio'&&x.fecha&&(x.estado_revision==='aprobada'||!!x.validado_at));
- let descuento=incumplimientos.length?incumplimientos.reduce((sum,x)=>{const d=new Date(x.fecha+'T12:00:00');return sum+base/new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},0):(diasAsignados?fijoBruto/diasAsignados*Math.max(0,Number(diasIncumplidos)):0);
+ let descuento=incumplimientos.reduce((sum,x)=>{const d=new Date(x.fecha+'T12:00:00');return sum+base/new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},0);
  descuento=Math.min(fijoBruto,descuento);
  const fijoNeto=Math.max(0,fijoBruto-descuento);
  return {evaluables,cumplen,incumplen,porcentaje,guardiaCompleta,estadoBono,fijoBruto,diasAsignados,adicional,descuento,fijoNeto,total:fijoNeto+adicional};
