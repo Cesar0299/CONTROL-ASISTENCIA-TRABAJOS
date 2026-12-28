@@ -1273,7 +1273,7 @@ function borrarBorrador(){try{localStorage.removeItem(claveBorrador());localStor
 document.addEventListener('input',e=>{if(e.target.closest('#appView')&&e.target.type!=='file')guardarBorrador()});
 document.addEventListener('change',e=>{if(e.target.closest('#appView')&&e.target.type!=='file'&&e.target.id!=='fecha')guardarBorrador()});
 // Al cambiar la fecha, consultar directamente ese día sin mezclar el borrador del día anterior.
-$('fecha').addEventListener('change',async e=>{e.stopPropagation();const boton=document.querySelector('#dia .controls button[onclick="cargarDia()"]');if(boton){boton.disabled=true;boton.textContent='Consultando...'}try{await cargarDia();}catch(err){console.error('Error consultando la fecha de asistencia:',err);msg('mensaje','No se pudo cargar la fecha seleccionada: '+(err.message||err),true)}finally{if(boton){boton.disabled=false;boton.textContent='Consultar fecha'}}});
+$('fecha').addEventListener('change',async e=>{e.stopPropagation();await consultarFechaAsistencia();});
 restaurarCamposBorrador();
 function abrirCalendarioPublico(){window.open('./calendario-publico.html','_blank','noopener');}
 async function copiarEnlaceCalendarioPublico(){
@@ -1299,7 +1299,7 @@ async function consultarFechaAsistencia(){
  if(tabla)tabla.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px">Consultando asistencias del '+esc(fecha)+'…</td></tr>';
  msg('mensaje','Consultando asistencias del '+fecha+' en el servidor…');
  try{
-  await Promise.race([cargarDia(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La consulta está tardando más de 20 segundos. Verifica la conexión y vuelve a intentarlo.')),20000))]);
+  await Promise.race([cargarDia(fecha),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La consulta está tardando más de 20 segundos. Verifica la conexión y vuelve a intentarlo.')),20000))]);
   if(tabla&&!tabla.children.length)throw new Error('La consulta terminó, pero no se generaron filas para la fecha seleccionada.');
   msg('mensaje','✓ Asistencias cargadas para '+fecha+'.');
  }catch(e){
@@ -1310,8 +1310,8 @@ async function consultarFechaAsistencia(){
   if(boton){boton.dataset.consultando='0';boton.disabled=false;boton.textContent='Consultar fecha'}
  }
 }
-async function cargarDia(){
- const f=$('fecha').value;
+async function cargarDia(fechaSolicitada=null){
+ const f=fechaSolicitada||$('fecha').value;
  if(!f)return;
  const aviso=$('mensaje');if(aviso){aviso.textContent='Consultando asistencias del '+f+'...';aviso.style.color='#315b78';}
  if(esFinDeSemana(f)){
