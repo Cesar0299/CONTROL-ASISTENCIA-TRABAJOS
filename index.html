@@ -1359,7 +1359,7 @@ function bonoGuardia(g,rs,diasIncumplidos=0,diasPendientes=0,registrosDiarios=[]
 async function guardarGuardia(){const tecnico_id=$('gTecnico').value,desde=$('gDesde').value,hasta=$('gHasta').value;if(!tecnico_id||!desde||!hasta||hasta<desde)return msg('gMsg','Selecciona técnico y un periodo válido.',true);const {data:solape,error:err}=await sb.from('guardias_on_call').select('id').eq('tecnico_id',tecnico_id).eq('estado','asignada').lte('fecha_inicio',hasta).gte('fecha_fin',desde);if(err)return msg('gMsg',err.message,true);if(solape?.length)return msg('gMsg','Este técnico ya tiene una guardia asignada que se cruza con ese periodo.',true);const cfg=configSistemaCache.guardias||{};const {error}=await sb.from('guardias_on_call').insert({tecnico_id,fecha_inicio:desde,fecha_fin:hasta,bono_fijo:Number(cfg.bono_base??250),sla_limite_minutos:Number(cfg.sla_minutos??240),umbral_sla_intermedio:Number(cfg.umbral_intermedio??60),bono_sla_intermedio:Number(cfg.bono_intermedio??50),umbral_sla_completo:Number(cfg.umbral_completo??100),bono_sla_completo:Number(cfg.bono_completo??150),exigir_disponibilidad_total:cfg.exigir_disponibilidad_total!==false,estado:'asignada'});if(error)return msg('gMsg','No se pudo asignar: '+error.message,true);msg('gMsg','Guardia asignada correctamente.');await listarGuardias();await cargarReporteGuardias()}
 async function cargarGuardiasPeriodo(desde=null,hasta=null,tecnicoId=''){
  let q=sb.from('guardias_on_call').select('*,tecnicos(nombre,pais,ciudad,zona_horaria,hora_inicio_peru,hora_fin_peru,tolerancia_minutos)').order('fecha_inicio',{ascending:false}).limit(1000);
- if(desde)q=q.lte('fecha_inicio',hasta||'2999-12-31').gte('fecha_fin',desde);
+ if(hasta)q=q.lte('fecha_inicio',hasta);if(desde)q=q.gte('fecha_fin',desde);
  if(tecnicoId)q=q.eq('tecnico_id',tecnicoId);
  const {data,error}=await q;if(error)throw error;
  const gs=data||[];if(!gs.length)return [];
@@ -1368,12 +1368,13 @@ async function cargarGuardiasPeriodo(desde=null,hasta=null,tecnicoId=''){
  const {data:diarios,error:de}=await sb.from('guardias_control_diario').select('guardia_id,fecha,disponibilidad,estado_revision,validado_at').in('guardia_id',ids);if(de)throw de;
  return gs.map(g=>{
   const inicio=desde&&desde>g.fecha_inicio?desde:g.fecha_inicio,fin=hasta&&hasta<g.fecha_fin?hasta:g.fecha_fin;
+  if(inicio>fin)return null;
   const tramo={...g,fecha_inicio:inicio,fecha_fin:fin};
   const daily=(diarios||[]).filter(d=>d.guardia_id===g.id&&d.fecha>=inicio&&d.fecha<=fin);
   const tickets=(hrs||[]).filter(h=>h.guardia_id===g.id&&(!h.fecha||(h.fecha>=inicio&&h.fecha<=fin)));
   const dias=resumenDiasGuardia(tramo,daily);
   return {...g,...dias,...bonoGuardia(tramo,tickets,dias.diasIncumplidos,dias.diasPendientes,daily),periodo_calculado_desde:inicio,periodo_calculado_hasta:fin};
- });
+ }).filter(Boolean);
 }
 async function cargarGuardiasDatos(){
  let desde=null,hasta=null;
