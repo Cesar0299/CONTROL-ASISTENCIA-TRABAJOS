@@ -1373,7 +1373,7 @@ async function cargarGuardiasPeriodo(desde=null,hasta=null,tecnicoId=''){
   const daily=(diarios||[]).filter(d=>d.guardia_id===g.id&&d.fecha>=inicio&&d.fecha<=fin);
   const tickets=(hrs||[]).filter(h=>h.guardia_id===g.id&&(!h.fecha||(h.fecha>=inicio&&h.fecha<=fin)));
   const dias=resumenDiasGuardia(tramo,daily);
-  return {...g,...dias,...bonoGuardia(tramo,tickets,dias.diasIncumplidos,dias.diasPendientes,daily),periodo_calculado_desde:inicio,periodo_calculado_hasta:fin};
+  return {...g,...dias,...bonoGuardia(g,tickets,dias.diasIncumplidos,dias.diasPendientes,daily),periodo_calculado_desde:inicio,periodo_calculado_hasta:fin};
  }).filter(Boolean);
 }
 async function cargarGuardiasDatos(){
