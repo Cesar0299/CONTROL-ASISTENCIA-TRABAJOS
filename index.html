@@ -1687,6 +1687,8 @@ $('incInicio').addEventListener('input',actualizarDuracionIncidencia);$('incFin'
 function esFinDeSemana(f){const d=new Date(f+'T12:00:00').getDay();return d===0||d===6}
 let tecnicoEstaDeVacacionesHoy=false;
 async function cargarVistaTecnico(){
+ // Las estadísticas se consultan primero e independientemente del resto de la vista.
+ try{await cargarMisRegistrosTecnico()}catch(e){console.error('Error cargando estadísticas del técnico:',e);const box=$('techPerfilOperativo');if(box)box.innerHTML='<p class="error">No se pudieron cargar tus estadísticas: '+esc(e.message||e)+'</p>';}
  const hoy=fechaHoyTecnico(tecnicoActual),tz=tecnicoActual?.zona_horaria||'America/Lima',jornada=horarioLocalTecnico(tecnicoActual,hoy);$('techGuardiaFecha').value=hoy;$('techSolicitudDesde').value=hoy;$('techSolicitudHasta').value=hoy;actualizarCamposSolicitudTecnico();
  if(esFinDeSemana(hoy)){const {error}=await sb.rpc('generar_asistencia_fin_semana',{p_fecha:hoy});if(error)console.warn('No se pudo comprobar asistencia automática de fin de semana:',error.message)}
  const {data:vac,error:vacError}=await sb.from('solicitudes_permisos').select('id').eq('tecnico_id',tecnicoActual.id).eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',hoy).gte('fecha_fin',hoy).limit(1);
@@ -1698,7 +1700,6 @@ async function cargarVistaTecnico(){
  $('btnEntrada').disabled=enVacaciones||fin||!!a?.hora_entrada;$('btnSalida').disabled=enVacaciones||fin||!a?.hora_entrada||!!a?.hora_salida;
  const {data:misGuardias,error:ge}=await sb.rpc('mis_guardias_tecnico');if(ge)throw ge;const gs=[...new Map((misGuardias||[]).filter(g=>g.estado==='asignada'&&g.fecha_inicio<=hoy&&g.fecha_fin>=hoy).map(g=>[g.guardia_id,g])).values()];
  $('techGuardia').innerHTML=gs.map(g=>`<option value="${g.guardia_id}">${g.fecha_inicio} al ${g.fecha_fin}</option>`).join('')||'<option value="">No tienes guardia asignada hoy</option>';
- await cargarMisRegistrosTecnico();
  await cargarMiPerfilTecnico();
 }
 /* --- Perfil del técnico y solicitudes de personal MOVILMAX --- */
