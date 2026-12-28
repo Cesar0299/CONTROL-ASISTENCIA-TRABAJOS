@@ -1340,19 +1340,24 @@ function marcarTodosGuardia(estado){const selects=[...document.querySelectorAll(
 async function guardarTodosControlDiario(){const fecha=$('gFechaControl').value;if(!fecha)return msg('gDiaMsg','Selecciona una fecha.',true);const selects=[...document.querySelectorAll('#tablaControlDiario select[id^=\"gd_estado_\"]')];if(!selects.length)return msg('gDiaMsg','No hay técnicos con guardia asignada para guardar.',true);const pendientes=selects.filter(s=>s.value==='pendiente');if(pendientes.length)return msg('gDiaMsg','Hay técnicos pendientes. Marca a todos o resuelve cada caso antes de guardar.',true);try{const {data:{user}}=await sb.auth.getUser();const validado_at=new Date().toISOString();const payload=selects.map(s=>{const guardia_id=s.id.replace('gd_estado_','');return {guardia_id,fecha,disponibilidad:s.value,observacion:$('gd_obs_'+guardia_id)?.value.trim()||'',validado_por:user?.email||'Supervisor',validado_por_uid:user?.id||null,validado_at,estado_revision:'aprobada',origen_registro:'supervisor'};});const {error}=await sb.from('guardias_control_diario').upsert(payload,{onConflict:'guardia_id,fecha'});if(error)throw error;msg('gDiaMsg',`Control diario guardado para ${payload.length} técnico(s).`);await listarControlDiario();await cargarReporteGuardias()}catch(e){msg('gDiaMsg','No se pudo guardar el control grupal: '+e.message,true)}}
 async function guardarControlDiario(guardia_id,fecha){const disponibilidad=$('gd_estado_'+guardia_id).value,observacion=$('gd_obs_'+guardia_id).value.trim();if(disponibilidad==='pendiente')return alert('Selecciona si estuvo disponible o no antes de validar.');try{const {data:{user}}=await sb.auth.getUser();const payload={guardia_id,fecha,disponibilidad,observacion,validado_por:user?.email||'Supervisor',validado_por_uid:user?.id||null,validado_at:new Date().toISOString(),estado_revision:'aprobada',origen_registro:'supervisor'};const {error}=await sb.from('guardias_control_diario').upsert(payload,{onConflict:'guardia_id,fecha'});if(error)throw error;msg('gDiaMsg','Validación diaria guardada correctamente.');await listarControlDiario();await cargarReporteGuardias()}catch(e){alert('No se pudo guardar la validación diaria: '+e.message)}}
 function resumenDiasGuardia(g,rs){const hoy=fechaHoy(),hasta=g.fecha_fin<hoy?g.fecha_fin:hoy;const diarios=(rs||[]).filter(x=>x.fecha>=g.fecha_inicio&&x.fecha<=g.fecha_fin),elapsed=hasta<g.fecha_inicio?0:Math.floor((new Date(hasta+'T12:00:00')-new Date(g.fecha_inicio+'T12:00:00'))/86400000)+1,validados=diarios.filter(x=>x.estado_revision==='aprobada'||!!x.validado_at),cumplidos=validados.filter(x=>x.disponibilidad==='cumplio').length,incumplidos=validados.filter(x=>x.disponibilidad==='incumplio').length;return {diasTranscurridos:elapsed,diasCumplidos:cumplidos,diasIncumplidos:incumplidos,diasPendientes:Math.max(0,elapsed-cumplidos-incumplidos)}}
-function bonoGuardia(g,rs,diasIncumplidos=0,diasPendientes=0,registrosDiarios=[]){
+function bonoGuardia(g,rs,diasIncumplidos=0,diasPendientes=0,registrosDiarios=[],periodoDesde=null,periodoHasta=null){
  const limite=Number(g.sla_limite_minutos??240),umbralMedio=Number(g.umbral_sla_intermedio??60),umbralCompleto=Number(g.umbral_sla_completo??100),bonoMedio=Number(g.bono_sla_intermedio??50),bonoCompleto=Number(g.bono_sla_completo??150),valorSla=r=>r.medicion_inicio_at&&r.noc_fin_at?minutosSla(r.medicion_inicio_at,r.noc_fin_at)<=limite:null,evaluables=rs.filter(r=>valorSla(r)===true||valorSla(r)===false),cumplen=evaluables.filter(r=>valorSla(r)===true).length,incumplen=evaluables.length-cumplen,porcentaje=evaluables.length?cumplen/evaluables.length*100:null,exigeDisponibilidad=g.exigir_disponibilidad_total!==false,guardiaCompleta=!exigeDisponibilidad||(Number(diasIncumplidos)===0&&Number(diasPendientes)===0),adicional=guardiaCompleta?(porcentaje===null?0:porcentaje>=umbralCompleto?bonoCompleto:porcentaje>=umbralMedio?bonoMedio:0):0,estadoBono=exigeDisponibilidad&&Number(diasIncumplidos)>0?'NO ELEGIBLE: incumplió una guardia':exigeDisponibilidad&&Number(diasPendientes)>0?'PENDIENTE: validar todas las guardias':guardiaCompleta?'ELEGIBLE':'PENDIENTE',base=Number(g.bono_fijo??250);
- // El fijo se prorratea por días calendario efectivamente asignados dentro de cada mes.
- const inicio=new Date(g.fecha_inicio+'T12:00:00'),fin=new Date(g.fecha_fin+'T12:00:00');
+ // Bono fijo mensual: se descuenta proporcionalmente solo el tiempo anterior al inicio de la asignación en el primer mes.
+ // El rango del reporte no reduce el bono mensual; solo determina qué meses y qué incumplimientos se liquidan.
+ const desde=periodoDesde||g.fecha_inicio,hasta=periodoHasta||g.fecha_fin;
+ const fechaInicio=new Date(g.fecha_inicio+'T12:00:00'),fechaFin=new Date(g.fecha_fin+'T12:00:00');
+ const rangoInicio=new Date(desde+'T12:00:00'),rangoFin=new Date(hasta+'T12:00:00');
  let fijoBruto=0,diasAsignados=0;
- for(let cursor=new Date(inicio.getFullYear(),inicio.getMonth(),1);cursor<=fin;cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1)){
-  const mesInicio=new Date(cursor.getFullYear(),cursor.getMonth(),1),mesFin=new Date(cursor.getFullYear(),cursor.getMonth()+1,0),desde=inicio>mesInicio?inicio:mesInicio,hasta=fin<mesFin?fin:mesFin;
-  if(hasta>=desde){const diasMes=mesFin.getDate(),diasTramo=Math.floor((hasta-desde)/86400000)+1;fijoBruto+=base*diasTramo/diasMes;diasAsignados+=diasTramo;}
+ for(let cursor=new Date(rangoInicio.getFullYear(),rangoInicio.getMonth(),1);cursor<=rangoFin;cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1)){
+  const mesInicio=new Date(cursor.getFullYear(),cursor.getMonth(),1),mesFin=new Date(cursor.getFullYear(),cursor.getMonth()+1,0);
+  if(fechaInicio>mesFin||fechaFin<mesInicio)continue;
+  const inicioAsignacion=fechaInicio>mesInicio?fechaInicio:mesInicio,diasMes=mesFin.getDate(),diasPrevios=inicioAsignacion>mesInicio?inicioAsignacion.getDate()-1:0;
+  const importeMes=base-(base/diasMes)*diasPrevios;
+  fijoBruto+=importeMes;diasAsignados+=diasMes-diasPrevios;
  }
- // Descuenta únicamente fechas registradas expresamente como "incumplio".
+ // Solo descuenta incumplimientos explícitos y validados por el supervisor.
  const incumplimientos=(registrosDiarios||[]).filter(x=>x.disponibilidad==='incumplio'&&x.fecha&&(x.estado_revision==='aprobada'||!!x.validado_at));
  let descuento=incumplimientos.reduce((sum,x)=>{const d=new Date(x.fecha+'T12:00:00');return sum+base/new Date(d.getFullYear(),d.getMonth()+1,0).getDate()},0);
- // Redondear cada concepto a céntimos antes de calcular el neto evita errores como 233.87 en vez de 233.88.
  fijoBruto=Math.round((fijoBruto+Number.EPSILON)*100)/100;
  descuento=Math.round((Math.min(fijoBruto,descuento)+Number.EPSILON)*100)/100;
  const fijoNeto=Math.round((Math.max(0,fijoBruto-descuento)+Number.EPSILON)*100)/100;
@@ -1375,7 +1380,7 @@ async function cargarGuardiasPeriodo(desde=null,hasta=null,tecnicoId=''){
   const daily=(diarios||[]).filter(d=>d.guardia_id===g.id&&d.fecha>=inicio&&d.fecha<=fin);
   const tickets=(hrs||[]).filter(h=>h.guardia_id===g.id&&(!h.fecha||(h.fecha>=inicio&&h.fecha<=fin)));
   const dias=resumenDiasGuardia(tramo,daily);
-  return {...g,...dias,...bonoGuardia(tramo,tickets,dias.diasIncumplidos,dias.diasPendientes,daily),periodo_calculado_desde:inicio,periodo_calculado_hasta:fin};
+  return {...g,...dias,...bonoGuardia(g,tickets,dias.diasIncumplidos,dias.diasPendientes,daily,inicio,fin),periodo_calculado_desde:inicio,periodo_calculado_hasta:fin};
  }).filter(Boolean);
 }
 async function cargarGuardiasDatos(){
