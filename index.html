@@ -1880,9 +1880,9 @@ async function validarAsistencia(id,tipo,estado){
   let nota=null;if(estado==='rechazada'){nota=prompt('Indica el motivo del rechazo. Es obligatorio para dejar trazabilidad:');if(!nota?.trim())throw new Error('Debes indicar el motivo del rechazo.');}
   const {data:{user}}=await sb.auth.getUser();
   const campo=tipo==='entrada'?'estado_revision_entrada':'estado_revision_salida',uid=tipo==='entrada'?'entrada_validado_por_uid':'salida_validado_por_uid',at=tipo==='entrada'?'entrada_validado_at':'salida_validado_at';
-  const {data:row,error:readError}=await sb.from('asistencias').select('hora_entrada,hora_salida,estado_revision_entrada,estado_revision_salida').eq('id',id).single();if(readError)throw readError;
+  const {data:row,error:readError}=await sb.from('asistencias').select('hora_entrada,hora_salida,estado_revision,estado_revision_entrada,estado_revision_salida').eq('id',id).single();if(readError)throw readError;
   if(tipo==='entrada'&&!row.hora_entrada)throw new Error('No existe una entrada para validar.');if(tipo==='salida'&&!row.hora_salida)throw new Error('No existe una salida para validar.');
-  const e=tipo==='entrada'?estado:(row.estado_revision_entrada||'aprobada'),s=tipo==='salida'?estado:(row.estado_revision_salida||'aprobada'),completo=!!row.hora_entrada&&!!row.hora_salida;
+  const e=tipo==='entrada'?estado:(row.estado_revision_entrada||(row.estado_revision==='aprobada'?'aprobada':(row.hora_entrada?'pendiente':'sin marcar'))),s=tipo==='salida'?estado:(row.estado_revision_salida||(row.estado_revision==='aprobada'?'aprobada':(row.hora_salida?'pendiente':'sin marcar'))),completo=!!row.hora_entrada&&!!row.hora_salida;
   const general=(e==='rechazada'||s==='rechazada')?'rechazada':(completo&&e==='aprobada'&&s==='aprobada')?'aprobada':'pendiente';
   const payload={[campo]:estado,[uid]:user.id,[at]:new Date().toISOString(),estado_revision:general,validado_por_uid:user.id,validado_at:new Date().toISOString()};
   if(nota)payload.observacion_revision=nota.trim();
