@@ -1068,6 +1068,7 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 <div class="metric"><span>Faltas</span><strong id="techTotalFaltas">—</strong></div>
 <div class="metric"><span>Permisos aprobados</span><strong id="techTotalPermisos">—</strong></div>
 <div class="metric"><span>Tardanzas (según horario local)</span><strong id="techTotalTardanzas">—</strong></div>
+<div class="metric"><span>Tiempo acumulado de tardanzas</span><strong id="techMinutosTardanza">—</strong></div>
 <div class="metric"><span>Horas extra acumuladas</span><strong id="techTotalHorasExtra">—</strong></div>
 <div class="metric"><span>Asistencia total</span><strong id="techPorcentajeAsistencia">—</strong></div>
 <div class="metric"><span>Días de guardia asignados</span><strong id="techGuardiasAsignadas">—</strong></div><div class="metric"><span>Días de guardia cumplidos</span><strong id="techGuardiasCumplidas">—</strong></div>
@@ -1832,14 +1833,15 @@ async function cargarMisRegistrosTecnico(){
  const nFaltas=asistAprob.filter(x=>String(x.estado||'').toLowerCase().includes('falta')).length;
  const permisoDias=new Set(asistAprob.filter(x=>x.estado==='Permiso').map(x=>x.fecha));
  for(const x of sol.filter(x=>x.estado==='aprobada'&&['permiso','descanso_medico','vacaciones'].includes(x.tipo)&&x.fecha_inicio&&x.fecha_fin)){let d=new Date(x.fecha_inicio+'T12:00:00'),last=new Date(x.fecha_fin+'T12:00:00');while(d<=last){permisoDias.add(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);d.setDate(d.getDate()+1)}}
- const tard=asistAprob.filter(x=>x.estado==='Asistió'&&x.hora_entrada&&x.hora_entrada>'08:10:00').length;
+ const tardanzasConMinutos=asistAprob.filter(x=>x.estado==='Asistió').map(x=>tardanza({...x,tecnico_id:tecnicoActual.id}));
+ const tard=tardanzasConMinutos.filter(m=>m>0).length,minTardanza=tardanzasConMinutos.reduce((sum,m)=>sum+m,0);
  const hrs=extras.reduce((sum,x)=>sum+Math.max(0,duracion(x.inicio,x.fin)||0),0);
  const gApr=controles.filter(x=>x.estado_revision==='aprobada'),gCum=gApr.filter(x=>x.disponibilidad==='cumplio').length,gFalta=gApr.filter(x=>x.disponibilidad==='incumplio').length,gPend=controles.filter(x=>x.estado_revision==='pendiente').length;
  const turnos=[...new Map((g||[]).filter(x=>x.guardia_id&&x.estado==='asignada').map(x=>[x.guardia_id,x])).values()];
  let diasAsignados=0;const hoy=new Date(fechaHoy()+'T12:00:00');for(const t of turnos){let d=new Date(t.fecha_inicio+'T12:00:00'),fin=new Date(Math.min(new Date(t.fecha_fin+'T12:00:00').getTime(),hoy.getTime()));while(d<=fin){diasAsignados++;d.setDate(d.getDate()+1)}}
  const pct=(nAsist+nFaltas)?Math.round(nAsist/(nAsist+nFaltas)*100):null;
  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
- set('techTotalAsistencias',nAsist);set('techTotalFaltas',nFaltas);set('techTotalPermisos',permisoDias.size);set('techTotalTardanzas',tard);set('techTotalHorasExtra',fmtMin(hrs));set('techPorcentajeAsistencia',pct===null?'Sin datos':pct+'%');
+ set('techTotalAsistencias',nAsist);set('techTotalFaltas',nFaltas);set('techTotalPermisos',permisoDias.size);set('techTotalTardanzas',tard);set('techMinutosTardanza',fmtMin(minTardanza));set('techTotalHorasExtra',fmtMin(hrs));set('techPorcentajeAsistencia',pct===null?'Sin datos':pct+'%');
  set('techGuardiasAsignadas',diasAsignados);set('techGuardiasCumplidas',gCum);set('techGuardiasFaltas',gFalta);set('techGuardiasPendientes',gPend);
  const rows=[];
  asist.forEach(x=>rows.push({fecha:x.fecha,tipo:'Asistencia',detalle:(x.estado||'—')+' · Entrada '+(x.hora_entrada||'—')+' · Salida '+(x.hora_salida||'—')+(x.observacion?' · '+x.observacion:''),estado:x.estado_revision||x.estado_revision_entrada||'pendiente'}));
