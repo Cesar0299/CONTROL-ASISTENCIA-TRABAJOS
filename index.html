@@ -1112,6 +1112,7 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 </div>
 <div id="techModuloPerfil" class="panel tech-module" role="tabpanel">
  <h2>Mi perfil</h2><p class="note">Esta información solo la puedes consultar y actualizar tú y el supervisor. Mantén actualizados tus datos y tallas de EPP.</p>
+ <div id="techPerfilOperativo"><p class="note">Cargando tu información operativa…</p></div>
  <div class="controls"><div class="field"><label>Teléfono</label><input id="perfilTelefono" maxlength="30" placeholder="Número de contacto"></div><div class="field"><label>Contacto de emergencia (opcional)</label><input id="perfilEmergencia" maxlength="120" placeholder="Nombre y teléfono"></div></div>
  <h3>Tallas de EPP y uniforme</h3><div class="controls">
   <div class="field"><label>Polo / camiseta</label><select id="perfilTallaPolo"><option value="">Seleccionar</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></div>
@@ -1809,43 +1810,47 @@ function etiquetaTipoSolicitud(tipo){return ({permiso:'Permiso',descanso_medico:
 function actualizarCamposSolicitudTecnico(){const tipo=$('techSolicitudTipo')?.value,conFechas=['permiso','descanso_medico','vacaciones','justificacion'].includes(tipo),esEpp=tipo==='epp',cantidad=esEpp||['herramientas_materiales','equipos','uniforme'].includes(tipo);$('techSolicitudFechas')?.classList.toggle('hidden',!conFechas);$('techSolicitudEppBox')?.classList.toggle('hidden',!esEpp);$('techSolicitudCantidadBox')?.classList.toggle('hidden',!cantidad);const label=$('techSolicitudPersonalizada')?.previousElementSibling;if(label)label.textContent=esEpp?'Otro EPP (si no aparece en la lista)':'Artículo o requerimiento adicional (opcional)';const d=$('techSolicitudDesde'),h=$('techSolicitudHasta');if(d)d.required=conFechas;if(h)h.required=conFechas}
 async function enviarSolicitudTecnico(){try{if(!tecnicoActual)throw new Error('No se identificó tu ficha de técnico.');const tipo=$('techSolicitudTipo').value,conFechas=['permiso','descanso_medico','vacaciones','justificacion'].includes(tipo),fecha_inicio=conFechas?$('techSolicitudDesde').value:null,fecha_fin=conFechas?$('techSolicitudHasta').value:null,motivo=$('techSolicitudMotivo').value.trim(),file=$('techSolicitudArchivo').files[0],items_epp=tipo==='epp'?[...document.querySelectorAll('.tech-epp-item:checked')].map(x=>x.value):[],solicitud_personalizada=$('techSolicitudPersonalizada').value.trim()||null,cantidad=['epp','herramientas_materiales','equipos','uniforme'].includes(tipo)?Number($('techSolicitudCantidad').value||1):null;if(conFechas&&(!fecha_inicio||!fecha_fin))throw new Error('Selecciona la fecha de inicio y de fin.');if(conFechas&&fecha_fin<fecha_inicio)throw new Error('La fecha final no puede ser anterior a la inicial.');if(tipo==='epp'&&!items_epp.length&&!solicitud_personalizada)throw new Error('Selecciona al menos un EPP o escribe cuál necesitas.');if(!motivo)throw new Error('Describe el motivo o detalle de tu solicitud.');if(cantidad!==null&&(!Number.isInteger(cantidad)||cantidad<1||cantidad>1000))throw new Error('La cantidad debe ser un número entero entre 1 y 1000.');let archivo_path=null;if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),{data:{user}}=await sb.auth.getUser(),path=`tecnicos/${user.id}/solicitudes/${Date.now()}_${safe}`;const {error:up}=await sb.storage.from(BUCKET).upload(path,file,{upsert:false});if(up)throw up;archivo_path=path;}const {error}=await sb.from('solicitudes_permisos').insert({tecnico_id:tecnicoActual.id,tipo,fecha_inicio,fecha_fin,motivo,archivo_path,estado:'pendiente',items_epp,solicitud_personalizada,cantidad});if(error)throw error;$('techSolicitudMotivo').value='';$('techSolicitudPersonalizada').value='';$('techSolicitudArchivo').value='';$('techSolicitudCantidad').value='1';document.querySelectorAll('.tech-epp-item').forEach(x=>x.checked=false);msg('techSolicitudMsg','Solicitud enviada. Quedará pendiente hasta que el supervisor la valide.');await cargarMisRegistrosTecnico()}catch(e){msg('techSolicitudMsg','No se pudo enviar la solicitud: '+e.message,true)}}
 async function cargarMisRegistrosTecnico(){
- try{
-  const [a,g,p,h,asig]=await Promise.all([
-   sb.from('asistencias').select('fecha,estado,estado_revision,hora_entrada').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false}),
-   sb.rpc('mis_guardias_tecnico'),
-   sb.from('solicitudes_permisos').select('fecha_inicio,fecha_fin,tipo,estado,motivo,items_epp,solicitud_personalizada,cantidad,creado_at').eq('tecnico_id',tecnicoActual.id).order('creado_at',{ascending:false}),
-   sb.from('horas_extra').select('fecha,inicio,fin,ticket,tipo').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false}),
-   sb.rpc('mis_guardias_tecnico')
-  ]);
-  for(const r of [a,g,p,h,asig])if(r.error)throw r.error;
-  const asist=(a.data||[]).filter(x=>x.estado_revision==='aprobada');
-  const nAsist=asist.filter(x=>x.estado==='Asistió').length;
-  const nFaltas=asist.filter(x=>x.estado==='Falta').length;
-  const permisoDias=new Set(asist.filter(x=>x.estado==='Permiso').map(x=>x.fecha));
-  for(const sol of (p.data||[]).filter(x=>x.estado==='aprobada'&&['permiso','descanso_medico','vacaciones'].includes(x.tipo)&&x.fecha_inicio&&x.fecha_fin)){let d=new Date(sol.fecha_inicio+'T12:00:00'),last=new Date(sol.fecha_fin+'T12:00:00');while(d<=last){permisoDias.add(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);d.setDate(d.getDate()+1)}}
-  const nPermisos=permisoDias.size;
-  const tard=asist.filter(x=>x.estado==='Asistió'&&x.hora_entrada&&x.hora_entrada>'08:10:00').length;
-  const hrs=(h.data||[]).reduce((sum,x)=>sum+Math.max(0,duracion(x.inicio,x.fin)||0),0);
-  const controles=(g.data||[]).filter(x=>x.fecha);
-  const guardVal=controles.filter(x=>x.estado_revision==='aprobada');
-  const gCum=guardVal.filter(x=>x.disponibilidad==='cumplio').length;
-  const gFalta=guardVal.filter(x=>x.disponibilidad==='incumplio').length;
-  const gPend=controles.filter(x=>x.estado_revision==='pendiente').length;
-  const hoy=new Date(fechaHoy()+'T12:00:00');let diasAsignados=0;const turnos=[...new Map((asig.data||[]).filter(x=>x.estado==='asignada').map(x=>[x.guardia_id,x])).values()];for(const turno of turnos){let d=new Date(turno.fecha_inicio+'T12:00:00'),fin=new Date(Math.min(new Date(turno.fecha_fin+'T12:00:00').getTime(),hoy.getTime()));while(d<=fin){diasAsignados++;d.setDate(d.getDate()+1)}}
-  const base=nAsist+nFaltas;
-  const pct=base?Math.round(nAsist/base*100):null;
-  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
-  set('techTotalAsistencias',nAsist);set('techTotalFaltas',nFaltas);set('techTotalPermisos',nPermisos);
-  set('techTotalTardanzas',tard);set('techTotalHorasExtra',fmtMin(hrs));set('techPorcentajeAsistencia',pct===null?'Sin datos':pct+'%');
-  set('techGuardiasAsignadas',diasAsignados);set('techGuardiasCumplidas',gCum);set('techGuardiasFaltas',gFalta);set('techGuardiasPendientes',gPend);
-  const rows=[];
-  (a.data||[]).forEach(x=>rows.push({fecha:x.fecha,tipo:'Asistencia',detalle:x.estado,estado:x.estado_revision}));
-  controles.forEach(x=>rows.push({fecha:x.fecha,tipo:'Guardia ON CALL',detalle:x.disponibilidad,estado:x.estado_revision}));
-  (p.data||[]).forEach(x=>{const detalle=[(x.items_epp||[]).join(', '),x.solicitud_personalizada,x.cantidad?`Cantidad: ${x.cantidad}`:null,x.fecha_inicio&&x.fecha_fin?`${x.fecha_inicio} al ${x.fecha_fin}`:null,x.motivo].filter(Boolean).join(' · ');rows.push({fecha:x.fecha_inicio||String(x.creado_at||'').slice(0,10),tipo:etiquetaTipoSolicitud(x.tipo),detalle,estado:x.estado})});
-  (h.data||[]).forEach(x=>rows.push({fecha:x.fecha,tipo:'Horas extra',detalle:`${x.ticket||'Intervención'} · ${fmtMin(duracion(x.inicio,x.fin))}`,estado:'registrada'}));
-  rows.sort((x,y)=>y.fecha.localeCompare(x.fecha));
-  $('techMisRegistros').innerHTML=rows.slice(0,30).map(x=>`<tr><td>${esc(x.fecha)}</td><td>${esc(x.tipo)}</td><td>${esc(x.detalle||'')}</td><td>${esc(x.estado||'pendiente')}</td></tr>`).join('')||'<tr><td colspan="4">Aún no tienes registros.</td></tr>';
- }catch(e){console.error('Resumen del técnico:',e);msg('techAsistenciaMsg','No se pudo actualizar tu resumen: '+e.message,true)}
+ if(!tecnicoActual?.id)return;
+ const errores=[];
+ const consulta=async(etiqueta,promesa,defecto=[])=>{try{const r=await promesa;if(r.error)throw r.error;return r.data??defecto}catch(e){errores.push(etiqueta+': '+(e.message||e));return defecto}};
+ const [a,g,p,h,asig]=await Promise.all([
+  consulta('Asistencias',sb.from('asistencias').select('fecha,estado,estado_revision,estado_revision_entrada,estado_revision_salida,hora_entrada,hora_salida,observacion,observacion_revision,retiro_tipo,retiro_motivo,horas_extra_manual_min,horas_extra_motivo').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false})),
+  consulta('Guardias',sb.rpc('mis_guardias_tecnico')),
+  consulta('Solicitudes',sb.from('solicitudes_permisos').select('fecha_inicio,fecha_fin,tipo,estado,motivo,observacion_supervisor,items_epp,solicitud_personalizada,cantidad,creado_at').eq('tecnico_id',tecnicoActual.id).order('creado_at',{ascending:false})),
+  consulta('Horas extra',sb.from('horas_extra').select('fecha,inicio,fin,ticket,tipo,descripcion').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false})),
+  consulta('Trabajos asignados',sb.from('trabajo_asignaciones').select('trabajo_id,estado,es_responsable,created_at').eq('tecnico_id',tecnicoActual.id).order('created_at',{ascending:false}))
+ ]);
+ const asist=a||[],controles=(g||[]).filter(x=>x.fecha),sol=p||[],extras=h||[],asigs=asig||[];
+ const aprobada=x=>x.estado_revision==='aprobada'||(x.estado_revision_entrada==='aprobada'&&(!x.hora_salida||x.estado_revision_salida==='aprobada'));
+ const asistAprob=asist.filter(aprobada);
+ const nAsist=asistAprob.filter(x=>x.estado==='Asistió').length;
+ const nFaltas=asistAprob.filter(x=>String(x.estado||'').toLowerCase().includes('falta')).length;
+ const permisoDias=new Set(asistAprob.filter(x=>x.estado==='Permiso').map(x=>x.fecha));
+ for(const x of sol.filter(x=>x.estado==='aprobada'&&['permiso','descanso_medico','vacaciones'].includes(x.tipo)&&x.fecha_inicio&&x.fecha_fin)){let d=new Date(x.fecha_inicio+'T12:00:00'),last=new Date(x.fecha_fin+'T12:00:00');while(d<=last){permisoDias.add(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);d.setDate(d.getDate()+1)}}
+ const tard=asistAprob.filter(x=>x.estado==='Asistió'&&x.hora_entrada&&x.hora_entrada>'08:10:00').length;
+ const hrs=extras.reduce((sum,x)=>sum+Math.max(0,duracion(x.inicio,x.fin)||0),0);
+ const gApr=controles.filter(x=>x.estado_revision==='aprobada'),gCum=gApr.filter(x=>x.disponibilidad==='cumplio').length,gFalta=gApr.filter(x=>x.disponibilidad==='incumplio').length,gPend=controles.filter(x=>x.estado_revision==='pendiente').length;
+ const turnos=[...new Map((g||[]).filter(x=>x.guardia_id&&x.estado==='asignada').map(x=>[x.guardia_id,x])).values()];
+ let diasAsignados=0;const hoy=new Date(fechaHoy()+'T12:00:00');for(const t of turnos){let d=new Date(t.fecha_inicio+'T12:00:00'),fin=new Date(Math.min(new Date(t.fecha_fin+'T12:00:00').getTime(),hoy.getTime()));while(d<=fin){diasAsignados++;d.setDate(d.getDate()+1)}}
+ const pct=(nAsist+nFaltas)?Math.round(nAsist/(nAsist+nFaltas)*100):null;
+ const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+ set('techTotalAsistencias',nAsist);set('techTotalFaltas',nFaltas);set('techTotalPermisos',permisoDias.size);set('techTotalTardanzas',tard);set('techTotalHorasExtra',fmtMin(hrs));set('techPorcentajeAsistencia',pct===null?'Sin datos':pct+'%');
+ set('techGuardiasAsignadas',diasAsignados);set('techGuardiasCumplidas',gCum);set('techGuardiasFaltas',gFalta);set('techGuardiasPendientes',gPend);
+ const rows=[];
+ asist.forEach(x=>rows.push({fecha:x.fecha,tipo:'Asistencia',detalle:(x.estado||'—')+' · Entrada '+(x.hora_entrada||'—')+' · Salida '+(x.hora_salida||'—')+(x.observacion?' · '+x.observacion:''),estado:x.estado_revision||x.estado_revision_entrada||'pendiente'}));
+ controles.forEach(x=>rows.push({fecha:x.fecha,tipo:'Guardia ON CALL',detalle:x.disponibilidad||'Sin marcar',estado:x.estado_revision||'pendiente'}));
+ sol.forEach(x=>{const detalle=[(x.items_epp||[]).join(', '),x.solicitud_personalizada,x.cantidad?`Cantidad: ${x.cantidad}`:null,x.fecha_inicio&&x.fecha_fin?`${x.fecha_inicio} al ${x.fecha_fin}`:null,x.motivo,x.observacion_supervisor].filter(Boolean).join(' · ');rows.push({fecha:x.fecha_inicio||String(x.creado_at||'').slice(0,10),tipo:etiquetaTipoSolicitud(x.tipo),detalle,estado:x.estado})});
+ extras.forEach(x=>rows.push({fecha:x.fecha,tipo:'Horas extra / intervención',detalle:`${x.ticket||'Intervención'} · ${fmtMin(duracion(x.inicio,x.fin))} · ${x.descripcion||''}`,estado:'registrada'}));
+ let trabajos=[];
+ if(asigs.length){const ids=[...new Set(asigs.map(x=>x.trabajo_id).filter(Boolean))];if(ids.length){trabajos=await consulta('Detalle de trabajos',sb.from('trabajos').select('id,codigo,tipo,fecha_programada,estado,porcentaje_avance,ubicacion,cliente').in('id',ids).order('fecha_programada',{ascending:false}));}}
+ const mapa=new Map((trabajos||[]).map(x=>[String(x.id),x]));
+ asigs.forEach(x=>{const t=mapa.get(String(x.trabajo_id))||{};rows.push({fecha:t.fecha_programada||String(x.created_at||'').slice(0,10),tipo:'Trabajo asignado',detalle:[t.codigo,t.tipo,t.cliente,t.ubicacion,'Avance '+(t.porcentaje_avance??0)+'%',t.estado].filter(Boolean).join(' · '),estado:x.estado||'asignado'})});
+ rows.sort((x,y)=>String(y.fecha||'').localeCompare(String(x.fecha||'')));
+ const body=$('techMisRegistros');if(body)body.innerHTML=rows.slice(0,60).map(x=>`<tr><td>${esc(x.fecha||'—')}</td><td>${esc(x.tipo)}</td><td>${esc(x.detalle||'')}</td><td>${esc(x.estado||'pendiente')}</td></tr>`).join('')||'<tr><td colspan="4">Aún no tienes registros visibles.</td></tr>';
+ const perfilBox=$('techPerfilOperativo');
+ if(perfilBox){perfilBox.innerHTML='<h3>Mi información operativa</h3><div class="cards"><div class="metric"><span>Asistencias aprobadas</span><strong>'+nAsist+'</strong></div><div class="metric"><span>Tardanzas</span><strong>'+tard+'</strong></div><div class="metric"><span>Permisos / vacaciones aprobados</span><strong>'+permisoDias.size+'</strong></div><div class="metric"><span>Guardias asignadas (días)</span><strong>'+diasAsignados+'</strong></div><div class="metric"><span>Guardias cumplidas</span><strong>'+gCum+'</strong></div><div class="metric"><span>Horas extra registradas</span><strong>'+fmtMin(hrs)+'</strong></div><div class="metric"><span>Trabajos asignados</span><strong>'+asigs.length+'</strong></div><div class="metric"><span>Solicitudes pendientes</span><strong>'+sol.filter(x=>x.estado==='pendiente').length+'</strong></div></div><p class="note">Estos datos corresponden únicamente a tu cuenta. La validación final de asistencia, guardias y solicitudes la realiza el supervisor.</p>';}
+ const msgBox=$('techAsistenciaMsg');
+ if(msgBox){if(errores.length){msgBox.textContent='Algunos datos no se pudieron consultar: '+errores.join(' | ');msgBox.classList.add('error')}else if(msgBox.classList.contains('error')){msgBox.textContent='';msgBox.classList.remove('error')}}
 }
 async function cambiarClaveTecnico(){const a=$('techNuevaClave').value,b=$('techRepetirClave').value;if(a.length<10)return msg('techClaveMsg','Usa al menos 10 caracteres.',true);if(a!==b)return msg('techClaveMsg','Las contraseñas no coinciden.',true);try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;const {error:rpc}=await sb.rpc('confirmar_cambio_clave_tecnico',{p_password:a});if(rpc)throw rpc;perfilActual.debe_cambiar_clave=false;$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');msg('techClaveMsg','Contraseña actualizada.');await cargarVistaTecnico();await cargarTrabajos();await cargarTickets()}catch(e){msg('techClaveMsg','No se pudo actualizar la contraseña: '+e.message,true)}}
 // Bandeja del supervisor: cada proceso se valida por separado.
