@@ -1291,27 +1291,32 @@ window.mmTrabajosTiposCache=window.mmTrabajosTiposCache||[];
 var trabajoTipoEditandoId=null;
 async function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-group').open=true;if(id==='compensaciones'){cargarCompensaciones();}document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');if(b)b.classList.add('active');if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')calcularResumen();if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();cargarGestionPerfilesSupervisor();}if(id==='validaciones')cargarValidaciones();if(id==='configuraciones'){const lista=$('trabajosTiposAdminLista');if(lista)lista.innerHTML='<p class="note">Cargando tipos de trabajo...</p>';try{await cargarTiposTrabajos()}catch(e){mensajeTiposTrabajo('No se pudieron cargar los tipos: '+(e.message||e),true)}cargarConfiguracionesSistema();}if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
+window.mmAsistenciaConsultaId=window.mmAsistenciaConsultaId||0;
 async function consultarFechaAsistencia(){
  const boton=$('btnConsultarFecha'),fecha=$('fecha')?.value,tabla=$('tablaDia');
  if(!fecha)return msg('mensaje','Selecciona una fecha para consultar.',true);
- if(boton?.dataset.consultando==='1')return;
- if(boton){boton.dataset.consultando='1';boton.disabled=true;boton.textContent='Consultando…'}
+ const consultaId=++window.mmAsistenciaConsultaId;
+ if(boton){boton.disabled=true;boton.textContent='Consultando…'}
  if(tabla)tabla.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px">Consultando asistencias del '+esc(fecha)+'…</td></tr>';
  msg('mensaje','Consultando asistencias del '+fecha+' en el servidor…');
  try{
-  await Promise.race([cargarDia(fecha),new Promise((_,reject)=>setTimeout(()=>reject(new Error('La consulta está tardando más de 20 segundos. Verifica la conexión y vuelve a intentarlo.')),20000))]);
+  await cargarDia(fecha,consultaId);
+  if(consultaId!==window.mmAsistenciaConsultaId)return;
+  if($('fecha')?.value!==fecha)return;
   if(tabla&&!tabla.children.length)throw new Error('La consulta terminó, pero no se generaron filas para la fecha seleccionada.');
   msg('mensaje','✓ Asistencias cargadas para '+fecha+'.');
  }catch(e){
+  if(consultaId!==window.mmAsistenciaConsultaId)return;
   console.error('Error al consultar fecha de asistencia:',e);
   msg('mensaje','No se pudo consultar '+fecha+': '+(e?.message||e),true);
-  if(tabla&&tabla.textContent.includes('Consultando asistencias'))tabla.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px;color:#b83232">No se pudieron cargar los registros. Revisa el mensaje de error.</td></tr>';
+  if(tabla)tabla.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px;color:#b83232">No se pudieron cargar los registros. Revisa el mensaje de error.</td></tr>';
  }finally{
-  if(boton){boton.dataset.consultando='0';boton.disabled=false;boton.textContent='Consultar fecha'}
+  if(consultaId===window.mmAsistenciaConsultaId&&boton){boton.disabled=false;boton.textContent='Consultar fecha'}
  }
 }
-async function cargarDia(fechaSolicitada=null){
+async function cargarDia(fechaSolicitada=null,consultaId=null){
  const f=fechaSolicitada||$('fecha').value;
+ const esConsultaVigente=()=>consultaId===null||(consultaId===window.mmAsistenciaConsultaId&&$('fecha')?.value===f);
  if(!f)return;
  const aviso=$('mensaje');if(aviso){aviso.textContent='Consultando asistencias del '+f+'...';aviso.style.color='#315b78';}
  if(esFinDeSemana(f)){
@@ -1319,12 +1324,15 @@ async function cargarDia(fechaSolicitada=null){
   if(gen.error)console.warn('No se pudo generar asistencia automática del fin de semana:',gen.error.message);
  }
  const {data:vacaciones,error:vacError}=await sb.from('solicitudes_permisos').select('tecnico_id').eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',f).gte('fecha_fin',f);
- if(vacError)return msg('mensaje','No se pudieron consultar las vacaciones aprobadas: '+vacError.message,true);
+ if(!esConsultaVigente())return;
+ if(vacError)throw new Error('No se pudieron consultar las vacaciones aprobadas: '+vacError.message);
  const vacacionesIds=new Set((vacaciones||[]).map(x=>String(x.tecnico_id)));
  const {data,error}=await sb.from('asistencias').select('*').eq('fecha',f);
- if(error)return msg('mensaje','Error consultando: '+error.message,true);
+ if(!esConsultaVigente())return;
+ if(error)throw new Error('Error consultando: '+error.message);
  asistencias=data||[];
  const finSemana=esFinDeSemana(f);
+ if(!esConsultaVigente())return;
  $('tablaDia').innerHTML=tecnicos.filter(t=>t.habilita_asistencia!==false).map(t=>{
   const r=asistencias.find(x=>String(x.tecnico_id)===String(t.id))||{},h=horarioExtraLocal(t,f),rctx={...r,tecnico_id:t.id,fecha:f};
   const estadoInicial=r.estado||(vacacionesIds.has(String(t.id))?'Vacaciones':(finSemana?'Asistió':''));
