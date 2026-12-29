@@ -1944,7 +1944,7 @@ async function validarAsistencia(id,tipo,estado){
   if(tipo==='entrada'&&!row.hora_entrada)throw new Error('No existe una entrada para validar.');if(tipo==='salida'&&!row.hora_salida)throw new Error('No existe una salida para validar.');
   const e=tipo==='entrada'?estado:(row.estado_revision_entrada||(row.estado_revision==='aprobada'?'aprobada':(row.hora_entrada?'pendiente':'sin marcar'))),s=tipo==='salida'?estado:(row.estado_revision_salida||(row.estado_revision==='aprobada'?'aprobada':(row.hora_salida?'pendiente':'sin marcar'))),completo=!!row.hora_entrada&&!!row.hora_salida;
   const general=(e==='rechazada'||s==='rechazada')?'rechazada':(completo&&e==='aprobada'&&s==='aprobada')?'aprobada':'pendiente';
-  const payload={[campo]:estado,[uid]:user.id,[at]:new Date().toISOString(),estado_revision:general,validado_por_uid:user.id,validado_at:new Date().toISOString()};
+  const momentoValidacion=new Date().toISOString(),payload={[campo]:estado,[uid]:user.id,[at]:momentoValidacion,estado_revision:general,validado_por_uid:general==='pendiente'?null:user.id,validado_at:general==='pendiente'?null:momentoValidacion};
   if(nota)payload.observacion_revision=nota.trim();
   const {data:actualizada,error}=await sb.from('asistencias').update(payload).eq('id',id).select('id').maybeSingle();if(error)throw error;if(!actualizada?.id)throw new Error('No se aplicó la validación. Verifica que el registro siga pendiente y que tu cuenta tenga permisos de supervisor.');
   msg('valMsg',(tipo==='entrada'?'Entrada':'Salida')+' '+estado+'. '+(general==='aprobada'?'La asistencia completa quedó aprobada.':general==='rechazada'?'La asistencia quedó rechazada.':'La otra marcación sigue pendiente de validación.'));
