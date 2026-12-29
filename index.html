@@ -1303,10 +1303,10 @@ function limitarConsultaAsistencia(consulta,ms=15000){
  }
  const limite=new Promise((_,reject)=>{
   timer=setTimeout(()=>{
-   if(controller)controller.abort();
    const e=new Error('Supabase no respondió dentro de '+Math.round(ms/1000)+' segundos.');
    e.name='TimeoutError';
    reject(e);
+   if(controller)controller.abort();
   },ms);
  });
  return Promise.race([Promise.resolve(peticion),limite]).finally(()=>{if(timer!==null)clearTimeout(timer)});
@@ -1362,11 +1362,12 @@ async function cargarDia(fechaSolicitada=null,consultaId=null){
   if(gen.error)console.warn('No se pudo generar asistencia automática del fin de semana:',gen.error.message);
  }
  if(!esConsultaVigente())return;
- // Consultar vacaciones y marcaciones en paralelo: evita sumar innecesariamente los tiempos de espera.
- const [vacResult,asisResult]=await Promise.all([
-  limitarConsultaAsistencia(sb.from('solicitudes_permisos').select('tecnico_id').eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',f).gte('fecha_fin',f),15000),
-  limitarConsultaAsistencia(sb.from('asistencias').select('*').eq('fecha',f),15000)
- ]);
+ // Consultar por separado para identificar fallos y evitar descargar columnas innecesarias.
+ const asisResult=await limitarConsultaAsistencia(sb.from('asistencias').select('tecnico_id,fecha,estado,hora_entrada,hora_salida,horas_extra_manual_min,horas_extra_motivo,observacion').eq('fecha',f),15000);
+ if(!esConsultaVigente())return false;
+ if(asisResult.error)throw new Error('Error consultando asistencias: '+asisResult.error.message);
+ msg('mensaje','Asistencias recibidas. Consultando vacaciones del '+f+'…');
+ const vacResult=await limitarConsultaAsistencia(sb.from('solicitudes_permisos').select('tecnico_id').eq('tipo','vacaciones').eq('estado','aprobada').lte('fecha_inicio',f).gte('fecha_fin',f),15000);
  if(!esConsultaVigente())return;
  if(vacResult.error)throw new Error('No se pudieron consultar las vacaciones aprobadas: '+vacResult.error.message);
  if(asisResult.error)throw new Error('Error consultando asistencias: '+asisResult.error.message);
