@@ -1275,7 +1275,7 @@ function borrarBorrador(){try{localStorage.removeItem(claveBorrador());localStor
 document.addEventListener('input',e=>{if(e.target.closest('#appView')&&e.target.type!=='file')guardarBorrador()});
 document.addEventListener('change',e=>{if(e.target.closest('#appView')&&e.target.type!=='file'&&e.target.id!=='fecha')guardarBorrador()});
 // Al cambiar la fecha, consultar directamente ese día sin mezclar el borrador del día anterior.
-$('fecha').addEventListener('change',async e=>{e.stopPropagation();await consultarFechaAsistencia();});
+// La consulta de otra fecha se ejecuta únicamente al pulsar «Consultar fecha» para evitar solicitudes duplicadas al cambiar el selector.
 restaurarCamposBorrador();
 function abrirCalendarioPublico(){window.open('./calendario-publico.html','_blank','noopener');}
 async function copiarEnlaceCalendarioPublico(){
@@ -1296,10 +1296,20 @@ function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','V
 window.mmAsistenciaConsultaId=window.mmAsistenciaConsultaId||0;
 // Límite de espera para impedir que una petición a Supabase deje la vista bloqueada.
 function limitarConsultaAsistencia(consulta,ms=15000){
- if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function'){
-  return consulta.abortSignal(AbortSignal.timeout(ms));
+ let timer=null,controller=null,peticion=consulta;
+ if(typeof AbortController!=='undefined'&&consulta&&typeof consulta.abortSignal==='function'){
+  controller=new AbortController();
+  peticion=consulta.abortSignal(controller.signal);
  }
- return consulta;
+ const limite=new Promise((_,reject)=>{
+  timer=setTimeout(()=>{
+   if(controller)controller.abort();
+   const e=new Error('Supabase no respondió dentro de '+Math.round(ms/1000)+' segundos.');
+   e.name='TimeoutError';
+   reject(e);
+  },ms);
+ });
+ return Promise.race([Promise.resolve(peticion),limite]).finally(()=>{if(timer!==null)clearTimeout(timer)});
 }
 async function consultarFechaAsistencia(){
  const boton=$('btnConsultarFecha'),fecha=$('fecha')?.value,tabla=$('tablaDia');
