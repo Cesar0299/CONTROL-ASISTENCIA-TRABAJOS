@@ -1368,6 +1368,8 @@ async function cargarDia(fechaSolicitada=null,consultaId=null){
  const esConsultaVigente=()=>consultaId===window.mmAsistenciaConsultaId&&$('fecha')?.value===f;
  if(!f)return false;
  window.mmAsistenciaFechaCargada=null;
+ asistencias=[];
+ $('tablaDia').innerHTML='<tr><td colspan="11">Consultando '+esc(f)+'…</td></tr>';
  const aviso=$('mensaje');if(aviso){aviso.textContent='Consultando asistencias del '+f+'...';aviso.style.color='#315b78';}
  if(esFinDeSemana(f)){
   try{await consultarRestAsistencia('rpc/generar_asistencia_fin_semana',{},'POST',{p_fecha:f});}catch(e){throw new Error('No se pudo verificar la asistencia automática: '+e.message);}
@@ -1383,11 +1385,13 @@ async function cargarDia(fechaSolicitada=null,consultaId=null){
  if(vacResult.error)throw new Error('No se pudieron consultar las vacaciones aprobadas: '+vacResult.error.message);
  if(asisResult.error)throw new Error('Error consultando asistencias: '+asisResult.error.message);
  const vacacionesIds=new Set((vacResult.data||[]).map(x=>String(x.tecnico_id)));
- asistencias=asisResult.data||[];
+ if(!Array.isArray(asisResult.data))throw new Error('Respuesta de asistencias inválida.');
+ const registrosFecha=asisResult.data.filter(r=>String(r.fecha)===f);
+ asistencias=registrosFecha;
  const finSemana=esFinDeSemana(f);
  if(!esConsultaVigente())return;
  $('tablaDia').innerHTML=tecnicos.filter(t=>t.habilita_asistencia!==false).map(t=>{
-  const r=asistencias.find(x=>String(x.tecnico_id)===String(t.id))||{},h=horarioExtraLocal(t,f),rctx={...r,tecnico_id:t.id,fecha:f};
+  const r=registrosFecha.find(x=>String(x.tecnico_id)===String(t.id))||{},h=horarioExtraLocal(t,f),rctx={...r,tecnico_id:t.id,fecha:f};
   const estadoInicial=r.estado||(vacacionesIds.has(String(t.id))?'Vacaciones':(finSemana?'Asistió':''));
   return `<tr data-id="${t.id}"><td><b>${esc(t.nombre)}</b><br><small>${esc(t.pais||'Perú')} · ${esc(t.ciudad||'Lima')}</small></td><td><select class="estado">${opcionesEstado(estadoInicial)}</select></td><td><input class="entrada" type="time" value="${r.hora_entrada||''}"></td><td><input class="salida" type="time" value="${r.hora_salida||''}"></td><td><small>${h.inicio}–${h.fin} local</small><br><span class="tag resultado">${esc(estadoResultado({...rctx,estado:estadoInicial}))}</span></td><td class="tarde">${fmtMin(tardanza(rctx))}</td><td class="extraAuto">${fmtMin(extraJornada(rctx))}</td><td><input class="extraManual" type="number" min="0" max="100" step="0.25" value="${horasManualDecimal(r.horas_extra_manual_min||0)}" placeholder="0.00" style="max-width:90px"></td><td><input class="motivoExtra" placeholder="Ej. transporte" value="${esc(r.horas_extra_motivo||'')}" style="min-width:140px"></td><td class="extraTotal"><b>${fmtMin(totalExtraJornada(rctx))}</b></td><td><input class="obs" placeholder="Observación" value="${esc(r.observacion||'')}"></td></tr>`;
  }).join('');
@@ -1425,7 +1429,7 @@ async function cargarDia(fechaSolicitada=null,consultaId=null){
  });
  actualizarIndicadores();
  window.mmAsistenciaFechaCargada=f;
- msg('mensaje','✓ Asistencias cargadas para '+f+'.');
+ msg('mensaje','✓ Asistencias cargadas para '+f+' — '+registrosFecha.length+' registros guardados.');
  return true;
 }
 function leerFila(tr){const h=Math.max(0,Number(String(tr.querySelector('.extraManual')?.value||'0').replace(',','.'))||0);return {tecnico_id:tr.dataset.id,fecha:$('fecha').value,estado:tr.querySelector('.estado').value,hora_entrada:tr.querySelector('.entrada').value||null,hora_salida:tr.querySelector('.salida').value||null,horas_extra_manual_min:Math.round(h*60),horas_extra_motivo:tr.querySelector('.motivoExtra')?.value.trim()||null,observacion:tr.querySelector('.obs').value.trim()}}
