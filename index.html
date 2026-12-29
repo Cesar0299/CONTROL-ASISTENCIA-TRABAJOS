@@ -1946,7 +1946,7 @@ async function validarAsistencia(id,tipo,estado){
   const general=(e==='rechazada'||s==='rechazada')?'rechazada':(completo&&e==='aprobada'&&s==='aprobada')?'aprobada':'pendiente';
   const payload={[campo]:estado,[uid]:user.id,[at]:new Date().toISOString(),estado_revision:general,validado_por_uid:user.id,validado_at:new Date().toISOString()};
   if(nota)payload.observacion_revision=nota.trim();
-  const {error}=await sb.from('asistencias').update(payload).eq('id',id);if(error)throw error;
+  const {data:actualizada,error}=await sb.from('asistencias').update(payload).eq('id',id).select('id').maybeSingle();if(error)throw error;if(!actualizada?.id)throw new Error('No se aplicó la validación. Verifica que el registro siga pendiente y que tu cuenta tenga permisos de supervisor.');
   msg('valMsg',(tipo==='entrada'?'Entrada':'Salida')+' '+estado+'. '+(general==='aprobada'?'La asistencia completa quedó aprobada.':general==='rechazada'?'La asistencia quedó rechazada.':'La otra marcación sigue pendiente de validación.'));
   await cargarValidaciones();await cargarDia();await calcularResumen();await cargarGestionPerfilesSupervisor();
  }catch(e){msg('valMsg','No se pudo validar la marcación: '+e.message,true)}
