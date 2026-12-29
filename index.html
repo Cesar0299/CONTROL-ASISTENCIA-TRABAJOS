@@ -1232,7 +1232,9 @@ async function iniciarSesion(){
 }
 async function cerrarSesion(){await sb.auth.signOut();location.reload()}
 async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if(session)await mostrarApp(session)}
+let mmSesionAsistencia=null;
 async function mostrarApp(session){
+ mmSesionAsistencia=session;
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
  if(profileError||!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
  perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;if(rolActual==='supervisor')await cargarConfiguracionSistemaBase();
@@ -1251,7 +1253,7 @@ async function mostrarApp(session){
  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userBar').hidden=false;
  if(rolActual==='supervisor'){
   try{await cargarTecnicos();}catch(e){console.error('Error cargando técnicos:',e);alert('No se pudieron cargar los técnicos: '+(e.message||e));}
-  try{await cargarDia();}catch(e){console.error('Error cargando asistencia:',e);msg('mensaje','No se pudo cargar la asistencia: '+(e.message||e),true);}
+  try{await consultarFechaAsistencia();}catch(e){console.error('Error cargando asistencia:',e);msg('mensaje','No se pudo cargar la asistencia: '+(e.message||e),true);}
   try{await cargarTrabajos();}catch(e){console.error('Error cargando trabajos:',e);const el=$('trabajoPlanificador');if(el)el.innerHTML='<p class="note">No se pudieron cargar los trabajos. Usa Actualizar para volver a intentar.</p>';}
  }else if(!profile.debe_cambiar_clave){
   try{await cargarVistaTecnico();}catch(e){console.error('Error cargando vista del técnico:',e);}
@@ -1300,12 +1302,16 @@ async function consultarRestAsistencia(tabla,filtros,metodo='GET',body=null){
  const controller=new AbortController();
  let timer;
  const trabajo=async()=>{
-  const {data,error}=await sb.auth.getSession();
-  if(error||!data?.session?.access_token)throw new Error('Sesión no disponible. Cierra sesión e ingresa nuevamente.');
+  let session=mmSesionAsistencia;
+  if(!session?.access_token||Number(session.expires_at||0)<=Date.now()/1000+30){
+   const {data,error}=await sb.auth.getSession();
+   if(error||!data?.session?.access_token)throw new Error('Sesión no disponible. Cierra sesión e ingresa nuevamente.');
+   session=mmSesionAsistencia=data.session;
+  }
   if(controller.signal.aborted)throw new Error('Consulta cancelada.');
   const url=new URL(SUPABASE_URL+'/rest/v1/'+tabla);
   for(const [k,v] of Object.entries(filtros||{}))url.searchParams.append(k,v);
-  const response=await fetch(url.toString(),{method:metodo,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,...(body===null?{}:{body:JSON.stringify(body)})});
+  const response=await fetch(url.toString(),{method:metodo,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,...(body===null?{}:{body:JSON.stringify(body)})});
   const raw=await response.text();
   let result;try{result=raw?JSON.parse(raw):null}catch(e){throw new Error('Respuesta inválida del servidor.')}
   if(!response.ok)throw new Error(result?.message||('HTTP '+response.status));
@@ -1333,13 +1339,16 @@ async function consultarFechaAsistencia(){
  if(tabla)tabla.innerHTML='<tr><td colspan="11" style="text-align:center;padding:18px">Consultando asistencias del '+esc(fecha)+'…</td></tr>';
  msg('mensaje','Consultando asistencias del '+fecha+' en el servidor…');
  try{
-  const cargado=await cargarDia(fecha,consultaId);
+  let watchdog;
+  const cargado=await Promise.race([cargarDia(fecha,consultaId),new Promise((_,reject)=>{watchdog=setTimeout(()=>reject(new Error('La carga completa excedió 40 segundos.')),40000)})]).finally(()=>clearTimeout(watchdog));
   if(!cargado)return;
   if(consultaId!==window.mmAsistenciaConsultaId||$('fecha')?.value!==fecha)return;
   if(tabla&&!tabla.children.length)throw new Error('La consulta terminó, pero no se generaron filas para la fecha seleccionada.');
   msg('mensaje','✓ Asistencias cargadas para '+fecha+'.');
  }catch(e){
   if(consultaId!==window.mmAsistenciaConsultaId)return;
+  ++window.mmAsistenciaConsultaId;
+  window.mmAsistenciaFechaCargada=null;
   console.error('Error al consultar fecha de asistencia:',e);
   const detalle=(e?.name==='AbortError'||e?.name==='TimeoutError'||/abort|timeout/i.test(e?.message||''))
    ?'La consulta superó el tiempo de espera. Intenta nuevamente.'
@@ -1416,6 +1425,7 @@ async function cargarDia(fechaSolicitada=null,consultaId=null){
  });
  actualizarIndicadores();
  window.mmAsistenciaFechaCargada=f;
+ msg('mensaje','✓ Asistencias cargadas para '+f+'.');
  return true;
 }
 function leerFila(tr){const h=Math.max(0,Number(String(tr.querySelector('.extraManual')?.value||'0').replace(',','.'))||0);return {tecnico_id:tr.dataset.id,fecha:$('fecha').value,estado:tr.querySelector('.estado').value,hora_entrada:tr.querySelector('.entrada').value||null,hora_salida:tr.querySelector('.salida').value||null,horas_extra_manual_min:Math.round(h*60),horas_extra_motivo:tr.querySelector('.motivoExtra')?.value.trim()||null,observacion:tr.querySelector('.obs').value.trim()}}
