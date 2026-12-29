@@ -1161,6 +1161,7 @@ const SUPABASE_KEY='sb_publishable_U8UQCvwUtv2901riCG5VCQ_k6ZbhR8Z';
 const BUCKET='movilmax-evidencias';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const nombres=['CARRANZA MARTINEZ RUBEN DARIO','TORRES FASABI HECTOR','AGUILAR RAMIREZ GIANCARLOS','JULCARIMA GARCIA ANGEL','ABAD VELA JOSE MARIA','ENRIQUEZ CORAS JAIME MAYCOL'];
+let rolActual=null, perfilActual=null;
 let tecnicoActual=null;
 let tecnicos=[], asistencias=[], horas=[], guardias=[], fotos={inicio:null,fin:null,medicion:null}, signedCache={};
 // Estado de trabajos declarado antes de registrar listeners de autenticación/realtime.
@@ -1278,7 +1279,7 @@ document.addEventListener('input',e=>{if(e.target.closest('#appView')&&e.target.
 document.addEventListener('change',e=>{if(e.target.closest('#appView')&&e.target.type!=='file'&&e.target.id!=='fecha')guardarBorrador()});
 // Al cambiar la fecha, consultar directamente ese día sin mezclar el borrador del día anterior.
 // La consulta de otra fecha se ejecuta únicamente al pulsar «Consultar fecha» para evitar solicitudes duplicadas al cambiar el selector.
-restaurarCamposBorrador();
+// El borrador se restaura únicamente después de autenticar el perfil.
 function abrirCalendarioPublico(){window.open('./calendario-publico.html','_blank','noopener');}
 async function copiarEnlaceCalendarioPublico(){
  const url=new URL('./calendario-publico.html',location.href).href;
@@ -2128,7 +2129,7 @@ window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplica
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('No se pudo registrar el modo instalable:',err)));}
 $('fecha').value=fechaHoy();if($('trabajoFecha'))$('trabajoFecha').value=fechaHoy();if($('trabajoFiltroFecha'))$('trabajoFiltroFecha').value='';$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('gFechaControl').value=fechaHoy();
 // Iniciar la aplicación después de declarar el estado global de trabajos.
-iniciarApp();
+// Inicio diferido hasta completar la inicialización de todos los módulos.
 
 // ===== MÓDULO NUEVO: TRABAJOS MOVILMAX (aislado de asistencia, guardias y horas extra) =====
 // Estado inicializado antes de cualquier carga de sesión para evitar errores de zona temporal (TDZ).
@@ -2770,6 +2771,8 @@ function renderRepartosCompensacion(){const admins={},techs={};let total=0;for(c
   });
   window.actualizarSlaVista(false);
 })();
+
+ iniciarApp().catch(e=>{console.error('Error de inicialización:',e);if($('mensaje'))msg('mensaje','Error de inicialización: '+(e.message||e),true);});
 </script>
 
 </body></html>
