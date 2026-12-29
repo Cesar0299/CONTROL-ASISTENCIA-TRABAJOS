@@ -906,6 +906,13 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 #tecnicoView .acciones35{justify-content:center}
 #tecnicoView .mmDetalle>div{min-width:0}
 #tecnicoView .mmBox small{font-size:13px}
+#techExtras36,#techExtras36 p,#techExtras36 input,#techExtras36 button,#techExtras36 .mmBox,#resumen35 .verExtras36{font-size:16px!important;line-height:1.5}
+#techExtras36 button,#resumen35 .verExtras36{min-height:46px;margin-top:8px}
+#listaExtras36{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+#techExtras36 .mmBox{overflow-wrap:anywhere;min-width:0}
+#techExtras36 .mmBox strong{display:block;color:var(--accent);font-size:21px;margin:4px 0}
+#techExtras36 .mmBox div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+#techExtras36 .mmBox hr{border:0;border-top:1px solid var(--edge);margin:10px 0}
 @media(max-width:620px){#tecnicoView .filtros35 label{flex:1;min-width:120px}#tecnicoView .hist35 th,#tecnicoView .hist35 td{font-size:11px!important;padding:8px 4px!important}#tecnicoView .estado35{font-size:11px;padding:3px 5px}#tecnicoView .tech-module-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <style>#horas [hidden]{display:none!important} #heMostrarOpcionales{margin:6px}</style>
@@ -941,7 +948,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T35</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T36</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1128,6 +1135,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <div class="tech-module-nav" role="tablist" aria-label="Módulos del técnico">
  <button type="button" class="active" role="tab" aria-selected="true" onclick="abrirModuloTecnico('resumen',this)">Mi resumen</button>
  <button type="button" id="navAsistencia35" role="tab" aria-selected="false" onclick="abrirModuloTecnico('asistencia',this)">📅 Asistencia</button>
+ <button type="button" id="navExtras36" role="tab" aria-controls="techExtras36" aria-selected="false" onclick="abrirModuloTecnico('extras',this)">Horas extra</button>
  <button id="navGuardias35" type="button" role="tab" aria-selected="false" onclick="abrirModuloTecnico('guardias',this)">🛡️ Guardias</button>
  <button type="button" role="tab" aria-selected="false" onclick="abrirModuloTecnico('permisos',this)">📄 Solicitudes</button>
  <button type="button" role="tab" aria-selected="false" onclick="abrirModuloTecnico('perfil',this)">👤 Mi perfil</button>
@@ -1137,7 +1145,14 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <div class="filtros35"><label>Mes de consulta<input id="mesResumen35" type="month" onchange="mesPersonal35(this.value)"></label><button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button>
 <button type="button" onclick="abrirModuloTecnico('asistencia',$('navAsistencia35'))">Ir a marcación</button></div>
 <div id="resumen35" aria-live="polite">Cargando tu resumen…</div>
-<p class="note">Solo tus datos. La asistencia se calcula con los días asistidos y las faltas validadas. Las guardias se cuentan hasta hoy. Cambiar el mes actualiza ambos historiales.</p></div>
+<p class="note">Solo tus datos. La asistencia se calcula con los días asistidos y las faltas validadas. Las guardias se cuentan hasta hoy. El mes elegido se aplica a todos tus historiales.</p></div>
+<div id="techExtras36" class="tech-module" role="tabpanel" aria-labelledby="navExtras36">
+<h3>Mis horas extra</h3>
+<div class="filtros35"><label>Mes de consulta<input id="mesExtras36" type="month" onchange="mesPersonal35(this.value)"></label>
+<button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button></div>
+<div class="mmBox" id="totalExtras36" role="status">Cargando tus horas extra…</div>
+<p>Los horarios se muestran en tu hora local. El total suma las horas validadas, incluidos los ajustes del supervisor.</p>
+<div id="listaExtras36"></div></div>
 <div id="techModuloAsistencia" class="tech-module" role="tabpanel">
 <h3>Mi asistencia diaria</h3><p class="note" id="techDiaInfo">Horario regular 08:00 a 17:00. Los sábados y domingos se registran automáticamente.</p><div class="field" style="margin:12px 0"><label>Fotografía obligatoria para cada marcación</label><p class="note">En cada ingreso y salida debes adjuntar una foto. La fecha y hora se registran automáticamente; no se solicita ubicación GPS. La marcación queda pendiente de aprobación del supervisor. Puedes tomar una foto o elegirla desde Archivos/Galería.</p><div class="controls"><button type="button" class="secondary" id="btnCamaraAsistencia" onclick="document.getElementById('fotoCamaraAsistencia').click()">Cámara / elegir aplicación</button><button type="button" class="secondary" id="btnArchivoAsistencia" onclick="document.getElementById('fotoArchivoAsistencia').click()">Elegir desde Archivos / Galería</button></div><input id="fotoCamaraAsistencia" type="file" accept="image/*" class="hidden"><input id="fotoArchivoAsistencia" type="file" accept="image/*" class="hidden"><div id="fotoAsistenciaSeleccionada" class="note">No has seleccionado una fotografía.</div></div><div class="controls"><button type="button" class="success" id="btnEntrada" onclick="marcarAsistenciaTecnico('entrada')">Marcar ingreso</button><button type="button" id="btnSalida" onclick="marcarAsistenciaTecnico('salida')">Marcar salida</button></div><div id="techAsistenciaMsg" class="message" role="status" aria-live="polite"></div><div class="hist35" id="listaAsistencia35"><h3>Mi historial de asistencia · hora local</h3>
  <div class="filtros35"><label>Mes de consulta<input id="mesAsistencia35" type="month" onchange="mesPersonal35(this.value)"></label><label>Mostrar<select id="filtroAsistencia35" onchange="pintarPersonal35()"><option value="todos">Todos los registros</option><option value="asistio">Asistencias</option><option value="falta">Faltas</option><option value="tarde">Tardanzas</option><option value="pendiente">Sin aprobar</option></select></label>
@@ -1249,7 +1264,7 @@ const INC_TIPOS={retiro_sin_aviso:'Retiro anticipado sin aviso',retiro_con_aviso
 let reporteTrabajosControlCache=[],reporteTrabajosComentariosCache=[];
 const diasTrabajo=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 function abrirModuloTecnico(modulo,boton){
- const ids={resumen:'techModuloResumen',asistencia:'techModuloAsistencia',guardias:'techModuloGuardias',permisos:'techModuloPermisos',perfil:'techModuloPerfil',trabajos:'techTrabajosPanel'};
+ const ids={resumen:'techModuloResumen',extras:'techExtras36',asistencia:'techModuloAsistencia',guardias:'techModuloGuardias',permisos:'techModuloPermisos',perfil:'techModuloPerfil',trabajos:'techTrabajosPanel'};
  Object.entries(ids).forEach(([k,id])=>{const el=$(id);if(el)el.classList.toggle('active',k===modulo)});
  document.querySelectorAll('.tech-module-nav button').forEach(b=>{const active=b===boton;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});
 }
@@ -2238,7 +2253,7 @@ let datosPersonales35=null, revisionPersonal35=0;
 function mesPersonal35(mes){
  const hoy=fechaHoyTecnico(tecnicoActual);
  const valor=/^\d{4}-(0[1-9]|1[0-2])$/.test(mes)&&mes<=hoy.slice(0,7)?mes:hoy.slice(0,7);
- for(const id of ['mesResumen35','mesAsistencia35','mesGuardias35']){
+ for(const id of ['mesResumen35','mesAsistencia35','mesGuardias35','mesExtras36']){
   $(id).value=valor;$(id).max=hoy.slice(0,7);
  }
  pintarPersonal35();
@@ -2304,18 +2319,31 @@ function pintarPersonal35(){
  const aprobadas=x.solicitudes.filter(r=>r.estado==='aprobada').length;
  const sinEnviar=x.guardias.filter(r=>r.estado_revision==='sin envío').length;
  const ne=sumaMM(x.extras,extraContabilizada);
+ const total36=d.errorExtras?'Sin conexión a tus registros':fmtMin(ne);
+ const cantidad36=d.errorExtras?'Pulsa Actualizar':x.extras.length+(x.extras.length===1?' intervención':' intervenciones');
+ $('totalExtras36').innerHTML='<span>Horas extra validadas del mes</span><strong>'+total36+'</strong>'+cantidad36;
+ const local36=ts=>ts&&Number.isFinite(Date.parse(ts))?esc(fechaHoraZona(ts,tecnicoActual.zona_horaria||'America/Lima')):'—';
+ $('listaExtras36').innerHTML=d.errorExtras?'':x.extras.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(r=>{
+  const ti=r.tecnico_inicio_at||r.inicio,tf=r.tecnico_fin_at||r.fin;
+  const min=Math.round((Date.parse(tf)-Date.parse(ti))/60000);
+  return `<article class="mmBox"><div><b>${fecha(r.fecha)}</b><span>${r.reconocimiento==='ambos'?'Guardia y horas extra':'Solo horas extra'}</span></div>
+  <strong>${fmtMin(extraContabilizada(r))} validadas</strong>
+  ${r.ticket?'Ticket '+esc(r.ticket):'Sin ticket'}<hr>
+  <div>Inicio <span>${local36(ti)}</span></div><div>Fin <span>${local36(tf)}</span></div>
+  <div>Duración del trabajo <span>${Number.isFinite(min)&&min>=0?fmtMin(min):'—'}</span></div></article>`;
+ }).join('')||'<p>Sin horas extra validadas en este mes.</p>';
  $('resumen35').innerHTML=`
  <div class="mmCifras">
  <div class="mmBox"><span>Asistencias</span><strong>${x.presentes}</strong><small>${x.permisos} días de permiso o licencia</small></div>
  <div class="mmBox"><span>Tardanzas</span><strong>${x.tardes}</strong><small>${fmtMin(x.minutos)} acumulados</small></div>
- <div class="mmBox"><span>Horas extra validadas</span><strong>${fmtMin(ne)}</strong><small>${x.extras.length} intervenciones</small></div>
+ <div class="mmBox"><span>Horas extra validadas</span><strong>${total36}</strong><small>${cantidad36}</small><div><button type="button" class="secondary verExtras36" onclick="abrirModuloTecnico('extras',$('navExtras36'))">Ver mis horas extra</button></div></div>
  <div class="mmBox"><span>Guardias cumplidas</span><strong>${x.cumplidas} de ${x.guardias.length}</strong><small>${x.pendientes} por validar · ${sinEnviar} sin enviar</small></div></div>
  <div class="mmCharts">
  <div class="mmBox"><b>Asistencia</b>${anillo(pct,pct===null?'Sin días evaluados':x.presentes+' asistencias · '+x.faltas+' faltas')}<div class="acciones35">${boton('asistencia','falta','Ver faltas')}${boton('asistencia','tarde','Ver tardanzas')}</div></div>
  <div class="mmBox"><b>Guardias del mes</b>${barra('Cumplidas',x.cumplidas,x.guardias.length,'#159977')}${barra('Incumplidas',x.incumplidas,x.guardias.length,'#db624d')}${barra('Por validar',x.pendientes,x.guardias.length,'#d5992b')}<div class="acciones35">${boton('guardias','validada','Ver validadas')}${boton('guardias','incumplio','Ver incumplidas')}</div></div>
  <div class="mmBox"><b>Actividad del mes</b>${barraMM('Trabajos finalizados',completados,nt,completados+' de '+nt,'#3981c6')}${barraMM('Solicitudes aprobadas',aprobadas,ns,aprobadas+' de '+ns,'#159977')}
  <small>${x.solicitudes.filter(r=>r.estado==='pendiente').length} solicitudes pendientes</small>
- <details class="mmDetalle"><summary>Detalle de horas extra</summary>${x.extras.map(r=>'<div>'+fecha(r.fecha)+' · '+esc(r.ticket||'Sin ticket')+' · <b>'+fmtMin(extraContabilizada(r))+'</b></div>').join('')||'<small>Sin horas extra validadas.</small>'}</details></div></div>`;
+ </div></div>`;
  const filtro=$('filtroAsistencia35').value;
  const lista=x.asistencia.filter(r=>!filtro||filtro==='todos'||(filtro==='tarde'&&r.demora>0)||(filtro==='falta'&&r.validada&&r.estado==='Falta')||(filtro==='asistio'&&r.validada&&r.estado==='Asistió')||(filtro==='pendiente'&&!r.validada));
  $('totalAsistencia35').textContent=x.presentes+' asistencias · '+x.faltas+' faltas · '+x.tardes+' tardanzas ('+fmtMin(x.minutos)+')';
@@ -2344,11 +2372,11 @@ async function cargarMisRegistrosTecnico(){
   consulta('Asistencias',sb.from('asistencias').select('fecha,estado,estado_revision,estado_revision_entrada,estado_revision_salida,hora_entrada,hora_salida,observacion,observacion_revision,retiro_tipo,retiro_motivo,horas_extra_manual_min,horas_extra_motivo').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false})),
   consulta('Guardias',sb.rpc('mis_guardias_tecnico')),
   consulta('Solicitudes',sb.from('solicitudes_permisos').select('fecha_inicio,fecha_fin,tipo,estado,motivo,observacion_supervisor,items_epp,solicitud_personalizada,cantidad,creado_at').eq('tecnico_id',tecnicoActual.id).order('creado_at',{ascending:false})),
-  consulta('Horas extra',sb.from('horas_extra').select('tecnico_id,reconocimiento,extra_reconocida_min,fecha,inicio,fin,ticket,tipo,descripcion').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false}).order('id')),
+  consulta('Horas extra',sb.from('horas_extra').select('tecnico_id,reconocimiento,extra_reconocida_min,fecha,inicio,fin,tecnico_inicio_at,tecnico_fin_at,ticket,tipo,descripcion').eq('tecnico_id',tecnicoActual.id).order('fecha',{ascending:false}).order('id')),
   consulta('Trabajos asignados',sb.from('trabajo_asignaciones').select('trabajo_id,estado,es_responsable,created_at').eq('tecnico_id',tecnicoActual.id).order('created_at',{ascending:false}).order('trabajo_id'))
  ]);
  if(!vigente35())return;
- const asist=a||[],controles=(g||[]).filter(x=>x.fecha&&x.estado==='asignada'),sol=p||[],extras=h||[],asigs=asig||[];
+ const asist=a||[],controles=(g||[]).filter(x=>x.fecha&&x.estado==='asignada'),sol=p||[],extras=(h||[]).filter(r=>String(r.tecnico_id)===String(id35)),asigs=asig||[];
  const aprobada=x=>x.estado_revision==='aprobada'||(x.estado_revision_entrada==='aprobada'&&(!x.hora_salida||x.estado_revision_salida==='aprobada'));
  const asistAprob=asist.filter(aprobada);
  const nAsist=asistAprob.filter(x=>x.estado==='Asistió').length;
@@ -2374,7 +2402,7 @@ async function cargarMisRegistrosTecnico(){
   trabajos.push(...lote);
  }
  if(!vigente35())return;
- datosPersonales35={id:id35,asist,guardias:g,sol,extras,trabajos};
+ datosPersonales35={id:id35,asist,guardias:g,sol,extras,trabajos,errorExtras:errores.some(e=>e.startsWith('Horas extra:'))};
  $('avisoPersonal35').textContent=errores.length?'Información incompleta. Revisa la conexión y pulsa Actualizar. '+errores.join(' · '):'';
  mesPersonal35($('mesResumen35').value);
  const mapa=new Map((trabajos||[]).map(x=>[String(x.id),x]));
