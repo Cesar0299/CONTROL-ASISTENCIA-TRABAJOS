@@ -884,6 +884,25 @@ body.mm-dark #supervisorView section.tab:not(#trabajos):not(#trabajos *) textare
 }
 </style>
 
+<script>
+(function(){
+ let last=0;
+ function report(){
+  if(Date.now()-last<3000)return;
+  last=Date.now();
+  let box=document.getElementById('mmErrorGlobal');
+  if(!box){
+   box=document.createElement('div');box.id='mmErrorGlobal';box.setAttribute('role','alert');
+   box.style.cssText='position:fixed;bottom:16px;right:16px;max-width:340px;padding:14px;background:#fff;color:#842029;border:1px solid #842029;border-radius:8px;z-index:99999';
+   const message=document.createElement('span');message.textContent='Ocurrió un error inesperado. Verifica el resultado antes de repetir la operación. Si continúa, actualiza la aplicación.';
+   const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.addEventListener('click',()=>box.remove());
+   box.append(message,close);document.body.append(box);
+  }
+ }
+ window.addEventListener('error',e=>{if(e instanceof ErrorEvent)report()});
+ window.addEventListener('unhandledrejection',report);
+})();
+</script>
 </head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
