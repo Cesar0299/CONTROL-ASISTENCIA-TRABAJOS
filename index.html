@@ -955,7 +955,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T37</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T38</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1314,10 +1314,12 @@ async function iniciarSesion(){
    const alias=login.replace(/\s+/g,'');
    login=['cesar.garcia','cesar.garcia.chavarria','supervisor'].includes(alias)?'cesar.garcia@movilmax.com':alias+'@acceso.movilmax.pe';
   }
-  const {error}=await sb.auth.signInWithPassword({email:login,password:$('password').value});
+  const entrada=$('password').value;
+  const password=/^[a-f0-9]{48}Aa1!$/.test(entrada.trim())?entrada.trim():entrada;
+  const {error}=await sb.auth.signInWithPassword({email:login,password});
   if(error?.code==='invalid_credentials'||error?.message==='Invalid login credentials')throw new Error('Usuario o contraseña incorrectos. Si se restableció tu acceso, usa el usuario y la última clave temporal que te entregó el supervisor.');
   if(error)throw error;
-  $('password').value='';
+  $('password').value='';$('password').type='password';$('mostrar38').checked=false;
   await iniciarApp();
  }catch(e){msg('loginMsg',e?.message||'No se pudo iniciar sesión. Verifica tus datos e inténtalo nuevamente.',true);}
  finally{if(boton)boton.disabled=false;}
@@ -1325,10 +1327,29 @@ async function iniciarSesion(){
 async function cerrarSesion(){await sb.auth.signOut();location.reload()}
 async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if(session)await mostrarApp(session)}
 let mmSesionAsistencia=null;
+function pausaAcceso38(texto){
+ $('appView').classList.add('hidden');
+ $('loginView').classList.remove('hidden');
+ $('reintento38').hidden=false;
+ msg('loginMsg',texto,true);
+}
+function cambioPendiente38(){
+ $('supervisorView').classList.add('hidden');
+ $('tecnicoView').classList.add('hidden');
+ $('loginView').classList.add('hidden');
+ $('appView').classList.remove('hidden');
+ $('userBar').hidden=false;
+ $('techCambiarClave').classList.remove('hidden');
+ $('techNuevaClave').value=$('techRepetirClave').value='';
+ msg('techClaveMsg','');
+ $('techCambiarClave').scrollIntoView({block:'start'});
+}
 async function mostrarApp(session){
+ $('reintento38').hidden=true;
  mmSesionAsistencia=session;
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
- if(profileError||!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
+ if(profileError)return pausaAcceso38('No se pudo consultar el perfil. Reintenta sin restablecer la contraseña.');
+ if(!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
  $('techCambiarClave').classList.add('hidden');
  perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;if(rolActual==='supervisor')await cargarConfiguracionSistemaBase();
  if(rolActual==='supervisor'){
@@ -1339,18 +1360,20 @@ async function mostrarApp(session){
   $('fecha').value=fechaHoy();$('desde').value=fechaHoy().slice(0,8)+'01';$('hasta').value=fechaHoy();$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('heDiaRevision').value=fechaHoy();$('heDesde').value='';$('heHasta').value='';$('heFiltro').value='';$('gDesde').value=fechaHoy().slice(0,8)+'01';$('gHasta').value=fechaHoy();$('gMes').value=fechaHoy().slice(0,7);$('gFechaControl').value=fechaHoy();inicializarFechasHoy($('supervisorView'));restaurarCamposBorrador();
  } else if(rolActual==='tecnico'){
   $('supervisorView').classList.add('hidden');
-  if(profile.debe_cambiar_clave){
-   $('tecnicoView').classList.add('hidden');
-   $('loginView').classList.add('hidden');
-   $('appView').classList.remove('hidden');
-   $('userBar').hidden=false;
-   $('techCambiarClave').classList.remove('hidden');
-   $('techNuevaClave').value=$('techRepetirClave').value='';
-   msg('techClaveMsg','');
-   return;
+  $('tecnicoView').classList.add('hidden');
+  if(profile.debe_cambiar_clave!==false)return cambioPendiente38();
+  const {data:t,error:te}=await sb.from('tecnicos').select('*').eq('id',profile.tecnico_id).maybeSingle();
+  if(te||!t){
+   // Una nueva clave temporal puede haberse emitido entre las dos consultas.
+   const {data:revisado}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
+   if(revisado?.activo===true&&revisado.rol==='tecnico'&&revisado.debe_cambiar_clave===true){
+    perfilActual=revisado;
+    return cambioPendiente38();
+   }
+   return pausaAcceso38('Usuario y contraseña aceptados. No se pudo abrir tu ficha. Pulsa Reintentar acceso. Si persiste, pide al supervisor revisar el estado de tu ficha.');
   }
+  tecnicoActual=t;$('techWelcome').textContent='Hola, '+t.nombre;
   $('tecnicoView').classList.remove('hidden');
-  const {data:t,error:te}=await sb.from('tecnicos').select('*').eq('id',profile.tecnico_id).single();if(te||!t){await sb.auth.signOut();return msg('loginMsg','No se pudo cargar tu ficha de técnico.',true)}tecnicoActual=t;$('techWelcome').textContent='Hola, '+t.nombre;
   $('techGuardiaFecha').value=fechaHoy();$('techSolicitudDesde').value=fechaHoy();$('techSolicitudHasta').value=fechaHoy();inicializarFechasHoy($('tecnicoView'));
 
  } else {await sb.auth.signOut();return msg('loginMsg','Rol de usuario no reconocido.',true)}
@@ -2566,7 +2589,10 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
   if(accion==='reset_password'){
    const clave=String(data.initial_password||'');if(!clave)throw new Error('El servidor no devolvió la contraseña temporal. No se mostrará ninguna clave.');
    const box=$('cuentasMsg');
-   box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrégala en privado. Solo funciona la última clave generada. Al ingresar deberá cambiarla.</p>';
+   box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
+   const enlace=document.createElement('a');
+   enlace.href='./index.html?v=T38';enlace.textContent='Acceso actualizado · T38';enlace.target='_blank';enlace.rel='noopener';
+   box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
    campo.value=clave;
