@@ -944,11 +944,18 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 @media(max-width:1100px){.mmCifras,.mmCharts{grid-template-columns:repeat(2,minmax(0,1fr))}.mmCharts .mmBox:last-child{grid-column:1/-1}}
 @media(max-width:680px){.mmCharts{grid-template-columns:1fr}.mmBox{padding:12px}.mmCifras{gap:8px}.mmCifras .mmBox>strong{font-size:17px}.mmTicket summary span{display:block;margin-left:0}}
 </style>
-</head>
+<style>
+#techCambiarClave{max-width:640px;margin:24px auto}
+#techCambiarClave .controls{display:grid!important;grid-template-columns:1fr!important;gap:16px}
+#techCambiarClave input,#techCambiarClave button,#techCambiarClave .message,#techCambiarClave .note,#cuentasMsg,#cuentasMsg input,#cuentasMsg button{font-size:16px!important;line-height:1.5}
+#techCambiarClave input,#techCambiarClave button,#cuentasMsg input,#cuentasMsg button{min-height:46px}
+#cuentasMsg input{display:block;max-width:100%;width:320px;margin:10px 0;font-family:monospace}
+#cuentasMsg{overflow-wrap:anywhere;scroll-margin-top:100px}
+</style></head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T36</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña"></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message"></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T37</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1231,8 +1238,8 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 </div>
 
 </div>
-<div id="techCambiarClave" class="panel hidden"><h2>Cambio obligatorio de contraseña</h2><p class="note">Por seguridad, cambia la contraseña temporal antes de continuar.</p><div class="controls"><div class="field"><label>Nueva contraseña</label><input type="password" id="techNuevaClave" autocomplete="new-password"></div><div class="field"><label>Repetir contraseña</label><input type="password" id="techRepetirClave" autocomplete="new-password"></div><button type="button" class="success" onclick="cambiarClaveTecnico()">Guardar contraseña</button></div><div id="techClaveMsg" class="message"></div></div>
 </div>
+<div id="techCambiarClave" class="panel hidden"><h2>Cambio obligatorio de contraseña</h2><p class="note">Elige una contraseña personal diferente de la temporal. Usa al menos 10 caracteres y repítela en el segundo campo.</p><div class="controls"><div class="field"><label>Nueva contraseña</label><input type="password" id="techNuevaClave" autocomplete="new-password"></div><div class="field"><label>Repetir contraseña</label><input type="password" id="techRepetirClave" autocomplete="new-password"></div><button type="button" class="success" id="guardarClave37" onclick="cambiarClaveTecnico()">Guardar contraseña</button></div><div id="techClaveMsg" class="message" role="alert"></div></div>
 <div class="footer">MOVILMAX · Control interno de asistencia · Acceso según perfil y permisos</div></main>
 <script>
 window.mmTrabajosTiposCache=window.mmTrabajosTiposCache||[];
@@ -1308,7 +1315,9 @@ async function iniciarSesion(){
    login=['cesar.garcia','cesar.garcia.chavarria','supervisor'].includes(alias)?'cesar.garcia@movilmax.com':alias+'@acceso.movilmax.pe';
   }
   const {error}=await sb.auth.signInWithPassword({email:login,password:$('password').value});
+  if(error?.code==='invalid_credentials'||error?.message==='Invalid login credentials')throw new Error('Usuario o contraseña incorrectos. Si se restableció tu acceso, usa el usuario y la última clave temporal que te entregó el supervisor.');
   if(error)throw error;
+  $('password').value='';
   await iniciarApp();
  }catch(e){msg('loginMsg',e?.message||'No se pudo iniciar sesión. Verifica tus datos e inténtalo nuevamente.',true);}
  finally{if(boton)boton.disabled=false;}
@@ -1320,6 +1329,7 @@ async function mostrarApp(session){
  mmSesionAsistencia=session;
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
  if(profileError||!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
+ $('techCambiarClave').classList.add('hidden');
  perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;if(rolActual==='supervisor')await cargarConfiguracionSistemaBase();
  if(rolActual==='supervisor'){
   $('supervisorView').classList.remove('hidden');$('tecnicoView').classList.add('hidden');
@@ -1328,10 +1338,21 @@ async function mostrarApp(session){
   window.addEventListener('appinstalled',()=>{$('btnInstalar').textContent='Aplicación instalada';$('btnInstalar').disabled=true;eventoInstalacionPendiente=null;});
   $('fecha').value=fechaHoy();$('desde').value=fechaHoy().slice(0,8)+'01';$('hasta').value=fechaHoy();$('repDesde').value=fechaHoy().slice(0,8)+'01';$('repHasta').value=fechaHoy();$('heFecha').value=fechaHoy();$('heDiaRevision').value=fechaHoy();$('heDesde').value='';$('heHasta').value='';$('heFiltro').value='';$('gDesde').value=fechaHoy().slice(0,8)+'01';$('gHasta').value=fechaHoy();$('gMes').value=fechaHoy().slice(0,7);$('gFechaControl').value=fechaHoy();inicializarFechasHoy($('supervisorView'));restaurarCamposBorrador();
  } else if(rolActual==='tecnico'){
-  $('supervisorView').classList.add('hidden');$('tecnicoView').classList.remove('hidden');
+  $('supervisorView').classList.add('hidden');
+  if(profile.debe_cambiar_clave){
+   $('tecnicoView').classList.add('hidden');
+   $('loginView').classList.add('hidden');
+   $('appView').classList.remove('hidden');
+   $('userBar').hidden=false;
+   $('techCambiarClave').classList.remove('hidden');
+   $('techNuevaClave').value=$('techRepetirClave').value='';
+   msg('techClaveMsg','');
+   return;
+  }
+  $('tecnicoView').classList.remove('hidden');
   const {data:t,error:te}=await sb.from('tecnicos').select('*').eq('id',profile.tecnico_id).single();if(te||!t){await sb.auth.signOut();return msg('loginMsg','No se pudo cargar tu ficha de técnico.',true)}tecnicoActual=t;$('techWelcome').textContent='Hola, '+t.nombre;
   $('techGuardiaFecha').value=fechaHoy();$('techSolicitudDesde').value=fechaHoy();$('techSolicitudHasta').value=fechaHoy();inicializarFechasHoy($('tecnicoView'));
-  if(profile.debe_cambiar_clave){$('tecnicoView').classList.add('hidden');$('techCambiarClave').classList.remove('hidden')}else{$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');}
+
  } else {await sb.auth.signOut();return msg('loginMsg','Rol de usuario no reconocido.',true)}
  $('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('userBar').hidden=false;
  if(rolActual==='supervisor'){
@@ -2415,7 +2436,31 @@ async function cargarMisRegistrosTecnico(){
  const msgBox=$('techAsistenciaMsg');
  if(msgBox){if(errores.length){msgBox.textContent='Algunos datos no se pudieron consultar: '+errores.join(' | ');msgBox.classList.add('error')}else if(msgBox.classList.contains('error')){msgBox.textContent='';msgBox.classList.remove('error')}}
 }
-async function cambiarClaveTecnico(){const a=$('techNuevaClave').value,b=$('techRepetirClave').value;if(a.length<10)return msg('techClaveMsg','Usa al menos 10 caracteres.',true);if(a!==b)return msg('techClaveMsg','Las contraseñas no coinciden.',true);try{const {error}=await sb.auth.updateUser({password:a});if(error)throw error;const {error:rpc}=await sb.rpc('confirmar_cambio_clave_tecnico',{p_password:a});if(rpc)throw rpc;perfilActual.debe_cambiar_clave=false;$('techCambiarClave').classList.add('hidden');$('tecnicoView').classList.remove('hidden');msg('techClaveMsg','Contraseña actualizada.');await cargarVistaTecnico();await cargarTrabajos();await cargarTickets()}catch(e){msg('techClaveMsg','No se pudo actualizar la contraseña: '+e.message,true)}}
+async function cambiarClaveTecnico(){
+ const boton=$('guardarClave37');
+ if(boton.disabled||rolActual!=='tecnico'||!perfilActual?.debe_cambiar_clave)return;
+ const a=$('techNuevaClave').value,b=$('techRepetirClave').value;
+ if(a.length<10)return msg('techClaveMsg','Usa al menos 10 caracteres.',true);
+ if(a!==b)return msg('techClaveMsg','Las contraseñas no coinciden.',true);
+ boton.disabled=true;
+ msg('techClaveMsg','Guardando tu contraseña…');
+ let actualizada=false;
+ try{
+  const {error}=await sb.auth.updateUser({password:a});
+  if(error?.code==='same_password')throw new Error('Elige una contraseña distinta de la actual.');
+  if(error)throw error;
+  actualizada=!error;
+  const {error:rpc}=await sb.rpc('confirmar_cambio_clave_tecnico',{p_password:a});
+  if(rpc)throw rpc;
+  $('techNuevaClave').value=$('techRepetirClave').value='';
+  msg('techClaveMsg','Contraseña actualizada. Abriendo tu panel…');
+  const {data,error:sesionError}=await sb.auth.getSession();
+  if(sesionError||!data?.session)throw new Error('Vuelve a iniciar sesión con tu nueva contraseña.');
+  await mostrarApp(data.session);
+ }catch(e){
+  msg('techClaveMsg',(actualizada?'La clave cambió, pero falta confirmar el acceso. Si vuelves a entrar, usa la nueva. ':'No se pudo completar el cambio. ')+(e.message||'Inténtalo de nuevo.'),true);
+ }finally{boton.disabled=false}
+}
 // Bandeja del supervisor: cada proceso se valida por separado.
 async function cargarValidaciones(){
  if(rolActual!=='supervisor')return;
@@ -2503,12 +2548,15 @@ async function cargarEstadoCuentasTecnicos(){
   }).join('');
  }catch(e){tbody.innerHTML=`<tr><td colspan="5">No se pudo consultar: ${esc(e.message||String(e))}</td></tr>`;}
 }
+let procesandoCuenta37=false;
 async function administrarCuentaTecnico(tecnicoId,accion,activo){
+ if(procesandoCuenta37)return;
  if(rolActual!=='supervisor')return msg('cuentasMsg','Solo el supervisor puede administrar cuentas.',true);
  const fila=[...document.querySelectorAll('#tablaCuentasTecnicos tr')].find(tr=>tr.innerHTML.includes(`administrarCuentaTecnico(${Number(tecnicoId)},`));
  const nombre=fila?.querySelector('td')?.textContent?.trim()||'el técnico seleccionado';
  if(accion==='reset_password'&&!confirm(`Se generará una contraseña temporal nueva para ${nombre}. La contraseña anterior dejará de ser válida y el técnico deberá cambiarla al ingresar. ¿Continuar?`))return;
  if(accion==='set_active'&&!confirm(`${activo?'¿Activar':'¿Desactivar'} la cuenta de ${nombre}? El historial de asistencia y demás registros se conservarán.`))return;
+ procesandoCuenta37=true;
  msg('cuentasMsg',accion==='reset_password'?'Restableciendo contraseña...':'Actualizando estado de la cuenta...');
  try{
   const body={action:accion,tecnico_id:Number(tecnicoId)};if(accion==='set_active')body.activo=!!activo;
@@ -2517,11 +2565,20 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
   if(!data?.success)throw new Error(data?.error||'No se pudo completar la operación');
   if(accion==='reset_password'){
    const clave=String(data.initial_password||'');if(!clave)throw new Error('El servidor no devolvió la contraseña temporal. No se mostrará ninguna clave.');
-   $('cuentasMsg').textContent=`Contraseña temporal de ${nombre}: ${clave} · Entrégala directamente al técnico. No cierres esta vista hasta copiarla. Deberá cambiarla al ingresar.`;
+   const box=$('cuentasMsg');
+   box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrégala en privado. Solo funciona la última clave generada. Al ingresar deberá cambiarla.</p>';
+   box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
+   const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
+   campo.value=clave;
+   ver.onclick=()=>{campo.type=campo.type==='password'?'text':'password';ver.textContent=campo.type==='text'?'Ocultar clave':'Mostrar clave'};
+   copiar.onclick=async()=>{try{await navigator.clipboard.writeText(campo.value);copiar.textContent='Copiada'}catch{campo.type='text';campo.select();ver.textContent='Ocultar clave';copiar.textContent='Copia el texto seleccionado'}};
+   cerrar.onclick=()=>{campo.value='';box.textContent='Clave temporal oculta.'};
+   box.scrollIntoView({block:'center'});
    $('cuentasMsg').style.color='#14713d';
   }else msg('cuentasMsg',data.message||'Estado actualizado.');
   await cargarEstadoCuentasTecnicos();
- }catch(e){msg('cuentasMsg','No se pudo administrar la cuenta: '+(e.message||String(e)),true);}
+ }catch(e){msg('cuentasMsg','No se pudo administrar la cuenta: '+(e.message||String(e)),true);$('cuentasMsg').scrollIntoView({block:'center'})}
+ finally{procesandoCuenta37=false}
 }
 function usuarioEsperadoTecnico(id){const conocidos={1:'ruben.carranza',2:'hector.torres',3:'giancarlos.aguilar',4:'angel.julcarima',5:'jose.maria.abad',6:'jaime.enriquez',12:'carlos.villanueva',13:'kevin.padilla',14:'jeansibel.gonzalez',15:'manuel.leiva',16:'juan.pablo.smith'};if(conocidos[Number(id)])return conocidos[Number(id)];const t=(tecnicos||[]).find(x=>Number(x.id)===Number(id));if(!t?.nombre)return '—';const partes=t.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().split(/\s+/).map(x=>x.replace(/[^a-z0-9]/g,'' )).filter(Boolean);return partes.length>=2?partes[0]+'.'+partes[partes.length-1]:'—'}
 async function detalleErrorFuncion(error){
