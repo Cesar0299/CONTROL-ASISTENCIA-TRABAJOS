@@ -1,4 +1,4 @@
-const CACHE_NAME = "movilmax-asistencia-v80";
+const CACHE_NAME = "movilmax-asistencia-v81";
 const APP_SHELL = [
   "./",
   "./index.html",
