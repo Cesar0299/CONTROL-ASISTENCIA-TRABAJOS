@@ -1,16 +1,17 @@
 /* MOVILMAX · Paleta del portal. Se conservan los estados semánticos. */
 @layer identidad41 {
  @media screen {
-  :root{--fondo41:#0A00C2;--boton41:#0055FF;--grafico41:#00B0EB;--papel41:#FFF;--tinta41:#101828;--gris41:#475569;--linea41:#DCE4F0;--suave41:#EDF3FF;--enlace41:#0048D9}
-  body.mm-dark{--fondo41:#080848;--papel41:#101A32;--tinta41:#F8FAFF;--gris41:#C7D5ED;--linea41:#34456A;--suave41:#19294A;--enlace41:#91CBFF}
+  :root{--cabecera:#45B3BB;--sobre-color:#101828;--fondo41:#00597F;--boton41:#5CFF96;--grafico41:#007126;--papel41:#FFF;--tinta41:#101828;--gris41:#475569;--linea41:#D5E5E9;--suave41:#EBF8F7;--enlace41:#007126}
+  body.mm-dark{--grafico41:#4BDA8F;--fondo41:#032D40;--papel41:#0B2430;--tinta41:#F8FAFF;--gris41:#BBD6D8;--linea41:#315360;--suave41:#163B47;--enlace41:#73EDAA}
   body,button,input,select,textarea,#lectura40 :is(button,output){font-family:Inter,system-ui,sans-serif!important}
-  body{background:var(--fondo41)!important;color:var(--tinta41)!important;--mm-green:var(--boton41)!important;--mm-green-dark:var(--enlace41)!important;--mm-green-soft:var(--suave41)!important;--mm-line:var(--linea41)!important;--mm-ink:var(--tinta41)!important;--mm-muted:var(--gris41)!important}
-  body>header,#techModuloResumen>.filtros35,#mmPanel>.controls{background:#000!important;color:#fff!important;border-color:#000!important;border-radius:16px!important;box-shadow:none!important}
-  body>header :is(h1,p,.headright span),#techModuloResumen>.filtros35 label,#mmPanel>.controls label,.footer{color:white!important}
+  body{background:var(--fondo41)!important;color:var(--tinta41)!important;--mm-green:var(--grafico41)!important;--mm-green-dark:var(--enlace41)!important;--mm-green-soft:var(--suave41)!important;--mm-line:var(--linea41)!important;--mm-ink:var(--tinta41)!important;--mm-muted:var(--gris41)!important}
+  body>header,#techModuloResumen>.filtros35,#mmPanel>.controls{background:var(--cabecera)!important;color:var(--sobre-color)!important;border-color:var(--cabecera)!important;border-radius:16px!important;box-shadow:none!important}
+  body>header :is(h1,p,.headright span),#techModuloResumen>.filtros35 label,#mmPanel>.controls label{color:var(--sobre-color)!important}
+  .footer{color:white!important}
   body>header img{background:#fff!important;border-radius:10px!important;object-fit:contain!important;padding:6px!important}
   body>header .brandline{border-color:#475569!important}
-  #lectura40{background:#111827!important;border-color:#43516A!important;color:#fff!important}
-  #lectura40 button{background:#202F49!important;color:white!important;border-color:#455976!important}
+  #lectura40{background:#C8F2F2!important;border-color:#267B83!important;color:#101828!important}
+  #lectura40 button{background:#FFF!important;color:#101828!important;border-color:#98CACE!important}
   #lectura40 button:hover{background:var(--boton41)!important}
   :is(#tecnicoView,#mmPanel,.mmDetalle){--surface:var(--papel41)!important;--edge:var(--linea41)!important;--quiet:var(--gris41)!important;--accent:var(--enlace41)!important;--track:var(--linea41)!important}
   :is(.panel,.mmBox,.metric,.install-card,.work-kpi,.work-card,.detail-card,.trabajo-card,.trabajo-kpi,.reparto-card,.nav-group,.tech-module-nav,.supervisor-shell,#trabajos,#trabajos .trabajo-planificador){
@@ -25,25 +26,28 @@
   .table-wrap :is(td,th),.nav-group>summary{color:var(--tinta41)!important;border-color:var(--linea41)!important}
   .table-wrap tbody tr:nth-child(even){background:var(--suave41)!important}
   .table-wrap tbody tr:nth-child(odd),.table-wrap table{background:var(--papel41)!important}
-  :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){background:var(--papel41)!important;color:var(--tinta41)!important;border-color:#91A5C0!important;accent-color:var(--boton41)!important}
+  :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){background:var(--papel41)!important;color:var(--tinta41)!important;border-color:#91A5C0!important;accent-color:var(--grafico41)!important}
   input::placeholder,textarea::placeholder{color:var(--gris41)!important}
-  input{accent-color:var(--boton41)}
+  input{accent-color:var(--grafico41)}
   :focus-visible{outline:3px solid var(--grafico41)!important;outline-offset:2px!important}
   :is(a,summary,.mmDetalle summary,.mmTicket summary,#techExtras36 .mmBox strong,.hoy35 strong,.turno39 summary){color:var(--enlace41)!important}
   :where(button:not(.danger,.trabajo-cal-item,.work-event,.event,.day,.close):not(#lectura40 button)),.nav-public-link{
-   background:var(--boton41)!important;color:white!important;border-color:var(--boton41)!important;box-shadow:none!important
+   background:var(--boton41)!important;color:var(--sobre-color)!important;border-color:#27C875!important;box-shadow:none!important
   }
   body button.secondary:where(:not(#lectura40 button)),#supervisorNav button,.tech-module-nav button[aria-selected=false],.work-views button:not(.active),.nav-public-link{
    background:var(--suave41)!important;color:var(--enlace41)!important;border-color:var(--linea41)!important
   }
   #supervisorNav button.active,#tecnicoView .tech-module-nav button[aria-selected=true],#btnTemaMovilmax,body>header button.secondary:not(#lectura40 button),#btnToggleSupervisorMenu{
-   background:var(--boton41)!important;color:white!important;border-color:var(--boton41)!important
+   background:var(--boton41)!important;color:var(--sobre-color)!important;border-color:#27C875!important
   }
   #supervisorNav button.active,#tecnicoView .tech-module-nav button[aria-selected=true]{box-shadow:inset 0 -4px var(--grafico41)!important}
   button.danger{background:#B42332!important;color:white!important;border-color:#B42332!important}
   button:enabled:hover{filter:brightness(.92)}
   #techModuloResumen>.filtros35,#mmPanel>.controls{padding:14px 16px!important;margin:0 0 12px!important}
   #techModuloResumen>.filtros35:before{content:"Mi resumen";font-weight:700;font-size:1.3em;align-self:center;margin-right:auto}
+  #techModuloResumen>.filtros35,#mmPanel>.controls{margin-bottom:0!important;border-radius:16px 16px 0 0!important}
+  #techModuloResumen>.filtros35 button.secondary,#mmPanel>.controls button.secondary{color:#103348!important;background:#E6FFFF!important;border-color:#298991!important}
+  #techModuloResumen #resumen35,#mmPanel #mmPanelContenido{border-radius:0 0 16px 16px!important}
   #resumen35,#mmPanelContenido{background:var(--fondo41)!important;padding:14px;border-radius:16px;color:white}
   #resumen35:empty,#mmPanelContenido:empty{display:none}
   :is(#resumen35,#mmPanelContenido) .mmCharts{margin-bottom:0}
@@ -52,7 +56,7 @@
   .mmBar i:is([style*="#159977"],[style*="#3685cc"],[style*="#3981c6"]),.work-progress i,.trabajo-progress i,.progress i{background:var(--grafico41)!important}
   .mmRing strong{background:var(--papel41)!important;color:var(--tinta41)!important}
   .mmBar>div{background:var(--linea41)!important}
-  .work-day.today,.day.today,.trabajo-day-cell.today{outline:2px solid var(--boton41)!important;outline-offset:-2px}
+  .work-day.today,.day.today,.trabajo-day-cell.today{outline:2px solid var(--grafico41)!important;outline-offset:-2px}
   body.mm-dark :is(.work-day,.work-card,.trabajo-day-cell,.trabajo-card,.trabajo-kpi,.trabajo-week-col,.trabajo-day-row,.trabajo-planificador,.trabajo-cal-nav,.trabajo-month-grid,.work-week-col){background:var(--papel41)!important;color:var(--tinta41)!important;border-color:var(--linea41)!important}
   body.mm-dark :is(.trabajo-cal-nav strong,.trabajo-day-number,.trabajo-kpi b,.work-info){color:var(--tinta41)!important}
   body.mm-dark :is(input,select,textarea){color-scheme:dark}
@@ -73,7 +77,7 @@
   .tech-module-nav,#supervisorNav,.nav-group-items{background:var(--papel41)!important;border-color:var(--linea41)!important}
   #supervisorView #mmPanel{background:transparent!important}
   #loginView .panel{border-top:5px solid var(--grafico41)!important}
-  #techModuloResumen>.filtros35 label,#mmPanel>.controls label{color:#fff!important}
+  #techModuloResumen>.filtros35 label,#mmPanel>.controls label{color:var(--sobre-color)!important}
   #tecnicoView #resumen35 .mmCifras strong,#mmPanelContenido .mmCifras strong{color:var(--tinta41)!important}
   .toolbar strong,.work-day-number,.work-week-col h4,.pub-controls label{color:var(--tinta41)!important}
   .work-progress>div,.trabajo-progress>div,.detail-progress>div{background:var(--grafico41)!important}
