@@ -951,11 +951,30 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 #techCambiarClave input,#techCambiarClave button,#cuentasMsg input,#cuentasMsg button{min-height:46px}
 #cuentasMsg input{display:block;max-width:100%;width:320px;margin:10px 0;font-family:monospace}
 #cuentasMsg{overflow-wrap:anywhere;scroll-margin-top:100px}
+</style><style>
+#tecnicoView #techModuloGuardias .turno39{max-width:760px;margin:8px auto;color:var(--quiet);font-size:15px;line-height:1.45}
+.turno39 .cab39{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:8px}
+.turno39 .cab39 b{font-size:18px;color:var(--accent)}
+.turno39 .fila39{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+#techModuloGuardias .turno39 :is(input,select,button,textarea){font-size:16px!important;min-height:44px;min-width:0;width:100%;margin:0!important;box-sizing:border-box;padding:7px 9px!important}
+#techModuloGuardias .turno39 .filtros35 button{width:auto}
+#techModuloGuardias .turno39 #techGuardia{margin-bottom:8px!important}
+#techModuloGuardias .turno39 [hidden],#techGuardiaMsg:empty{display:none!important}
+.turno39 summary{cursor:pointer;color:var(--accent);padding:10px 0;font-size:15px;font-weight:700}
+#tecnicoView .turno39 #listaGuardias35{margin-top:2px}
+.turno39 #totalGuardias35{display:block;color:var(--quiet);font-size:14px;font-weight:400;margin-top:4px}
+.turno39 #periodoHist39{font-weight:400}
+#tecnicoView .turno39 #techGuardiaMsg:not(:empty){font-size:15px;margin:0 0 9px;padding:6px 10px;background:var(--track);color:var(--accent)!important;border-radius:8px}
+#tecnicoView .turno39 #techGuardiaMsg[role=alert]:not(:empty){color:#922613!important;background:#ffe9e4}
+#tecnicoView .turno39 .hist35 .table-wrap{max-height:310px}
+#tecnicoView .turno39 .hist35 :is(td,th,.estado35){font-size:14px!important;padding:6px 4px!important;white-space:normal}
+@media(max-width:640px){.turno39 .fila39{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.turno39 #enviar39{grid-column:1/-1}#techModuloGuardias .turno39 .filtros35 button{width:100%}}
+@media(max-width:370px){.turno39 .fila39{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 29.12.2026 · T38</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T39</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1164,10 +1183,21 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <h3>Mi asistencia diaria</h3><p class="note" id="techDiaInfo">Horario regular 08:00 a 17:00. Los sábados y domingos se registran automáticamente.</p><div class="field" style="margin:12px 0"><label>Fotografía obligatoria para cada marcación</label><p class="note">En cada ingreso y salida debes adjuntar una foto. La fecha y hora se registran automáticamente; no se solicita ubicación GPS. La marcación queda pendiente de aprobación del supervisor. Puedes tomar una foto o elegirla desde Archivos/Galería.</p><div class="controls"><button type="button" class="secondary" id="btnCamaraAsistencia" onclick="document.getElementById('fotoCamaraAsistencia').click()">Cámara / elegir aplicación</button><button type="button" class="secondary" id="btnArchivoAsistencia" onclick="document.getElementById('fotoArchivoAsistencia').click()">Elegir desde Archivos / Galería</button></div><input id="fotoCamaraAsistencia" type="file" accept="image/*" class="hidden"><input id="fotoArchivoAsistencia" type="file" accept="image/*" class="hidden"><div id="fotoAsistenciaSeleccionada" class="note">No has seleccionado una fotografía.</div></div><div class="controls"><button type="button" class="success" id="btnEntrada" onclick="marcarAsistenciaTecnico('entrada')">Marcar ingreso</button><button type="button" id="btnSalida" onclick="marcarAsistenciaTecnico('salida')">Marcar salida</button></div><div id="techAsistenciaMsg" class="message" role="status" aria-live="polite"></div><div class="hist35" id="listaAsistencia35"><h3>Mi historial de asistencia · hora local</h3>
  <div class="filtros35"><label>Mes de consulta<input id="mesAsistencia35" type="month" onchange="mesPersonal35(this.value)"></label><label>Mostrar<select id="filtroAsistencia35" onchange="pintarPersonal35()"><option value="todos">Todos los registros</option><option value="asistio">Asistencias</option><option value="falta">Faltas</option><option value="tarde">Tardanzas</option><option value="pendiente">Sin aprobar</option></select></label>
  <button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button></div>
- <p class="note" id="totalAsistencia35"></p><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Ingreso</th><th>Salida</th><th>Retraso</th></tr></thead><tbody id="filasAsistencia35"></tbody></table></div></div></div><div id="techModuloGuardias" class="tech-module" role="tabpanel"><h3>Mi guardia ON CALL</h3><p class="note">Selecciona la guardia asignada y reporta si estuviste disponible y cumpliste. El supervisor revisará el envío.</p><div class="controls"><div class="field grow"><label>Guardia asignada</label><select id="techGuardia"></select></div><div class="field"><label>Fecha de control</label><input type="date" id="techGuardiaFecha"></div><div class="field"><label>Resultado</label><select id="techGuardiaEstado"><option value="cumplio">Estuve disponible / cumplí</option><option value="incumplio">No estuve disponible / no cumplí</option></select></div></div><div class="field"><label>Observación (opcional)</label><textarea id="techGuardiaObs" placeholder="Indica algún detalle de tu guardia"></textarea></div><div class="controls"><button type="button" class="success" onclick="enviarGuardiaTecnico()">Enviar disponibilidad</button></div><div id="techGuardiaMsg" class="message"></div><div class="hist35" id="listaGuardias35"><h3>Mi historial de guardias</h3>
- <div class="filtros35"><label>Mes de consulta<input id="mesGuardias35" type="month" onchange="mesPersonal35(this.value)"></label><label>Mostrar<select id="filtroGuardias35" onchange="pintarPersonal35()"><option value="validada">Validadas</option><option value="cumplio">Cumplidas</option><option value="incumplio">Incumplidas</option><option value="pendiente">Por validar</option><option value="todos">Todas las asignadas</option></select></label>
+ <p class="note" id="totalAsistencia35"></p><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Ingreso</th><th>Salida</th><th>Retraso</th></tr></thead><tbody id="filasAsistencia35"></tbody></table></div></div></div><div id="techModuloGuardias" class="tech-module" role="tabpanel">
+<div class="turno39">
+<div class="cab39"><b>Mi guardia</b><span id="periodo39"></span></div>
+<select id="techGuardia" aria-label="Guardia asignada" onchange="turno39()" hidden></select>
+<div class="fila39">
+<input aria-label="Fecha de guardia" type="date" id="techGuardiaFecha" onchange="turno39()">
+<select id="techGuardiaEstado" aria-label="Resultado"><option value="cumplio">Cumplí</option><option value="incumplio">No cumplí</option></select>
+<button id="enviar39" type="button" class="success" onclick="enviarGuardiaTecnico()" disabled>Enviar guardia</button>
+</div>
+<details id="nota39"><summary>Observación opcional</summary><textarea aria-label="Observación de la guardia" id="techGuardiaObs" rows="2" placeholder="Añade un detalle"></textarea></details>
+<div id="techGuardiaMsg" class="message" role="status"></div>
+<details class="hist35" id="listaGuardias35"><summary>Historial de guardias <span id="periodoHist39"></span><span id="totalGuardias35"></span></summary>
+<div class="filtros35"><label>Mes de consulta<input id="mesGuardias35" type="month" onchange="mesPersonal35(this.value)"></label><label>Mostrar<select id="filtroGuardias35" onchange="pintarPersonal35()"><option value="validada">Validadas</option><option value="cumplio">Cumplidas</option><option value="incumplio">Incumplidas</option><option value="pendiente">Por validar</option><option value="todos">Todas las asignadas</option></select></label>
  <button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button></div>
- <p class="note" id="totalGuardias35"></p><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Revisión</th></tr></thead><tbody id="filasGuardias35"></tbody></table></div></div></div><div id="techModuloPermisos" class="tech-module" role="tabpanel">
+ <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Revisión</th></tr></thead><tbody id="filasGuardias35"></tbody></table></div></details></div></div><div id="techModuloPermisos" class="tech-module" role="tabpanel">
  <h3>Solicitudes</h3>
  <p class="note">Usa este mismo formulario para permisos, vacaciones, EPP, herramientas, materiales, equipos u otros requerimientos. Todas las solicitudes quedan pendientes hasta que el supervisor las revise.</p>
  <div class="controls">
@@ -2179,8 +2209,7 @@ async function cargarVistaTecnico(){
  $('techEstadoDia').textContent=enVacaciones?'Vacaciones aprobadas':(fin?'Asistencia automática':(a?.estado||'Pendiente'));$('techEstadoValidacion').textContent=enVacaciones?'No requiere marcación':(a?(a.estado_revision_entrada||a.estado_revision||'—')+' / '+(a.estado_revision_salida||(a.hora_salida?a.estado_revision:'')||'—'):(fin?'Automática':'Sin enviar'));
  $('techDiaInfo').textContent=enVacaciones?'Tienes vacaciones aprobadas para hoy. No necesitas registrar ingreso ni salida.':(fin?'Hoy es sábado o domingo: la asistencia se registra automáticamente, salvo corrección del supervisor.':(a?`Ingreso: ${a.hora_entrada||'Pendiente'} (${a.estado_revision_entrada||a.estado_revision}) · Salida: ${a.hora_salida||'Pendiente'} (${a.estado_revision_salida||'pendiente'})`:`Horario ${jornada.inicio} a ${jornada.fin} (${tecnicoActual?.ciudad||'Lima'}, ${tecnicoActual?.pais||'Perú'}). Hora local ${tz}. Registra ingreso y salida.`));
  $('btnEntrada').disabled=enVacaciones||fin||!!a?.hora_entrada;$('btnSalida').disabled=enVacaciones||fin||!a?.hora_entrada||!!a?.hora_salida;
- const {data:misGuardias,error:ge}=await sb.rpc('mis_guardias_tecnico');if(ge)throw ge;const gs=[...new Map((misGuardias||[]).filter(g=>g.estado==='asignada'&&g.fecha_inicio<=hoy&&g.fecha_fin>=hoy).map(g=>[g.guardia_id,g])).values()];
- $('techGuardia').innerHTML=gs.map(g=>`<option value="${g.guardia_id}">${g.fecha_inicio} al ${g.fecha_fin}</option>`).join('')||'<option value="">No tienes guardia asignada hoy</option>';
+ turno39();
  await cargarMiPerfilTecnico();
 }
 /* --- Perfil del técnico y solicitudes de personal MOVILMAX --- */
@@ -2288,7 +2317,65 @@ async function marcarAsistenciaTecnico(tipo){
  }finally{btn.disabled=false;try{const hoy=fechaHoyTecnico(tecnicoActual);const a=asistenciaTecnicoHoy;const fin=esFinDeSemana(hoy);$('btnEntrada').disabled=tecnicoEstaDeVacacionesHoy||fin||!!a?.hora_entrada;$('btnSalida').disabled=tecnicoEstaDeVacacionesHoy||fin||!a?.hora_entrada||!!a?.hora_salida;}catch(_){}}
 }
 function datoHoraMarcacion(v){return v||'registrada'}
-async function enviarGuardiaTecnico(){try{const guardia_id=$('techGuardia').value,fecha=$('techGuardiaFecha').value;if(!guardia_id)return msg('techGuardiaMsg','No tienes guardia asignada para esta fecha.',true);const {data:{user},error:authError}=await sb.auth.getUser();if(authError)throw authError;if(!user?.id)throw new Error('La sesión del técnico no está activa. Cierra sesión e ingresa nuevamente.');const row={guardia_id,fecha,disponibilidad:$('techGuardiaEstado').value,observacion:$('techGuardiaObs').value.trim(),estado_revision:'pendiente',origen_registro:'tecnico',registrado_por:user.id,validado_por:null,validado_por_uid:null,validado_at:null};const {error}=await sb.from('guardias_control_diario').upsert(row,{onConflict:'guardia_id,fecha'});if(error)throw error;msg('techGuardiaMsg','Disponibilidad enviada correctamente. Quedará pendiente hasta la validación del supervisor.');await cargarMisRegistrosTecnico()}catch(e){msg('techGuardiaMsg','No se pudo enviar la guardia: '+(e?.message||String(e)),true)}}
+let enviando39=false, seleccion39='';
+function aviso39(texto,error=false){
+ $('techGuardiaMsg').setAttribute('role',error?'alert':'status');
+ $('techGuardiaMsg').textContent=texto;
+}
+function turno39(){
+ const d=datosPersonales35,fecha=$('techGuardiaFecha').value,sel=$('techGuardia'),btn=$('enviar39');
+ if(!d||rolActual!=='tecnico'||String(d.id)!==String(tecnicoActual?.id))return;
+ const hoy=fechaHoyTecnico(tecnicoActual);
+ $('techGuardiaFecha').max=hoy;
+ const registros=d.guardias.filter(g=>g.estado==='asignada'&&g.fecha_inicio<=fecha&&g.fecha_fin>=fecha);
+ const opciones=[...new Map(registros.map(g=>[String(g.guardia_id),g])).values()];
+ const previo=sel.value;
+ const corta=f=>f.split('-').reverse().join('/');
+ const periodo=g=>corta(g.fecha_inicio)+' – '+corta(g.fecha_fin);
+ sel.innerHTML=opciones.map(g=>'<option value="'+esc(g.guardia_id)+'">'+periodo(g)+'</option>').join('');
+ sel.value=opciones.some(g=>String(g.guardia_id)===previo)?previo:String(opciones[0]?.guardia_id??'');
+ sel.hidden=opciones.length<2;
+ $('periodo39').textContent=opciones.length===1?periodo(opciones[0]):'';
+ const registro=registros.find(g=>String(g.guardia_id)===sel.value&&g.fecha===fecha);
+ const clave=[d.id,fecha,sel.value,registro?.estado_revision,registro?.disponibilidad].join('/');
+ if(seleccion39!==clave){
+  seleccion39=clave;
+  $('techGuardiaEstado').value=registro?.disponibilidad==='incumplio'?'incumplio':'cumplio';
+  $('techGuardiaObs').value=registro?.observacion||'';
+  $('nota39').open=false;
+ }
+ const aprobada=registro?.estado_revision==='aprobada', pendiente=registro?.estado_revision==='pendiente';
+ const bloqueo=d.errorGuardias?'No se cargaron las guardias. Actualiza el historial.':!fecha||fecha>hoy?'Elige una fecha hasta hoy.':!sel.value?'Sin guardia asignada para esta fecha.':aprobada?'Guardia validada por el supervisor.':'';
+ btn.disabled=enviando39||!!bloqueo;
+ btn.textContent=enviando39?'Enviando…':pendiente?'Actualizar envío':'Enviar guardia';
+ $('techGuardiaEstado').disabled=$('techGuardiaObs').disabled=btn.disabled;
+ $('techGuardiaFecha').disabled=sel.disabled=enviando39;
+ aviso39(bloqueo||(pendiente?'Enviada · Pendiente de validación':registro?.estado_revision==='rechazada'?'Rechazada · Puedes corregir y reenviar.':''),!!d.errorGuardias);
+}
+async function enviarGuardiaTecnico(){
+ if(enviando39||$('enviar39').disabled||rolActual!=='tecnico')return;
+ const guardia_id=$('techGuardia').value,fecha=$('techGuardiaFecha').value;
+ if(!guardia_id||!fecha||fecha>fechaHoyTecnico(tecnicoActual))return turno39();
+ const disponibilidad=$('techGuardiaEstado').value,observacion=$('techGuardiaObs').value.trim();
+ let enviado=false,fallo='';
+ enviando39=true;turno39();
+ try{
+  const {data:{user},error:authError}=await sb.auth.getUser();
+  if(authError||!user?.id)throw new Error('Vuelve a iniciar sesión.');
+  const row={guardia_id,fecha,disponibilidad,observacion,estado_revision:'pendiente',origen_registro:'tecnico',registrado_por:user.id,validado_por:null,validado_por_uid:null,validado_at:null};
+  const {error}=await sb.from('guardias_control_diario').upsert(row,{onConflict:'guardia_id,fecha'});
+  if(error)throw error;
+  enviado=true;
+  await cargarMisRegistrosTecnico();
+  $('nota39').open=false;
+ }catch(e){fallo=enviado?'Enviada. Actualiza el historial para comprobar su estado.':'No se pudo enviar. '+(e?.message||String(e))}
+ finally{
+  enviando39=false;turno39();
+  if(fallo)aviso39(fallo,true);
+  else if(enviado&&!$('techGuardiaMsg').textContent)aviso39('Enviada · Pendiente de validación');
+ }
+}
+
 function etiquetaTipoSolicitud(tipo){return ({permiso:'Permiso',descanso_medico:'Descanso médico',vacaciones:'Vacaciones',justificacion:'Justificación de falta',epp:'EPP',herramientas_materiales:'Herramientas / materiales',equipos:'Equipos',uniforme:'Uniforme',otro:'Otro requerimiento'})[tipo]||tipo}
 function actualizarCamposSolicitudTecnico(){const tipo=$('techSolicitudTipo')?.value,conFechas=['permiso','descanso_medico','vacaciones','justificacion'].includes(tipo),esEpp=tipo==='epp',cantidad=esEpp||['herramientas_materiales','equipos','uniforme'].includes(tipo);$('techSolicitudFechas')?.classList.toggle('hidden',!conFechas);$('techSolicitudEppBox')?.classList.toggle('hidden',!esEpp);$('techSolicitudCantidadBox')?.classList.toggle('hidden',!cantidad);const label=$('techSolicitudPersonalizada')?.previousElementSibling;if(label)label.textContent=esEpp?'Otro EPP (si no aparece en la lista)':'Artículo o requerimiento adicional (opcional)';const d=$('techSolicitudDesde'),h=$('techSolicitudHasta');if(d)d.required=conFechas;if(h)h.required=conFechas}
 async function enviarSolicitudTecnico(){try{if(!tecnicoActual)throw new Error('No se identificó tu ficha de técnico.');const tipo=$('techSolicitudTipo').value,conFechas=['permiso','descanso_medico','vacaciones','justificacion'].includes(tipo),fecha_inicio=conFechas?$('techSolicitudDesde').value:null,fecha_fin=conFechas?$('techSolicitudHasta').value:null,motivo=$('techSolicitudMotivo').value.trim(),file=$('techSolicitudArchivo').files[0],items_epp=tipo==='epp'?[...document.querySelectorAll('.tech-epp-item:checked')].map(x=>x.value):[],solicitud_personalizada=$('techSolicitudPersonalizada').value.trim()||null,cantidad=['epp','herramientas_materiales','equipos','uniforme'].includes(tipo)?Number($('techSolicitudCantidad').value||1):null;if(conFechas&&(!fecha_inicio||!fecha_fin))throw new Error('Selecciona la fecha de inicio y de fin.');if(conFechas&&fecha_fin<fecha_inicio)throw new Error('La fecha final no puede ser anterior a la inicial.');if(tipo==='epp'&&!items_epp.length&&!solicitud_personalizada)throw new Error('Selecciona al menos un EPP o escribe cuál necesitas.');if(!motivo)throw new Error('Describe el motivo o detalle de tu solicitud.');if(cantidad!==null&&(!Number.isInteger(cantidad)||cantidad<1||cantidad>1000))throw new Error('La cantidad debe ser un número entero entre 1 y 1000.');let archivo_path=null;if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'),{data:{user}}=await sb.auth.getUser(),path=`tecnicos/${user.id}/solicitudes/${Date.now()}_${safe}`;const {error:up}=await sb.storage.from(BUCKET).upload(path,file,{upsert:false});if(up)throw up;archivo_path=path;}const {error}=await sb.from('solicitudes_permisos').insert({tecnico_id:tecnicoActual.id,tipo,fecha_inicio,fecha_fin,motivo,archivo_path,estado:'pendiente',items_epp,solicitud_personalizada,cantidad});if(error)throw error;$('techSolicitudMotivo').value='';$('techSolicitudPersonalizada').value='';$('techSolicitudArchivo').value='';$('techSolicitudCantidad').value='1';document.querySelectorAll('.tech-epp-item').forEach(x=>x.checked=false);msg('techSolicitudMsg','Solicitud enviada. Quedará pendiente hasta que el supervisor la valide.');await cargarMisRegistrosTecnico()}catch(e){msg('techSolicitudMsg','No se pudo enviar la solicitud: '+e.message,true)}}
@@ -2304,6 +2391,7 @@ function mesPersonal35(mes){
 }
 function abrirHistorial35(tipo,filtro){
  const guardia=tipo==='guardias';
+ if(guardia)$('listaGuardias35').open=true;
  $(guardia?'filtroGuardias35':'filtroAsistencia35').value=filtro;
  abrirModuloTecnico(tipo,$(guardia?'navGuardias35':'navAsistencia35'));
  pintarPersonal35();
@@ -2398,6 +2486,8 @@ function pintarPersonal35(){
  }).join('')||'<tr><td colspan="5">Sin registros para esta selección.</td></tr>';
  const fg=$('filtroGuardias35').value||'validada';
  const rows=x.guardias.filter(r=>fg==='todos'||(fg==='validada'&&r.estado_revision==='aprobada')||(fg==='pendiente'&&r.estado_revision==='pendiente')||(r.estado_revision==='aprobada'&&fg===r.disponibilidad));
+ const [anio39,mes39]=$('mesGuardias35').value.split('-');
+ $('periodoHist39').textContent='· '+mes39+'/'+anio39;
  $('totalGuardias35').textContent=x.cumplidas+' cumplidas · '+x.incumplidas+' incumplidas · '+x.pendientes+' por validar · '+sinEnviar+' sin envío';
  $('filasGuardias35').innerHTML=rows.map(r=>{
   const aprobada=r.estado_revision==='aprobada',ok=r.disponibilidad==='cumplio';
@@ -2446,9 +2536,10 @@ async function cargarMisRegistrosTecnico(){
   trabajos.push(...lote);
  }
  if(!vigente35())return;
- datosPersonales35={id:id35,asist,guardias:g,sol,extras,trabajos,errorExtras:errores.some(e=>e.startsWith('Horas extra:'))};
+ datosPersonales35={id:id35,asist,guardias:g,sol,extras,trabajos,errorGuardias:errores.some(e=>e.startsWith('Guardias:')),errorExtras:errores.some(e=>e.startsWith('Horas extra:'))};
  $('avisoPersonal35').textContent=errores.length?'Información incompleta. Revisa la conexión y pulsa Actualizar. '+errores.join(' · '):'';
  mesPersonal35($('mesResumen35').value);
+ turno39();
  const mapa=new Map((trabajos||[]).map(x=>[String(x.id),x]));
  asigs.forEach(x=>{const t=mapa.get(String(x.trabajo_id))||{};rows.push({fecha:t.fecha_programada||String(x.created_at||'').slice(0,10),tipo:'Trabajo asignado',detalle:[t.codigo,t.tipo,t.cliente,t.ubicacion,'Avance '+(t.porcentaje_avance??0)+'%',t.estado].filter(Boolean).join(' · '),estado:x.estado||'asignado'})});
  rows.sort((x,y)=>String(y.fecha||'').localeCompare(String(x.fecha||'')));
@@ -2591,7 +2682,7 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
    const box=$('cuentasMsg');
    box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
    const enlace=document.createElement('a');
-   enlace.href='./index.html?v=T38';enlace.textContent='Acceso actualizado · T38';enlace.target='_blank';enlace.rel='noopener';
+   enlace.href='./index.html?v=T39';enlace.textContent='Acceso actualizado · T39';enlace.target='_blank';enlace.rel='noopener';
    box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
