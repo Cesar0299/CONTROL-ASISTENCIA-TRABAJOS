@@ -1024,7 +1024,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 }
 @media print{#lectura40{display:none!important}}
 </style>
-<link rel="stylesheet" href="./movilmax-41.css?v=T43">
+<link rel="stylesheet" href="./movilmax-41.css?v=T44">
 </head>
 <body>
 <header><img src="icons/logo.png" alt="MOVILMAX"><div class="brandline"><h1>Control de asistencia</h1><p>Asistencia diaria · Guardias ON CALL · Validaciones · Reportes</p></div><div id="lectura40" role="group" aria-label="Tamaño de letra"><button type="button" id="menos40" aria-label="Reducir letra" title="Reducir letra">A−</button><output id="tam40" aria-live="polite">18 px</output><button type="button" id="mas40" aria-label="Aumentar letra" title="Aumentar letra">A+</button></div><button type="button" id="btnTemaMovilmax" class="secondary small" aria-label="Cambiar tema" title="Cambiar tema">☀️ Claro</button><button type="button" id="btnInstalar" onclick="instalarAplicacion()">＋ Instalar aplicación</button><div class="headright" id="userBar" hidden><span id="userEmail"></span><button type="button" class="secondary small" onclick="cerrarSesion()">Cerrar sesión</button></div></header>
@@ -1052,7 +1052,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 })();
 </script>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T43</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T44</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1961,51 +1961,58 @@ async function exportarGuardiasExcel(){
   ws.eachRow(row=>row.eachCell({includeEmpty:true},cell=>{cell.fill={type:'pattern',pattern:'none'};cell.border={};cell.font={bold:cell.row<=2,size:cell.row===1?13:11};}));
 
   const det=wb.addWorksheet('Detalle averías y mediciones');
-  det.addRow(['Técnico','País','Ciudad','Zona horaria','Periodo guardia','Ticket','Fecha','Inicio medición (hora local)','Cierre ticket NOC (hora Perú)','Duración SLA On Call','Resultado SLA On Call','Foto de medición inicial']);
-  det.columns=[{width:27},{width:14},{width:18},{width:22},{width:23},{width:16},{width:13},{width:22},{width:22},{width:18},{width:17},{width:50}];
+  det.addRow(['Técnico','País','Ciudad','Zona horaria','Periodo guardia','Ticket','Fecha','Inicio medición (hora local)','Cierre ticket NOC (hora Perú)','Duración SLA On Call','Resultado SLA On Call','Foto de medición inicial','Foto de inicio del técnico','Foto de fin del técnico']);
+  det.columns=[{width:27},{width:14},{width:18},{width:22},{width:23},{width:16},{width:13},{width:22},{width:22},{width:18},{width:17},{width:50},{width:50},{width:50}];
   det.getRow(1).font={bold:true};
   const av=await obtenerIntervencionesDeGuardias(gs);
-  let fotosInsertadas=0, fotosFallidas=0;
+  let fotosInsertadas=0, fotosFallidas=0, sinFoto=0;
   for(const r of av){
-   const rr=det.addRow([r.tecnicos?.nombre||'',r.tecnicos?.pais||'Perú',r.tecnicos?.ciudad||'Lima',r.tecnicos?.zona_horaria||'America/Lima',`${r._guardia.periodo_calculado_desde||r._guardia.fecha_inicio||''} al ${r._guardia.periodo_calculado_hasta||r._guardia.fecha_fin||''}`,r.ticket||'',r.fecha||'',r.medicion_inicio_at?fechaHoraZona(r.medicion_inicio_at,r.tecnicos?.zona_horaria||'America/Lima'):'',r.noc_fin_at?new Date(r.noc_fin_at).toLocaleString('es-PE'):'',r.sla_minutos==null?'':fmtMin(r.sla_minutos),r.sla_cumple===true?'Cumple':r.sla_cumple===false?'Incumple':'Pendiente',r.foto_medicion?'Preparando foto…':'SIN FOTO REGISTRADA']);
-   rr.height=r.foto_medicion?226.8:22;
-   if(!r.foto_medicion)continue;
-   try{
-    let path=String(r.foto_medicion).trim();
-    let blob=null;
-    if(/^https?:\/\//i.test(path)){
-      let response=await fetch(path);
-      if(!response.ok)throw new Error('URL de foto respondió '+response.status);
-      blob=await response.blob();
-    }else{
-      // Admite rutas guardadas con o sin el prefijo del bucket.
-      path=path.replace(/^\/+/, '').replace(new RegExp('^'+BUCKET.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\/'), '');
-      // Primero enlace firmado; si falla, descarga directa desde Storage.
+   const rr=det.addRow([r.tecnicos?.nombre||'',r.tecnicos?.pais||'Perú',r.tecnicos?.ciudad||'Lima',r.tecnicos?.zona_horaria||'America/Lima',`${r._guardia.periodo_calculado_desde||r._guardia.fecha_inicio||''} al ${r._guardia.periodo_calculado_hasta||r._guardia.fecha_fin||''}`,r.ticket||'',r.fecha||'',r.medicion_inicio_at?fechaHoraZona(r.medicion_inicio_at,r.tecnicos?.zona_horaria||'America/Lima'):'',r.noc_fin_at?new Date(r.noc_fin_at).toLocaleString('es-PE'):'',r.sla_minutos==null?'':fmtMin(r.sla_minutos),r.sla_cumple===true?'Cumple':r.sla_cumple===false?'Incumple':'Pendiente','','','']);
+   const evidencias=[r.foto_medicion,r.foto_inicio,r.foto_fin];
+   rr.height=evidencias.some(Boolean)?226.8:22;
+   for(const [indice,ruta] of evidencias.entries()){
+    const col=11+indice;
+    const celda=rr.getCell(col+1);
+    if(!ruta){celda.value='SIN FOTO REGISTRADA';sinFoto++;continue}
+    try{
+     let path=String(ruta).trim();
+     let blob=null;
+     if(/^https?:\/\//i.test(path)){
+       let response=await fetch(path);
+       if(!response.ok)throw new Error('URL de foto respondió '+response.status);
+       blob=await response.blob();
+     }else{
+       // Admite rutas guardadas con o sin el prefijo del bucket.
+       path=path.replace(/^\/+/, '').replace(new RegExp('^'+BUCKET.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\/'), '');
+       // Primero enlace firmado; si falla, descarga directa desde Storage.
+       try{
+        const signed=await sb.storage.from(BUCKET).createSignedUrl(path,300);
+        if(!signed.error&&signed.data?.signedUrl){const response=await fetch(signed.data.signedUrl);if(response.ok)blob=await response.blob();}
+       }catch(e){console.warn('Enlace firmado falló; se intentará descarga directa',e)}
+       if(!blob){const result=await sb.storage.from(BUCKET).download(path);if(result.error)throw result.error;blob=result.data;}
+     }
+     if(!blob||!blob.size)throw new Error('El archivo descargado está vacío');
+     let extension=blob.type==='image/jpeg'?'jpeg':'png';
+     let data;
+     if(blob.type==='image/jpeg'||blob.type==='image/png'){
+      data=await blobBase64(blob);
+     }else{
+      const bmp=await createImageBitmap(blob);
       try{
-       const signed=await sb.storage.from(BUCKET).createSignedUrl(path,300);
-       if(!signed.error&&signed.data?.signedUrl){const response=await fetch(signed.data.signedUrl);if(response.ok)blob=await response.blob();}
-      }catch(e){console.warn('Enlace firmado falló; se intentará descarga directa',e)}
-      if(!blob){const result=await sb.storage.from(BUCKET).download(path);if(result.error)throw result.error;blob=result.data;}
+       const canvas=document.createElement('canvas');
+       canvas.width=bmp.width;canvas.height=bmp.height;
+       canvas.getContext('2d').drawImage(bmp,0,0);
+       data=canvas.toDataURL('image/png');
+      }finally{bmp.close?.()}
+     }
+     if(!data||data==='data:,')throw new Error('Imagen vacía');
+     const imageId=wb.addImage({base64:data,extension});
+     det.addImage(imageId,{tl:{col,row:rr.number-1},ext:{width:302,height:302},editAs:'oneCell'});
+     fotosInsertadas++;
+    }catch(e){
+     fotosFallidas++;
+     celda.value='ERROR AL CARGAR FOTO: '+(e?.message||String(e)).slice(0,180);
     }
-    if(!blob||!blob.size)throw new Error('El archivo descargado está vacío');
-    // Convertir a PNG real para evitar incompatibilidades de MIME/ExcelJS.
-    const bmp=await createImageBitmap(blob);
-    const canvas=document.createElement('canvas');
-    canvas.width=bmp.width;canvas.height=bmp.height;
-    const ctx=canvas.getContext('2d');
-    if(!ctx)throw new Error('No se pudo crear el lienzo para la fotografía');
-    ctx.drawImage(bmp,0,0);bmp.close?.();
-    const data=canvas.toDataURL('image/png');
-    if(!data.startsWith('data:image/png;base64,'))throw new Error('No se pudo convertir la fotografía a PNG');
-    const imageId=wb.addImage({base64:data,extension:'png'});
-    det.addImage(imageId,{tl:{col:11,row:rr.number-1},ext:{width:302,height:302},editAs:'oneCell'});
-    rr.getCell(12).value='';
-    fotosInsertadas++;
-   }catch(e){
-    fotosFallidas++;
-    const detalle=(e?.message||String(e)).slice(0,180);
-    console.error('FOTO MEDICIÓN - error en ticket '+(r.ticket||''),{ruta:r.foto_medicion,error:e});
-    rr.getCell(12).value='ERROR AL CARGAR FOTO: '+detalle;
    }
   }
   // Sin rellenos, sin bordes y sin estilos extendidos al resto de la hoja.
@@ -2014,7 +2021,7 @@ async function exportarGuardiasExcel(){
   det.views=[{state:'frozen',ySplit:1}];
   const buf=await wb.xlsx.writeBuffer();
   downloadBlob(buf,`MOVILMAX_GUARDIAS_ONCALL_LIMPIO_${$('gMes').value||fechaHoy().slice(0,7)}.xlsx`,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-  alert(`Excel generado. Intervenciones: ${av.length}. Fotos insertadas: ${fotosInsertadas}. Fotos con error: ${fotosFallidas}. Revisa la columna “Foto de medición inicial” en la segunda hoja.`);
+  alert(`Excel generado. Intervenciones: ${av.length}. Fotos insertadas: ${fotosInsertadas}. Fotos con error: ${fotosFallidas}. Sin foto registrada: ${sinFoto}. En la hoja “Detalle averías y mediciones” revisa las columnas L (medición), M (inicio) y N (fin).`);
  }catch(e){alert('Error exportando guardias: '+e.message)}
 }
 async function exportarGuardiasPDF(){try{const gs=await cargarGuardiasPeriodo($('repDesde').value||null,$('repHasta').value||null,$('filtroResumen')?.value||''),{jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape'});doc.setFillColor(0,31,63);doc.rect(0,0,297,22,'F');doc.setTextColor(255,255,255);doc.setFontSize(15);doc.text('MOVILMAX | REPORTE DE GUARDIAS ON CALL',14,14);doc.setTextColor(25,35,45);doc.autoTable({startY:30,head:[['Técnico','País','Ciudad','Zona horaria','Desde','Hasta','Días OK','No disp.','Pend.','Tickets','Cumplen','Incumplen','SLA On Call %','Elegibilidad bono','Fijo mensual bruto S/','Desc. mensual S/','Fijo mensual neto S/','Adicional S/','Total S/']],body:gs.map(g=>[g.tecnicos?.nombre||'',g.tecnicos?.pais||'Perú',g.tecnicos?.ciudad||'Lima',g.tecnicos?.zona_horaria||'America/Lima',g.periodo_calculado_desde||g.fecha_inicio,g.periodo_calculado_hasta||g.fecha_fin,g.diasCumplidos,g.diasIncumplidos,g.diasPendientes,g.evaluables.length,g.cumplen,g.incumplen,g.porcentaje===null?'Pendiente':g.porcentaje.toFixed(1)+'%',g.estadoBono,Number(g.fijoBruto).toFixed(2),g.descuento.toFixed(2),g.fijoNeto.toFixed(2),g.adicional.toFixed(2),g.total.toFixed(2)]),styles:{fontSize:8},headStyles:{fillColor:[0,116,217]}});const av=await obtenerIntervencionesDeGuardias(gs);for(const r of av){doc.addPage('a4','portrait');doc.setFillColor(0,31,63);doc.rect(0,0,210,22,'F');doc.setTextColor(255,255,255);doc.setFontSize(13);doc.text('MOVILMAX | EVIDENCIA DE MEDICIÓN ON CALL',12,14);doc.setTextColor(25,35,45);doc.autoTable({startY:28,body:[['Técnico',r.tecnicos?.nombre||''],['País / ciudad',`${r.tecnicos?.pais||'Perú'} · ${r.tecnicos?.ciudad||'Lima'}`],['Zona horaria',r.tecnicos?.zona_horaria||'America/Lima'],['Ticket',r.ticket||''],['Fecha',r.fecha],['Inicio medición',r.medicion_inicio_at?fechaHoraZona(r.medicion_inicio_at,r.tecnicos?.zona_horaria||'America/Lima'):''],['Cierre ticket NOC',r.noc_fin_at?new Date(r.noc_fin_at).toLocaleString('es-PE'):''],['Duración',r.sla_minutos==null?'':fmtMin(r.sla_minutos)],['Resultado SLA',r.sla_cumple===true?'CUMPLE':r.sla_cumple===false?'INCUMPLE':'Pendiente'],['Trabajo realizado',r.descripcion||'']],theme:'grid',styles:{fontSize:9,cellPadding:3}});if(r.foto_medicion){const u=await urlFoto(r.foto_medicion);if(u){try{const resp=await fetch(u);if(!resp.ok)throw new Error('No se pudo descargar la foto ('+resp.status+')');const blob=await resp.blob(),data=await blobBase64(blob),fmt=(blob.type||'image/jpeg').includes('png')?'PNG':'JPEG';doc.text('Fotografía de medición',14,doc.lastAutoTable.finalY+10);doc.addImage(data,fmt,14,doc.lastAutoTable.finalY+14,110,90,'','FAST')}catch(e){doc.text('No se pudo cargar la fotografía de medición.',14,doc.lastAutoTable.finalY+12)}}}}doc.save(`MOVILMAX_Guardias_OnCall_${$('gMes').value||fechaHoy().slice(0,7)}.pdf`)}catch(e){alert('Error exportando PDF: '+e.message)}}
@@ -2785,7 +2792,7 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
    const box=$('cuentasMsg');
    box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
    const enlace=document.createElement('a');
-   enlace.href='./index.html?v=T43';enlace.textContent='Acceso actualizado · T43';enlace.target='_blank';enlace.rel='noopener';
+   enlace.href='./index.html?v=T44';enlace.textContent='Acceso actualizado · T44';enlace.target='_blank';enlace.rel='noopener';
    box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
