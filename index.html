@@ -1024,7 +1024,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 }
 @media print{#lectura40{display:none!important}}
 </style>
-<link rel="stylesheet" href="./movilmax-41.css?v=T46">
+<link rel="stylesheet" href="./movilmax-41.css?v=T47">
 <style>
 #progreso45[hidden]{display:none!important}
 #progreso45:not([hidden]){display:grid!important;place-items:center!important;position:fixed!important;inset:0!important;z-index:2147483647!important;background:rgba(7,29,57,.68)!important;padding:16px!important;visibility:visible!important;opacity:1!important}
@@ -1035,6 +1035,18 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 #progreso45 #barra45{display:block!important;width:100%!important;height:19px!important;overflow:hidden;border-radius:14px;margin:16px 0;background:#dae5ed!important}
 #progreso45 #relleno46{display:block!important;height:100%!important;background:#007769!important;border-radius:14px;transition:width .18s}
 #progreso45 #paso45{font:16px/1.4 system-ui!important;color:#344e64!important}
+</style>
+<style>
+#campos47{border:0;margin:0;padding:0;min-width:0}
+.grupo47{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-bottom:14px}
+#envios47 [hidden],#pendientes47 [hidden]{display:none!important}
+#envios47 label,#pendientes47 label{display:block;min-width:0;letter-spacing:normal;text-transform:none;font-size:1rem}
+:is(#envios47,#pendientes47) :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:6px 0 10px;font-size:1rem}
+.item47{border:1px solid var(--line,#bbcbd6);border-radius:14px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.item47 summary{font-weight:bold;cursor:pointer}
+.item47 p{margin:8px 0}
+#pendientes47 img{display:block;width:auto;max-width:100%;max-height:420px;margin:10px auto}
+#pendientes47 .controls{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1072,7 +1084,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 })();
 </script>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T46</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T47</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1177,7 +1189,9 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
  <div class="panel"><h3 style="margin-top:0">6. Seguridad y auditoría</h3><p class="note">Consulta cambios realizados en los módulos, usuario responsable, fecha y valores modificados. La gestión de cuentas y roles se mantiene en Personal.</p><div id="configAuditoriaGeneral"><p class="note">Consultando auditoría...</p></div></div>
  <div class="panel"><h3 style="margin-top:0">7. Historial de cambios de configuración</h3><p class="note">Registro de quién modificó parámetros y cuáles fueron los valores anteriores y nuevos.</p><div id="configSistemaHistorial"><p class="note">Selecciona Configuraciones para consultar el historial.</p></div></div>
 </section>
-<section id="validaciones" class="tab"><h2>Validaciones pendientes de todos los técnicos</h2><p class="note">Bandeja central del supervisor: aquí apruebas o rechazas entradas y salidas, controles diarios de guardia y solicitudes (permisos, vacaciones, descansos médicos y EPP). Todo rechazo exige un motivo y queda registrado. Las faltas, tardanzas, retiros e incidencias se administran desde Asistencia e Incidencias; las horas extra se administran desde Horas extra; los trabajos se revisan y cierran desde Programación y Seguimiento. Solo los registros aprobados se incorporan a los reportes oficiales.</p><h3>Asistencia diaria</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Ingreso / evidencia</th><th>Salida / evidencia</th><th>Observación</th><th>Validar entrada</th><th>Validar salida</th></tr></thead><tbody id="tablaValAsistencia"></tbody></table></div><h3>Guardias ON CALL</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Disponibilidad reportada</th><th>Observación</th><th>Acción</th></tr></thead><tbody id="tablaValGuardias"></tbody></table></div><h3>Solicitudes pendientes de técnicos</h3><div class="table-wrap"><table><thead><tr><th>Fecha / periodo</th><th>Técnico</th><th>Tipo</th><th>Elementos / cantidad</th><th>Motivo / descripción</th><th>Documento</th><th>Acción</th></tr></thead><tbody id="tablaValPermisos"></tbody></table></div><div id="valMsg" class="message"></div></section>
+<section id="validaciones" class="tab"><h2>Validaciones pendientes de todos los técnicos</h2><p class="note">Bandeja central del supervisor: aquí apruebas o rechazas entradas y salidas, controles diarios de guardia y solicitudes (permisos, vacaciones, descansos médicos y EPP). Todo rechazo exige un motivo y queda registrado. Las faltas, tardanzas, retiros e incidencias se administran desde Asistencia e Incidencias; las horas extra se administran desde Horas extra; los trabajos se revisan y cierran desde Programación y Seguimiento. Solo los registros aprobados se incorporan a los reportes oficiales.</p>
+<div class="controls"><h3>Horas extra y guardias ON CALL</h3><button type="button" class="secondary" onclick="bandeja47()">Actualizar intervenciones</button></div>
+<p id="decision47" role="status"></p><div id="pendientes47">Consultando intervenciones…</div><h3>Asistencia diaria</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Ingreso / evidencia</th><th>Salida / evidencia</th><th>Observación</th><th>Validar entrada</th><th>Validar salida</th></tr></thead><tbody id="tablaValAsistencia"></tbody></table></div><h3>Guardias ON CALL</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Técnico</th><th>Disponibilidad reportada</th><th>Observación</th><th>Acción</th></tr></thead><tbody id="tablaValGuardias"></tbody></table></div><h3>Solicitudes pendientes de técnicos</h3><div class="table-wrap"><table><thead><tr><th>Fecha / periodo</th><th>Técnico</th><th>Tipo</th><th>Elementos / cantidad</th><th>Motivo / descripción</th><th>Documento</th><th>Acción</th></tr></thead><tbody id="tablaValPermisos"></tbody></table></div><div id="valMsg" class="message"></div></section>
 <section id="trabajos" class="tab">
  <h2>Calendario y seguimiento de trabajos</h2>
  <div class="public-calendar-actions">
@@ -1271,7 +1285,8 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
  <button type="button" class="active" role="tab" aria-selected="true" data-seccion="resumen" data-titulo="Mi resumen" onclick="abrirModuloTecnico('resumen',this)">Mi resumen</button>
  <button type="button" id="navAsistencia35" role="tab" aria-selected="false" data-seccion="asistencia" data-titulo="Asistencia" onclick="abrirModuloTecnico('asistencia',this)">📅 Asistencia</button>
  <button type="button" id="navExtras36" role="tab" aria-controls="techExtras36" aria-selected="false" data-seccion="extras" data-titulo="Horas extra" onclick="abrirModuloTecnico('extras',this)">Horas extra</button>
- <button id="navGuardias35" type="button" role="tab" aria-selected="false" data-seccion="guardias" data-titulo="Guardias" onclick="abrirModuloTecnico('guardias',this)">🛡️ Guardias</button>
+ <button type="button" id="nav47" role="tab" aria-controls="envios47" aria-selected="false" data-seccion="envios" data-titulo="Enviar intervención" onclick="abrirModuloTecnico('envios',this)">Enviar intervención</button>
+ <button id="navGuardias35"  type="button" role="tab" aria-selected="false" data-seccion="guardias" data-titulo="Guardias" onclick="abrirModuloTecnico('guardias',this)">🛡️ Guardias</button>
  <button type="button" role="tab" aria-selected="false" data-seccion="permisos" data-titulo="Solicitudes" onclick="abrirModuloTecnico('permisos',this)">📄 Solicitudes</button>
  <button type="button" role="tab" aria-selected="false" data-seccion="perfil" data-titulo="Mi perfil" onclick="abrirModuloTecnico('perfil',this)">👤 Mi perfil</button>
  <button type="button" role="tab" aria-selected="false" data-seccion="trabajos" data-titulo="Trabajos" onclick="abrirModuloTecnico('trabajos',this)">🧰 Trabajos</button>
@@ -1281,8 +1296,39 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <button type="button" onclick="abrirModuloTecnico('asistencia',$('navAsistencia35'))">Ir a marcación</button></div>
 <div id="resumen35" aria-live="polite">Cargando tu resumen…</div>
 <p class="note">Solo tus datos. La asistencia se calcula con los días asistidos y las faltas validadas. Las guardias se cuentan hasta hoy. El mes elegido se aplica a todos tus historiales.</p></div>
+<div id="envios47" class="tech-module" role="tabpanel">
+<h3>Enviar intervención</h3>
+<p class="note">Tu supervisor revisará las fotos y los horarios. Solo lo aprobado contará para tus horas extra o el SLA. La disponibilidad diaria se envía desde Guardias.</p>
+<form id="form47" onsubmit="event.preventDefault();enviar47()">
+<fieldset id="campos47">
+<div class="grupo47">
+<label>Clasificación<select id="clase47" onchange="campos47UI()" required><option value="extra">Solo horas extra</option><option value="guardia">Solo guardia ON CALL</option><option value="ambos">Guardia y horas extra</option></select></label>
+<label>Tipo de intervención<select id="tipo47"><option value="dia_semana">Extensión de jornada (día de semana)</option><option value="fin_semana">Trabajo fin de semana</option><option value="madrugada">Fuera de turno / madrugada</option><option value="emergencia">Emergencia</option></select></label>
+<label>Fecha de intervención<input type="date" id="fecha47" required onchange="fechas47()"></label>
+<label>Ticket<input id="ticket47" maxlength="150" required placeholder="Ticket o N/A"></label>
+<label>Inicio del técnico · hora local<input type="datetime-local" id="inicio47" required onchange="calculo47()"></label>
+<label>Fin del técnico · hora local<input type="datetime-local" id="fin47" required onchange="calculo47()"></label>
+<label>Foto de inicio<input type="file" accept="image/*" id="fotoInicio47" required></label>
+<label>Foto de fin<input type="file" accept="image/*" id="fotoFin47" required></label>
+</div>
+<div class="grupo47" id="noc47" hidden>
+<label>Inicio NOC · hora Perú<input id="ni47" type="datetime-local"></label>
+<label>Cierre NOC · hora Perú<input id="nf47" type="datetime-local"></label>
+<label>Medición inicial · hora local<input id="mi47" type="datetime-local"></label>
+<label>Foto de medición<input type="file" accept="image/*" id="fotoMed47"></label>
+</div>
+<div id="propuesta47"><p class="note" id="sugerida47" role="status"></p>
+<label>Horas propuestas en decimal (opcional)<input type="number" min="0" step="any" id="manual47" placeholder="Vacío usa la sugerencia. 1.5 equivale a 1 h 30 min"></label></div>
+<label>Trabajo realizado o motivo del ajuste<textarea id="desc47" maxlength="3000" rows="2" placeholder="Obligatorio si propones un ajuste"></textarea></label>
+<button type="submit" class="success">Enviar a validación</button>
+</fieldset>
+</form>
+<p id="msg47" role="status"></p>
+<div class="controls"><h3>Mis últimos envíos</h3><button type="button" class="secondary" onclick="lista47()">Actualizar</button></div>
+<div id="mios47"></div>
+</div>
 <div id="techExtras36" class="tech-module" role="tabpanel" aria-labelledby="navExtras36">
-<h3>Mis horas extra</h3>
+<button type="button" class="success" onclick="abrirModuloTecnico('envios',$('nav47'),'extra')">Enviar horas extra</button><h3>Mis horas extra</h3>
 <div class="filtros35"><label>Mes de consulta<input id="mesExtras36" type="month" onchange="mesPersonal35(this.value)"></label>
 <button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button></div>
 <div class="mmBox" id="totalExtras36" role="status">Cargando tus horas extra…</div>
@@ -1293,7 +1339,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
  <div class="filtros35"><label>Mes de consulta<input id="mesAsistencia35" type="month" onchange="mesPersonal35(this.value)"></label><label>Mostrar<select id="filtroAsistencia35" onchange="pintarPersonal35()"><option value="todos">Todos los registros</option><option value="asistio">Asistencias</option><option value="falta">Faltas</option><option value="tarde">Tardanzas</option><option value="pendiente">Sin aprobar</option></select></label>
  <button type="button" class="secondary" onclick="cargarMisRegistrosTecnico()">Actualizar</button></div>
  <p class="note" id="totalAsistencia35"></p><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Resultado</th><th>Ingreso</th><th>Salida</th><th>Retraso</th></tr></thead><tbody id="filasAsistencia35"></tbody></table></div></div></div><div id="techModuloGuardias" class="tech-module" role="tabpanel">
-<div class="turno39">
+<button type="button" class="success" onclick="abrirModuloTecnico('envios',$('nav47'),'guardia')">Enviar intervención ON CALL</button><div class="turno39">
 <div class="cab39"><b>Mi guardia</b><span id="periodo39"></span></div>
 <select id="techGuardia" aria-label="Guardia asignada" onchange="turno39()" hidden></select>
 <div class="fila39">
@@ -1418,11 +1464,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.tech-module-nav [data-seccion]').forEach(b=>lista.add(new Option(b.dataset.titulo,b.dataset.seccion)));
  lista.value='resumen';
 });
-function abrirModuloTecnico(modulo,boton){
+function abrirModuloTecnico(modulo,boton,clase){
+ if(modulo==='envios')iniciar47(clase);
  $('seccion43').value=modulo;
  $('marcar43').setAttribute('aria-pressed',String(modulo==='asistencia'));
  $('guardia43').setAttribute('aria-pressed',String(modulo==='guardias'));
- const ids={resumen:'techModuloResumen',extras:'techExtras36',asistencia:'techModuloAsistencia',guardias:'techModuloGuardias',permisos:'techModuloPermisos',perfil:'techModuloPerfil',trabajos:'techTrabajosPanel'};
+ const ids={envios:'envios47',resumen:'techModuloResumen',extras:'techExtras36',asistencia:'techModuloAsistencia',guardias:'techModuloGuardias',permisos:'techModuloPermisos',perfil:'techModuloPerfil',trabajos:'techTrabajosPanel'};
  Object.entries(ids).forEach(([k,id])=>{const el=$(id);if(el)el.classList.toggle('active',k===modulo)});
  document.querySelectorAll('.tech-module-nav button').forEach(b=>{const active=b===boton;b.classList.toggle('active',active);b.setAttribute('aria-selected',active?'true':'false')});
 }
@@ -2843,7 +2890,142 @@ async function cambiarClaveTecnico(){
  }finally{boton.disabled=false}
 }
 // Bandeja del supervisor: cada proceso se valida por separado.
+function iniciar47(clase){
+ if(!tecnicoActual)return;
+ const t=tecnicoActual,sel=$('clase47');
+ for(const o of sel.options)o.disabled=(o.value!=='extra'&&!t.habilita_guardias)||(o.value!=='guardia'&&!t.habilita_horas_extra);
+ if(clase)sel.value=clase;
+ if(!sel.selectedOptions[0]||sel.selectedOptions[0].disabled)sel.value=Array.from(sel.options).find(o=>!o.disabled)?.value||'';
+ $('campos47').disabled=!sel.value||enCurso47;
+ if(!sel.value)msg('msg47','Solicita al supervisor habilitar tu módulo de horas extra o guardias.',true);
+ $('fecha47').max=fechaHoyTecnico(t);
+ if(!$('fecha47').value)$('fecha47').value=$('fecha47').max;
+ campos47UI();lista47();
+}
+function campos47UI(){
+ const extra=$('clase47').value==='extra',guardia=$('clase47').value==='guardia';
+ $('noc47').hidden=extra;$('propuesta47').hidden=guardia;
+ for(const id of ['ni47','nf47','mi47','fotoMed47']){$(id).disabled=extra;$(id).required=!extra}
+ $('manual47').disabled=guardia;
+ calculo47();
+}
+function fechas47(){
+ const f=$('fecha47').value;
+ for(const id of ['inicio47','fin47','mi47','ni47','nf47'])if($(id).value&&f)$(id).value=f+$(id).value.slice(10);
+ calculo47();
+}
+function calculo47(){
+ const t=tecnicoActual,z=t?.zona_horaria||'America/Lima',inicio=instanteZona($('inicio47').value,z),fin=instanteZona($('fin47').value,z);
+ $('sugerida47').textContent=inicio&&fin&&fin>inicio?'Duración: '+fmtMin((fin-inicio)/60000)+' · Extra sugerida: '+fmtMin(extraSugerida({inicio,fin,tecnicos:t})):'Completa inicio y fin para ver las horas sugeridas.';
+}
+var enCurso47=false;
+async function enviar47(){
+ if(enCurso47||rolActual!=='tecnico'||!tecnicoActual)return;
+ const subidas=[];let solicitado=false;
+ enCurso47=true;$('campos47').disabled=true;
+ try{
+  const z=tecnicoActual.zona_horaria||'America/Lima',v=id=>$(id+'47').value.trim(),rec=v('clase'),extra=rec==='extra',inicio=instanteZona(v('inicio'),z),fin=instanteZona(v('fin'),z);
+  if(!v('ticket')||!v('fecha')||!inicio||!fin||fin<=inicio||fin-inicio>31*86400000||v('inicio').slice(0,10)!==v('fecha'))throw Error('Revisa el ticket, la fecha y el horario de inicio y fin.');
+  const p={id:crypto.randomUUID(),ticket:v('ticket'),tipo:v('tipo'),fecha:v('fecha'),reconocimiento:rec,inicio,fin,descripcion:v('desc')};
+  if(rec!=='guardia'&&v('manual')){
+   p.propuesta=Math.round(Number(v('manual'))*60);
+   if(!Number.isSafeInteger(p.propuesta)||p.propuesta<0||!p.descripcion)throw Error('Ingresa horas válidas y explica el ajuste.');
+  }
+  const fotos=[['inicio','fotoInicio47'],['fin','fotoFin47']];
+  if(!extra){
+   p.noc_inicio_at=instanteZona(v('ni'),'America/Lima');p.noc_fin_at=instanteZona(v('nf'),'America/Lima');p.medicion_inicio_at=instanteZona(v('mi'),z);
+   if(!p.noc_inicio_at||!p.noc_fin_at||!p.medicion_inicio_at||p.noc_fin_at<p.noc_inicio_at||p.noc_fin_at<p.medicion_inicio_at)throw Error('Revisa la medición y el horario NOC.');
+   fotos.push(['medicion','fotoMed47']);
+   const {data,error}=await sb.rpc('mis_guardias_tecnico');
+   if(error)throw error;
+   if(!data?.some(g=>g.estado==='asignada'&&g.fecha_inicio<=p.fecha&&p.fecha<=g.fecha_fin))throw Error('No tienes guardia asignada para esta fecha.');
+  }
+  const {data,error}=await sb.auth.getUser();if(error||!data?.user)throw Error('Vuelve a iniciar sesión.');
+  const archivos=[];
+  for(const [tipo,id] of fotos){
+   const f=$(id).files[0];if(!f?.type.startsWith('image/'))throw Error('Selecciona una foto de '+tipo+'.');
+   msg('msg47','Preparando foto de '+tipo+'…');
+   const blob=await comprimir(f).catch(()=>null);if(!blob?.size)throw Error('No se pudo leer la foto de '+tipo+'.');
+   archivos.push([tipo,blob]);
+  }
+  for(const [tipo,blob] of archivos){
+   msg('msg47','Subiendo foto de '+tipo+'…');
+   const r=await sb.storage.from(BUCKET).upload('intervenciones/'+data.user.id+'/'+p.id+'/'+tipo+'.jpg',blob,{contentType:'image/jpeg',upsert:false});
+   if(r.error)throw r.error;
+   subidas.push('intervenciones/'+data.user.id+'/'+p.id+'/'+tipo+'.jpg');
+  }
+  solicitado=true;
+  const r=await sb.rpc('enviar_intervencion47',{p});
+  if(r.error)throw r.error;
+  subidas.length=0;
+  $('form47').reset();$('clase47').value=rec;$('fecha47').value=fechaHoyTecnico(tecnicoActual);campos47UI();
+  msg('msg47','Envío recibido. Pendiente de validación del supervisor.');await lista47();
+ }catch(e){
+  if(subidas.length&&(!solicitado||/^(23[0-9]{3}|P0001)$/.test(e.code)))try{await sb.storage.from(BUCKET).remove(subidas)}catch(_){}
+  msg('msg47',e.code==='23505'?'Ya tienes un envío pendiente para este ticket y horario.':e.message,true)}
+ finally{enCurso47=false;$('campos47').disabled=false}
+}
+function resumen47(r,z){
+ const horario=(d,zona=z)=>esc(fechaHoraZona(d,zona));
+ const sla=r.medicion_inicio_at?Math.round((Date.parse(r.noc_fin_at)-Date.parse(r.medicion_inicio_at))/60000):null;
+ return '<p>'+esc(tipoNombre(r.tipo))+' · Técnico ('+esc(z)+') '+horario(r.inicio)+' → '+horario(r.fin)+'</p>'+
+ (sla===null?'':'<p>Medición local '+horario(r.medicion_inicio_at)+' · NOC (Perú) '+horario(r.noc_inicio_at,'America/Lima')+' → '+horario(r.noc_fin_at,'America/Lima')+' · Tiempo SLA '+fmtMin(sla)+'</p>')+
+ (r.propuesta==null?'':'<p>Propuesta del técnico: '+fmtMin(r.propuesta)+'</p>')+'<p>'+esc(r.descripcion||'')+'</p>';
+}
+async function lista47(){
+ if(rolActual!=='tecnico'||!tecnicoActual)return;
+ const el=$('mios47');el.textContent='Consultando…';
+ try{
+  const {data,error}=await sb.from('intervenciones_revision').select('*').eq('tecnico_id',tecnicoActual.id).order('creado',{ascending:false}).limit(50);
+  if(error)throw error;
+  el.innerHTML=data.map(r=>'<details class="item47"><summary>'+esc(r.fecha+' · '+r.ticket+' · '+reconocimientoNombre(r)+' · '+r.estado)+(r.estado==='aprobada'&&r.reconocimiento!=='guardia'?' · '+fmtMin(r.minutos):'')+'</summary>'+resumen47(r,tecnicoActual.zona_horaria||'America/Lima')+esc(r.motivo||'')+'</details>').join('')||'Sin envíos todavía.';
+ }catch(e){el.textContent=e.message}
+}
+async function foto47(b,ruta){
+ const img=b.closest('.item47').querySelector('img');
+ img.hidden=true;b.disabled=true;
+ try{const u=await urlFoto(ruta,true);if(!u)throw Error('No fue posible abrir la imagen.');img.src=u;img.hidden=false}
+ catch(e){alert(e.message)}finally{b.disabled=false}
+}
+function ficha47(r){
+ const t=r.tecnicos||{},z=t.zona_horaria||'America/Lima',s=r.reconocimiento==='guardia'?0:extraSugerida(r);
+ const ruta='intervenciones/'+r.autor+'/'+r.id+'/';
+ const fotos=['inicio','fin',...(r.guardia_id?['medicion']:[])].map(f=>`<button type="button" class="secondary" onclick="foto47(this,'${ruta+f}.jpg')">Foto de ${f==='medicion'?'medición':f}</button>`).join('');
+ return `<details class="item47"><summary>${esc(t.nombre||'Técnico')} · ${esc(r.fecha)} · ${esc(r.ticket)} · ${esc(reconocimientoNombre(r))}</summary>
+ ${resumen47(r,z)}<div class="controls">${fotos}</div><img hidden alt="Evidencia del técnico">
+ ${r.reconocimiento==='guardia'?'':`<p>Sugerencia del sistema: <b>${fmtMin(s)}</b></p><label>Horas definitivas en decimal (vacío acepta la sugerencia)<input type="number" min="0" step="any" placeholder="${fmtMin(s)}"></label>`}
+ <label>Motivo del ajuste o rechazo<textarea maxlength="1500" rows="2"></textarea></label>
+ <div class="controls"><button type="button" class="success" onclick="resolver47(this,'${r.id}',true,${s})">Aprobar y guardar</button><button type="button" class="danger" onclick="resolver47(this,'${r.id}',false,${s})">Rechazar</button></div><p role="status"></p></details>`;
+}
+var version47=0,total47=0,otros47=0;
+function contador47(){if($('badgePendientes'))$('badgePendientes').textContent='('+(otros47+total47)+')'}
+async function bandeja47(){
+ if(rolActual!=='supervisor')return;
+ const el=$('pendientes47'),v=++version47;
+ try{
+  const data=await filasMM(sb.from('intervenciones_revision').select('*,tecnicos(nombre,pais,ciudad,zona_horaria,hora_inicio_peru,hora_fin_peru,tolerancia_minutos)').eq('estado','pendiente').order('creado').order('id'));
+  if(v!==version47)return;
+  total47=data.length;contador47();
+  el.innerHTML=data.map(ficha47).join('')||'No hay intervenciones pendientes.';
+ }catch(e){if(v===version47)el.textContent='Error de consulta. '+e.message}
+}
+async function resolver47(b,k,aprobar,s){
+ if(rolActual!=='supervisor')return;
+ const box=b.closest('.item47'),nota=box.querySelector('textarea').value.trim(),campo=box.querySelector('input'),aviso=box.querySelector('[role=status]');
+ const minutos_finales=campo&&campo.value!==''?Math.round(Number(campo.value)*60):s;
+ if(aprobar&&((campo&&!campo.validity.valid)||!Number.isSafeInteger(minutos_finales)||minutos_finales<0)){aviso.textContent='Revisa las horas.';return}
+ if((!aprobar||minutos_finales!==s)&&!nota){aviso.textContent='Escribe el motivo para continuar.';return}
+ const botones=box.querySelectorAll('button');botones.forEach(x=>x.disabled=true);
+ try{
+  aviso.textContent='Guardando decisión…';
+  const {error}=await sb.rpc('validar_intervencion47',{k,aprobar,minutos_finales:aprobar?minutos_finales:null,nota});if(error)throw error;
+  box.remove();total47=Math.max(0,total47-1);contador47();
+  msg('decision47',aprobar?'Intervención aprobada y registrada.':'Envío rechazado. El técnico podrá ver el motivo.');
+  if(!$('pendientes47').querySelector('.item47'))await bandeja47();
+ }catch(e){aviso.textContent=e.message}finally{botones.forEach(x=>x.disabled=false)}
+}
 async function cargarValidaciones(){
+ if(rolActual==='supervisor')bandeja47();
  if(rolActual!=='supervisor')return;
  try{
   const [a,g,p]=await Promise.all([
@@ -2864,7 +3046,7 @@ async function cargarValidaciones(){
    const elementos=[...(x.items_epp||[]),x.solicitud_personalizada].filter(Boolean).join(', '),cantidad=x.cantidad?' · Cantidad: '+x.cantidad:'';
    return '<tr><td>'+esc(periodo)+'</td><td>'+esc(x.tecnicos?.nombre||'')+'</td><td>'+esc(etiquetaTipoSolicitud(x.tipo))+'</td><td>'+esc((elementos||'—')+cantidad)+'</td><td>'+esc(x.motivo||'')+'</td><td>'+(x.archivo_path?'<button class="small secondary" onclick="abrirJustificante(\''+esc(x.archivo_path)+'\')">Ver archivo</button>':'—')+'</td><td class="actions"><button class="small success" onclick="validarSolicitud('+x.id+',\'aprobada\')">Aprobar</button><button class="small danger" onclick="validarSolicitud('+x.id+',\'rechazada\')">Rechazar</button></td></tr>';
   }).join('')||'<tr><td colspan="7">No hay solicitudes pendientes.</td></tr>';
-  $('badgePendientes').textContent='('+(a.data||[]).length+(g.data||[]).length+(p.data||[]).length+')';
+  otros47=(a.data||[]).length+(g.data||[]).length+(p.data||[]).length;contador47();
  }catch(e){msg('valMsg','No se pudo cargar la bandeja: '+e.message,true)}
 }
 async function validarAsistencia(id,tipo,estado){
@@ -2949,7 +3131,7 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
    const box=$('cuentasMsg');
    box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
    const enlace=document.createElement('a');
-   enlace.href='./index.html?v=T46';enlace.textContent='Acceso actualizado · T46';enlace.target='_blank';enlace.rel='noopener';
+   enlace.href='./index.html?v=T47';enlace.textContent='Acceso actualizado · T47';enlace.target='_blank';enlace.rel='noopener';
    box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
