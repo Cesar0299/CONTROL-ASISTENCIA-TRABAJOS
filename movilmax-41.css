@@ -223,3 +223,164 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 */
+
+/* HORIZON · identidad visual compartida · 2026-12-30
+   Solo presentación: se mantienen los estados, permisos y lógica de negocio.
+   Importante: en la misma capa que identidad41 para respetar la cascada existente. */
+@layer identidad41 {
+ @media screen {
+  :root {
+   --cabecera:#111C30;--sobre-color:#FFFFFF;--fondo41:#EDF3F9;--boton41:#0369A1;--grafico41:#0284C7;
+   --papel41:#FFFFFF;--tinta41:#14243A;--gris41:#52647A;--linea41:#D5E0ED;--suave41:#F1F6FB;--enlace41:#075985;
+   --hz-nav:#111C30;--hz-nav-fg:#D6E4F5;--hz-nav-line:#31445E;--hz-active:#0369A1;--hz-hover:#233951;
+   --hz-focus:#0369A1;--hz-edge:#879BB2;--hz-green:#15803D;--hz-red:#B91C1C;
+   --navy:var(--cabecera);--blue:var(--boton41);--bg:var(--fondo41);--ink:var(--tinta41);--muted:var(--gris41);--line:var(--linea41);
+  }
+  body.mm-dark {
+   --cabecera:#111C30;--sobre-color:#FFFFFF;--fondo41:#0B1525;--papel41:#17263C;--tinta41:#F1F6FD;
+   --gris41:#B9C9DE;--linea41:#3B506B;--suave41:#20344D;--enlace41:#8DD7FF;--boton41:#0369A1;
+   --grafico41:#38BDF8;--hz-focus:#7DD3FC;--hz-edge:#7189A6;
+  }
+  body {background:var(--fondo41)!important;color:var(--tinta41)!important;--mm-green:var(--boton41)!important}
+  body>header {background:var(--cabecera)!important;border-color:var(--cabecera)!important;border-radius:12px!important}
+  body>header :is(h1,p,.headright span) {color:#F1F6FD!important}
+  body>header img {background:#FFFFFF!important}
+  #supervisorNav,#supervisorNav.supervisor-nav,#supervisorNav .nav-group,#supervisorNav .nav-group-items {
+   background:var(--hz-nav)!important;border-color:var(--hz-nav-line)!important;color:var(--hz-nav-fg)!important;
+  }
+  #supervisorView #supervisorNav .nav-group summary,#supervisorNav .nav-group>summary {
+   background:var(--hz-nav)!important;color:var(--hz-nav-fg)!important;border-color:var(--hz-nav-line)!important;
+  }
+  #supervisorNav.supervisor-nav button,#supervisorNav button,#supervisorNav .nav-public-link {
+   background:transparent!important;color:var(--hz-nav-fg)!important;border-color:transparent!important;box-shadow:none!important;
+  }
+  #supervisorNav.supervisor-nav button:hover,#supervisorNav button:hover,#supervisorNav .nav-public-link:hover {background:var(--hz-hover)!important;color:#FFFFFF!important}
+  #supervisorNav.supervisor-nav button.active,#supervisorNav button.active,#tecnicoView .tech-module-nav button[aria-selected=true],#irTecnico43 button[aria-pressed=true] {
+   background:var(--hz-active)!important;color:#FFFFFF!important;border-color:var(--hz-active)!important;box-shadow:inset 3px 0 #7DD3FC!important;
+  }
+  #supervisorNav :focus-visible{outline-color:#7DD3FC!important}
+  #btnTemaMovilmax,#btnToggleSupervisorMenu,body>header button.secondary:not(#lectura40 button) {
+   background:#233951!important;color:#F1F6FD!important;border:1px solid #607994!important;
+  }
+  #lectura40 button:hover{background:#DCEEFF!important;color:#14243A!important}
+  :where(button:not(.danger,.trabajo-cal-item,.work-event,.event,.day,.close):not(#lectura40 button)),.nav-public-link {
+   background:var(--boton41)!important;color:#FFFFFF!important;border-color:var(--boton41)!important;
+  }
+  button.success,body button.success{background:var(--hz-green)!important;color:#FFFFFF!important;border-color:var(--hz-green)!important}
+  button.danger,body button.danger{background:var(--hz-red)!important;color:#FFFFFF!important;border-color:var(--hz-red)!important}
+  body button.secondary:where(:not(#lectura40 button)),.tech-module-nav button[aria-selected=false],.work-views button:not(.active) {
+   background:var(--suave41)!important;color:var(--enlace41)!important;border-color:var(--linea41)!important;
+  }
+  .work-views button.active,.trabajo-vistas button.active,#today {background:var(--boton41)!important;color:#FFFFFF!important;border-color:var(--boton41)!important}
+  :is(.panel,.metric,.mmBox,.trabajo-card,.trabajo-kpi,.work-kpi,.work-card,.detail-card,.reparto-card,.supervisor-shell) {
+   background:var(--papel41)!important;color:var(--tinta41)!important;border-color:var(--linea41)!important;border-radius:12px!important;
+  }
+  :is(.table-wrap,.work-nav,.trabajo-cal-nav,.trabajo-day-cell,.trabajo-week-col,.trabajo-day-row,.trabajo-plan-card,.work-day,.work-week-col,.work-day-row,.day,.detail-field,.timeline-row,.trabajo-timeline-row,.trabajo-modal-card) {
+   background:var(--papel41)!important;color:var(--tinta41)!important;border-color:var(--linea41)!important;
+  }
+  :is(th,.work-day.other,.day.other,.timeline-head,.trabajo-timeline-hours,.trabajo-timeline-hours .timeline-label) {
+   background:var(--suave41)!important;color:var(--gris41)!important;border-color:var(--linea41)!important;
+  }
+  :is(.work-day-number,.daynum,.trabajo-day-number,.trabajo-cal-nav strong,.work-nav strong,.toolbar strong,.work-kpi b,.trabajo-kpi b,.trabajo-timeline-name,.timeline-name,.work-info,.trabajo-meta,.detail-field div,.detail-list,.trabajo-plan-card h4) {color:var(--tinta41)!important}
+  :is(.work-day-head,.dayhead,.trabajo-day-head,.work-progress-label,.trabajo-plan-card small,.work-type,.empty,.note,.statusline,.footer,.detail-loading) {color:var(--gris41)!important}
+  :is(.trabajo-timeline-name,.timeline-name){background:var(--papel41)!important;border-color:var(--linea41)!important}
+  :is(.trabajo-timeline-track,.timeline-track){background:repeating-linear-gradient(to right,transparent 0,transparent calc(5.882% - 1px),var(--linea41) calc(5.882% - 1px),var(--linea41) 5.882%)!important}
+  :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){border-color:var(--hz-edge)!important}
+  :focus-visible{outline:3px solid var(--hz-focus)!important;outline-offset:2px!important}
+  :is(header,#mmPanel>.controls,#techModuloResumen>.filtros35) :focus-visible{outline-color:#FFFFFF!important}
+  :is(.work-day.today,.day.today,.trabajo-day-cell.today){outline:2px solid var(--hz-focus)!important;outline-offset:-2px!important}
+  :is(.work-progress span,.trabajo-progress span,.detail-progress span){background:var(--grafico41)!important}
+  :is(.trabajo-cal-item,.work-event,.event){overflow-wrap:anywhere}
+  .trabajo-estado.pendiente_aceptacion,
+#trabajos .trabajo-estado.pendiente_aceptacion,
+.work-state.pendiente_aceptacion,
+.trabajo-cal-item.pendiente_aceptacion,
+#trabajos .trabajo-cal-item.pendiente_aceptacion,
+.work-event.pendiente_aceptacion,
+.event.pendiente_aceptacion,
+.trabajo-estado.reprogramado,
+#trabajos .trabajo-estado.reprogramado,
+.work-state.reprogramado,
+.trabajo-cal-item.reprogramado,
+#trabajos .trabajo-cal-item.reprogramado,
+.work-event.reprogramado,
+.event.reprogramado{background:#FFEDD5!important;color:#9A3412!important;border-left-color:#C2410C!important}
+.trabajo-cal-item.pendiente_aceptacion :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.pendiente_aceptacion :is(b,small,em,span:not(.progress span)),.work-event.pendiente_aceptacion :is(b,small,em,span:not(.progress span)),.event.pendiente_aceptacion :is(b,small,em,span:not(.progress span)),.trabajo-cal-item.reprogramado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.reprogramado :is(b,small,em,span:not(.progress span)),.work-event.reprogramado :is(b,small,em,span:not(.progress span)),.event.reprogramado :is(b,small,em,span:not(.progress span)){color:#9A3412!important}
+.trabajo-timeline-bar.pendiente_aceptacion,#trabajos .trabajo-timeline-bar.pendiente_aceptacion,.timeline-bar.pendiente_aceptacion,.trabajo-timeline-bar.reprogramado,#trabajos .trabajo-timeline-bar.reprogramado,.timeline-bar.reprogramado{background:#C2410C!important;color:#FFFFFF!important}
+.event.pendiente_aceptacion .progress span,.event.reprogramado .progress span{background:#C2410C!important}
+.trabajo-estado.aceptado,
+#trabajos .trabajo-estado.aceptado,
+.work-state.aceptado,
+.trabajo-cal-item.aceptado,
+#trabajos .trabajo-cal-item.aceptado,
+.work-event.aceptado,
+.event.aceptado{background:#FEF3C7!important;color:#854D0E!important;border-left-color:#A16207!important}
+.trabajo-cal-item.aceptado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.aceptado :is(b,small,em,span:not(.progress span)),.work-event.aceptado :is(b,small,em,span:not(.progress span)),.event.aceptado :is(b,small,em,span:not(.progress span)){color:#854D0E!important}
+.trabajo-timeline-bar.aceptado,#trabajos .trabajo-timeline-bar.aceptado,.timeline-bar.aceptado{background:#A16207!important;color:#FFFFFF!important}
+.event.aceptado .progress span{background:#A16207!important}
+.trabajo-estado.en_ejecucion,
+#trabajos .trabajo-estado.en_ejecucion,
+.work-state.en_ejecucion,
+.trabajo-cal-item.en_ejecucion,
+#trabajos .trabajo-cal-item.en_ejecucion,
+.work-event.en_ejecucion,
+.event.en_ejecucion{background:#DBEAFE!important;color:#1E40AF!important;border-left-color:#1D4ED8!important}
+.trabajo-cal-item.en_ejecucion :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.en_ejecucion :is(b,small,em,span:not(.progress span)),.work-event.en_ejecucion :is(b,small,em,span:not(.progress span)),.event.en_ejecucion :is(b,small,em,span:not(.progress span)){color:#1E40AF!important}
+.trabajo-timeline-bar.en_ejecucion,#trabajos .trabajo-timeline-bar.en_ejecucion,.timeline-bar.en_ejecucion{background:#1D4ED8!important;color:#FFFFFF!important}
+.event.en_ejecucion .progress span{background:#1D4ED8!important}
+.trabajo-estado.pausado,
+#trabajos .trabajo-estado.pausado,
+.work-state.pausado,
+.trabajo-cal-item.pausado,
+#trabajos .trabajo-cal-item.pausado,
+.work-event.pausado,
+.event.pausado,
+.trabajo-estado.observado,
+#trabajos .trabajo-estado.observado,
+.work-state.observado,
+.trabajo-cal-item.observado,
+#trabajos .trabajo-cal-item.observado,
+.work-event.observado,
+.event.observado{background:#FEE2E2!important;color:#991B1B!important;border-left-color:#B91C1C!important}
+.trabajo-cal-item.pausado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.pausado :is(b,small,em,span:not(.progress span)),.work-event.pausado :is(b,small,em,span:not(.progress span)),.event.pausado :is(b,small,em,span:not(.progress span)),.trabajo-cal-item.observado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.observado :is(b,small,em,span:not(.progress span)),.work-event.observado :is(b,small,em,span:not(.progress span)),.event.observado :is(b,small,em,span:not(.progress span)){color:#991B1B!important}
+.trabajo-timeline-bar.pausado,#trabajos .trabajo-timeline-bar.pausado,.timeline-bar.pausado,.trabajo-timeline-bar.observado,#trabajos .trabajo-timeline-bar.observado,.timeline-bar.observado{background:#B91C1C!important;color:#FFFFFF!important}
+.event.pausado .progress span,.event.observado .progress span{background:#B91C1C!important}
+.trabajo-estado.pendiente_cierre,
+#trabajos .trabajo-estado.pendiente_cierre,
+.work-state.pendiente_cierre,
+.trabajo-cal-item.pendiente_cierre,
+#trabajos .trabajo-cal-item.pendiente_cierre,
+.work-event.pendiente_cierre,
+.event.pendiente_cierre{background:#EDE9FE!important;color:#5B21B6!important;border-left-color:#6D28D9!important}
+.trabajo-cal-item.pendiente_cierre :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.pendiente_cierre :is(b,small,em,span:not(.progress span)),.work-event.pendiente_cierre :is(b,small,em,span:not(.progress span)),.event.pendiente_cierre :is(b,small,em,span:not(.progress span)){color:#5B21B6!important}
+.trabajo-timeline-bar.pendiente_cierre,#trabajos .trabajo-timeline-bar.pendiente_cierre,.timeline-bar.pendiente_cierre{background:#6D28D9!important;color:#FFFFFF!important}
+.event.pendiente_cierre .progress span{background:#6D28D9!important}
+.trabajo-estado.cerrado,
+#trabajos .trabajo-estado.cerrado,
+.work-state.cerrado,
+.trabajo-cal-item.cerrado,
+#trabajos .trabajo-cal-item.cerrado,
+.work-event.cerrado,
+.event.cerrado{background:#DCFCE7!important;color:#166534!important;border-left-color:#15803D!important}
+.trabajo-cal-item.cerrado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.cerrado :is(b,small,em,span:not(.progress span)),.work-event.cerrado :is(b,small,em,span:not(.progress span)),.event.cerrado :is(b,small,em,span:not(.progress span)){color:#166534!important}
+.trabajo-timeline-bar.cerrado,#trabajos .trabajo-timeline-bar.cerrado,.timeline-bar.cerrado{background:#15803D!important;color:#FFFFFF!important}
+.event.cerrado .progress span{background:#15803D!important}
+.trabajo-estado.cancelado,
+#trabajos .trabajo-estado.cancelado,
+.work-state.cancelado,
+.trabajo-cal-item.cancelado,
+#trabajos .trabajo-cal-item.cancelado,
+.work-event.cancelado,
+.event.cancelado{background:#E2E8F0!important;color:#334155!important;border-left-color:#475569!important}
+.trabajo-cal-item.cancelado :is(b,small,em,span:not(.progress span)),#trabajos .trabajo-cal-item.cancelado :is(b,small,em,span:not(.progress span)),.work-event.cancelado :is(b,small,em,span:not(.progress span)),.event.cancelado :is(b,small,em,span:not(.progress span)){color:#334155!important}
+.trabajo-timeline-bar.cancelado,#trabajos .trabajo-timeline-bar.cancelado,.timeline-bar.cancelado{background:#475569!important;color:#FFFFFF!important}
+.event.cancelado .progress span{background:#475569!important}
+  .chip.process:before{background:#1D4ED8!important}.chip.closed:before{background:#15803D!important}.chip.pending:before{background:#6D28D9!important}.chip.observed:before{background:#B91C1C!important}
+  body.mm-dark :is(.detail-field label,.detail-section h3,.detail-head h2,.work-info,.trabajo-meta,.trabajo-day-number){color:var(--tinta41)!important}
+  @media(max-width:760px){
+   #irTecnico43 :is(button,select),#supervisorNav button,.trabajo-actions button {min-height:44px!important}
+   :is(.trabajo-card,.work-card,.panel,.metric){min-width:0;overflow-wrap:anywhere}
+   .table-wrap{max-width:100%;overflow-x:auto}
+  }
+ }
+}
