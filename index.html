@@ -1075,7 +1075,38 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 .slots49 span{display:grid;gap:3px;text-align:center;background:#edf2f9;color:#364a68;border-radius:10px;padding:9px 2px;font-size:16px}
 .slots49 .ok49{background:#d5f8ed;color:#075a42}.slots49 .go49{background:#164dba;color:white}.slots49 .miss49{background:#ffe2dc;color:#932521}
 @media(max-width:560px){.panel49 button.success{width:100%}.panel49{padding:10px}}
-</style></head>
+</style><style>
+.g50{--az50:#123258;--f50:#fff;--line50:#d7e2ef;--soft50:#eff5fb;--good50:#056853;--warn50:#aa391b;background:var(--soft50);color:var(--az50);border-radius:18px;padding:clamp(10px,2vw,24px);font-size:17px;line-height:1.42;max-width:1400px;margin:auto}
+.mm-dark .g50{--az50:#f1f6ff;--f50:#16283b;--soft50:#0d1c2c;--line50:#35506e;--good50:#67e7b3;--warn50:#ffab91}
+.g50 [hidden]{display:none!important}
+.g50 .top50,.g50 .tools50,.g50 .row50{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.g50 .top50{background:#102d50;color:white;padding:18px;border-radius:14px}
+.g50 .top50 :is(h2,small,label){color:white!important;background:none;margin:0}
+.g50 .top50 h2:before,.g50 .top50 h2:after{display:none}
+.g50 .top50 h2{font-size:28px!important;padding:0;margin-top:4px}
+.g50 .tools50{justify-content:flex-start;align-items:flex-end}
+.g50 .switch50{margin:14px 0}
+.g50 button,.g50 input{min-height:44px;font-size:16px!important;max-width:100%}
+.g50 .switch50 button[aria-pressed=false]{background:var(--f50)!important;color:var(--az50)!important;border:1px solid var(--line50)!important}
+.g50 .metrics50{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g50 article,.g50 .card50{min-width:0;border:1px solid var(--line50);border-radius:14px;background:var(--f50);padding:16px}
+.g50 article strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.g50 .card50{margin:14px 0;overflow-wrap:anywhere}
+.g50 :is(p,small,td,th){font-size:16px!important;line-height:1.45}
+.g50 small{display:block}.g50 h3{margin:0 0 10px;font-size:20px!important}
+.g50 .ok50{color:var(--good50)!important}.g50 .warn50{color:var(--warn50)!important}
+.g50 .line50{border-top:1px solid var(--line50);padding:12px 0}
+.g50 progress{width:100%;height:10px;accent-color:#108f74}
+.g50 .grid50{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:14px 0}
+.g50 .grid50 button{display:grid;gap:2px;place-items:center;color:var(--az50)!important;background:var(--soft50)!important;border:1px solid var(--line50)!important;padding:6px 1px!important;min-width:0;min-height:64px}
+.g50 .grid50 button[aria-pressed=true]{background:#114fa6!important;color:white!important}
+.g50 .grid50 button span{font-size:14px;line-height:1.1}
+.g50 .grid50 button.hay50{border-bottom:4px solid #18ac91!important}
+.g50 .tabla50{display:grid;grid-template-columns:2fr 1fr .75fr .7fr .9fr 1.1fr;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+.g50 .tabla50 i{display:none;font-style:normal}
+@media(max-width:840px){.g50 .metrics50,.g50 .tabla50{grid-template-columns:repeat(2,minmax(0,1fr))}.g50 .tabla50 i{display:block;font-size:14px}.g50 .tit50{display:none}.g50 article,.g50 .card50{padding:10px}.g50 .grid50{gap:3px}.g50 .switch50 button{flex:1}.g50 .tabla50 b{font-size:16px}.g50 .grid50 button span{font-size:12px}}
+</style>
+</head>
 <body>
 <div id="progreso45" hidden>
  <div class="reporte46">
@@ -1111,13 +1142,14 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 })();
 </script>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 02.01.2027 · T49</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 02.01.2027 · T50</small></div></div>
 <main id="appView" class="hidden">
-<div id="supervisorView">
+<div hidden id="portal50"></div><div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
 <div class="panel supervisor-shell"><button type="button" id="btnToggleSupervisorMenu" class="supervisor-menu-toggle" aria-expanded="true" aria-controls="supervisorNav" onclick="toggleMenuSupervisor()"><span class="menu-toggle-icon" aria-hidden="true">☰</span><span class="menu-toggle-label">Ocultar menú</span></button><nav id="supervisorNav" class="tabs supervisor-nav" aria-label="Menú principal del supervisor">
  <details class="nav-group" open><summary>Operaciones</summary><div class="nav-group-items">
   <button type="button" class="active" onclick="abrirTab('mmPanel',this)">▥ Panel principal</button>
+  <button type="button" onclick="abrirTab('gestion50',this)">▤ Gerencia</button>
   <button type="button" id="mmDiaNav" onclick="abrirTab('dia',this)">▦ Asistencia</button>
   <button type="button" onclick="abrirTab('historial',this)">◷ Historial</button>
   <button type="button" onclick="abrirTab('incidencias',this)">⚑ Incidencias</button>
@@ -1139,7 +1171,13 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
   <a class="nav-public-link" href="./calendario-publico.html" target="_blank" rel="noopener">↗ Calendario público</a>
  </div></details>
 </nav>
-<section id="mmPanel" class="tab active">
+<section class="tab" id="gestion50"><div class="g50" id="panel50">
+<div class="top50"><div><small>MOVILMAX &nbsp; / &nbsp; SOLO LECTURA</small><h2>Gerencia</h2></div>
+<div class="tools50"><label>Mes de consulta<input id="mes50" type="month" min="2000-01" max="2100-12" onchange="ver50()"></label><button type="button" onclick="ver50()">Actualizar</button></div></div>
+<div class="tools50 switch50"><button id="r50" type="button" aria-pressed="true" onclick="modo50(false)">Resumen mensual</button><button type="button" id="c50" aria-pressed="false" onclick="modo50(true)">Calendario de trabajos</button></div>
+<p role="status" id="estado50"></p><div id="res50"></div><div hidden id="agenda50"></div>
+</div>
+</section><section id="mmPanel" class="tab active">
 <h2>Panel de operaciones</h2>
 <div class="controls">
 <div class="field"><label for="mmDesde">Desde</label><input id="mmDesde" type="date"></div>
@@ -1167,7 +1205,14 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 <p class="note" id="total46" aria-live="polite">Consultando guardias…</p>
 <div class="table-wrap" style="max-height:460px;overflow:auto"><table><thead><tr><th>Técnico</th><th>Fecha</th><th>Día</th><th>Resultado</th><th>Revisión</th><th>Registro local</th><th>Validación local</th><th>Observación</th><th>Revisión del supervisor</th></tr></thead><tbody id="dias46"></tbody></table></div>
 </section>
-<section id="personal" class="tab"><h2>Gestión del personal</h2><p class="note">Administra técnicos y personal administrativo. Cada módulo se habilita por separado; desactivar un módulo no elimina historiales ni cuentas.</p><div class="controls"><div class="field grow"><label>Nuevo técnico</label><input id="nuevo" placeholder="Nombre completo"></div><button type="button" onclick="agregarTecnico()">Agregar técnico</button></div><div id="listaPersonal"></div><div id="listaTecnicosInactivos"></div>
+<section id="personal" class="tab"><h2>Gestión del personal</h2><details class="panel" id="admin50" ontoggle="if(this.open)cuentas50()"><summary style="cursor:pointer;font-weight:750">Accesos de Gerencia · Solo lectura</summary>
+<p>Esta cuenta ve el resumen de todo el equipo y el calendario. Entrega el usuario completo y la contraseña por un canal privado.</p>
+<form class="controls" onsubmit="alta50(event)">
+<label class="field">Usuario · gerencia.<input id="alias50" required pattern="[a-z0-9][a-z0-9_\-]{2,23}" placeholder="ej. direccion" autocomplete="off"></label>
+<label class="field">Contraseña · mínimo 12 caracteres<input type="password" id="clave50" autocomplete="new-password" required minlength="12" maxlength="72"></label>
+<button id="crear50" type="submit">Crear cuenta de Gerencia</button></form>
+<p role="status" id="msg50"></p><div id="usuarios50"></div></details>
+<p class="note">Administra técnicos y personal administrativo. Cada módulo se habilita por separado; desactivar un módulo no elimina historiales ni cuentas.</p><div class="controls"><div class="field grow"><label>Nuevo técnico</label><input id="nuevo" placeholder="Nombre completo"></div><button type="button" onclick="agregarTecnico()">Agregar técnico</button></div><div id="listaPersonal"></div><div id="listaTecnicosInactivos"></div>
 <hr style="border:0;border-top:1px solid #e5ebf1;margin:20px 0">
 <h3>Perfiles de técnicos y tallas de EPP</h3><p class="note">Consulta y actualiza los datos y tallas de cada técnico. Casco y guantes se controlan como EPP genéricos: tiene / no tiene.</p><div id="perfilesTecnicosAdmin"><p class="note">Cargando perfiles...</p></div>
 <h3>Personal administrativo y cargos</h3>
@@ -1559,6 +1604,87 @@ async function iniciarSesion(){
  finally{if(boton)boton.disabled=false;}
 }
 async function cerrarSesion(){await sb.auth.signOut();location.reload()}
+var version50=0,datos50=null,dia50='';
+function modo50(cal){
+ $('agenda50').hidden=!cal;$('res50').hidden=cal;
+ $('r50').setAttribute('aria-pressed',String(!cal));$('c50').setAttribute('aria-pressed',String(cal));
+}
+function pintar50(d){
+ const {asistencia:a,guardias:g,sla:s,agenda:j}=d;
+ const sum=(rs,k)=>rs.reduce((n,x)=>n+x[k],0);
+ const averias=j.filter(x=>/aver[ií]a|corte de fibra/i.test(x.tipo)&&x.estado!=='cancelado');
+ const atendidas=averias.filter(x=>['pendiente_cierre','cerrado'].includes(x.estado)).length;
+ const met=(titulo,n,nota)=>'<article>'+titulo+'<strong>'+n+'</strong><small>'+nota+'</small></article>';
+ const bar=(n,t)=>t?'<progress aria-label="Cumplimiento" max="'+t+'" value="'+n+'"></progress>':'';
+ const sla=s.total?(100*s.cumplen/s.total).toFixed(1).replace(/\.0$/,'')+'%':'—';
+ const col=(n,v)=>'<span class="'+(n?'warn50':'ok50')+'">'+v+'</span>';
+ const cols=['Técnico','Estado','Asistió','Faltas','Tardanzas','Acumulado'];
+ const fila=x=>{
+ const pendiente=x.pendientes+x.sin_registro;
+ const estado=x.faltas?col(true,'Con faltas'):pendiente?'Por revisar':x.validados?col(false,'Al día'):'Sin datos';
+ const campos=['<b>'+esc(x.nombre)+'</b>',estado+(x.pendientes?'<small>'+x.pendientes+' sin aprobar</small>':'')+(x.sin_registro?'<small>'+x.sin_registro+' sin registro</small>':''),x.presentes,col(x.faltas,x.faltas),x.tardes,fmtMin(x.minutos)];
+ return '<div class="tabla50 line50">'+campos.map((v,i)=>'<span>'+(i?'<i>'+cols[i]+'</i>':'')+v+'</span>').join('')+'</div>';
+ };
+ const fecha=f=>f.slice(8)+'/'+f.slice(5,7);
+ $('res50').innerHTML='<div class="metrics50">'+met('En guardia',new Set(g.map(x=>x.nombre)).size,'Técnicos del mes')+met('SLA ON CALL',sla,s.total?s.cumplen+' de '+s.total+' dentro del SLA'+bar(s.cumplen,s.total):'Sin intervenciones evaluables')+met('Averías atendidas',atendidas,averias.length-atendidas+' por atender o en curso')+met('Faltas',sum(a,'faltas'),sum(a,'presentes')+' asistencias validadas')+'</div>'+
+ '<div class="card50"><div class="row50"><h3>Guardias del mes</h3><b>'+sum(g,'cumplidas')+' días cumplidos · '+sum(g,'incumplidas')+' incumplidos</b></div>'+
+ (g.map(x=>'<div class="line50"><div class="row50"><b>'+esc(x.nombre)+'</b><span>'+fecha(x.desde)+' – '+fecha(x.hasta)+(x.desde<=d.hoy&&x.hasta>=d.hoy?' · De guardia hoy':'')+'</span></div>'+x.cumplidas+' cumplidas · '+col(x.incumplidas,x.incumplidas+' incumplidas')+' · '+x.pendientes+' por validar'+bar(x.cumplidas,x.cumplidas+x.incumplidas+x.pendientes)+'</div>').join('')||'<p>Sin guardias asignadas para el mes.</p>')+'</div>'+
+ '<div class="card50"><div class="row50"><h3>Asistencia por técnico</h3><b>'+fmtMin(sum(a,'minutos'))+' de tardanza total</b></div><div class="tabla50 tit50">'+cols.map(c=>'<b>'+c+'</b>').join('')+'</div>'+a.map(fila).join('')+'<small>Al día indica registros aprobados sin faltas ni días laborables anteriores sin registrar. Las tardanzas se muestran aparte. Los días sin registro no cuentan como faltas.</small></div>'+
+ '<small>Las averías del calendario se consideran atendidas al finalizar el trabajo técnico o cerrarlo. El SLA se calcula por intervención de guardia, desde la medición hasta el cierre NOC.</small>';
+}
+function calendario50(dia){
+ const d=datos50;if(!d)return;
+ const m=$('mes50').value,primero=new Date(m+'-01T12:00Z'),n=new Date(Date.UTC(primero.getUTCFullYear(),primero.getUTCMonth()+1,0)).getUTCDate();
+ dia50=dia||((d.hoy.startsWith(m)&&d.hoy)||d.agenda[0]?.fecha||m+'-01');
+ const estados={pendiente_aceptacion:'Por aceptar',aceptado:'Aceptado',en_ejecucion:'En proceso',pausado:'En pausa',pendiente_cierre:'Por validar',cerrado:'Cerrado',reprogramado:'Reprogramado',observado:'Observado',cancelado:'Cancelado'};
+ const dias=Array.from({length:n},(_,i)=>{
+ const f=m+'-'+String(i+1).padStart(2,'0'),cuenta=d.agenda.filter(x=>x.fecha===f).length;
+ return '<button type="button" class="'+(cuenta?'hay50':'')+'" aria-label="'+f+' · '+cuenta+' trabajos" aria-pressed="'+(dia50===f)+'" onclick="calendario50(\''+f+'\')"><b>'+ (i+1)+'</b><span>'+(cuenta?'● '+cuenta:'')+'</span></button>';
+ }).join('');
+ const jobs=d.agenda.filter(x=>x.fecha===dia50);
+ $('agenda50').innerHTML='<div class="card50"><div class="row50"><h3>Trabajos programados</h3><b>'+d.agenda.length+' en el mes</b></div><div class="grid50">'+['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(x=>'<b>'+x+'</b>').join('')+'<span></span>'.repeat((primero.getUTCDay()+6)%7)+dias+'</div><small>Selecciona un día. El punto indica cuántos trabajos hay.</small></div>'+
+ '<div class="card50"><h3>'+esc(new Date(dia50+'T12:00Z').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}))+'</h3>'+
+ (jobs.map(x=>'<div class="line50"><div class="row50"><b>'+esc([x.inicio,x.fin_hora].filter(Boolean).join(' – ')||'Sin hora')+' · '+esc(x.tipo||'Trabajo')+'</b><strong>'+esc(estados[x.estado]||x.estado)+'</strong></div>'+esc([x.codigo,x.cliente,x.ubicacion].filter(Boolean).join(' · '))+'<small>Equipo · '+esc(x.equipo||'Por asignar')+'</small></div>').join('')||'Sin trabajos programados.')+'</div>';
+}
+async function ver50(){
+ const v=++version50;
+ const m=$('mes50').value||fechaEnZona('America/Lima').slice(0,7);$('mes50').value=m;
+ $('estado50').textContent='Consultando el mes…';datos50=null;$('res50').textContent=$('agenda50').textContent='';
+ try{
+ const {data,error}=await sb.rpc('panel50',{mes:m+'-01'});
+ if(v!==version50)return;
+ if(error)throw error;
+ datos50=data;pintar50(data);calendario50(dia50.startsWith(m)?dia50:null);$('estado50').textContent='';
+ }catch(e){if(v===version50){$('estado50').textContent=e.code==='42501'?'Acceso a Gerencia desactivado.':'No se pudo consultar el mes. Pulsa Actualizar.'}}
+}
+async function entrar50(){
+ rolActual='gerencia';perfilActual=null;
+ for(const id of ['supervisorView','tecnicoView','techCambiarClave','loginView'])$(id).classList.add('hidden');
+ $('appView').classList.remove('hidden');$('userBar').hidden=false;$('userEmail').textContent='Gerencia';
+ $('portal50').appendChild($('panel50'));$('portal50').hidden=false;
+ await ver50();
+}
+async function cuentas50(destino=null,habilitar=null){
+ if(rolActual!=='supervisor')return;
+ try{
+ const {data,error}=await sb.rpc('cuentas50',{destino,habilitar});if(error)throw error;
+ $('usuarios50').innerHTML=data.map(x=>'<label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input type="checkbox" style="width:auto" '+(x.activo?'checked':'')+' onchange="this.disabled=true;cuentas50(\''+x.uid+'\',this.checked)"> '+esc(x.usuario)+' · '+(x.activo?'Acceso activo':'Desactivado')+'</label>').join('')||'Aún no hay cuentas de Gerencia.';
+ }catch(e){$('msg50').textContent='No se pudo consultar o cambiar el acceso. Vuelve a abrir esta sección.';$('usuarios50').textContent=''}
+}
+async function alta50(e){
+ e.preventDefault();if(rolActual!=='supervisor'||$('crear50').disabled)return;
+ $('crear50').disabled=true;$('msg50').textContent='Creando cuenta…';
+ try{
+ const {data,error}=await sb.functions.invoke('alta-gerencia',{body:{alias:$('alias50').value.trim(),password:$('clave50').value}});
+ if(error||!data?.usuario)throw Error(data?.fallo||'No se pudo confirmar el alta. Revisa la lista de cuentas.');
+ $('msg50').textContent='Cuenta creada · '+data.usuario;$('alias50').value='';
+ }catch(err){$('msg50').textContent=err.message}
+ finally{$('clave50').value='';$('crear50').disabled=false;await cuentas50()}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(rolActual==='gerencia'&&!document.hidden)ver50();
+});
+
 async function iniciarApp(){const {data:{session}}=await sb.auth.getSession();if(session)await mostrarApp(session)}
 let mmSesionAsistencia=null;
 function pausaAcceso38(texto){
@@ -1583,6 +1709,7 @@ async function mostrarApp(session){
  mmSesionAsistencia=session;
  const {data:profile,error:profileError}=await sb.from('usuarios_app').select('rol,tecnico_id,usuario,debe_cambiar_clave,activo').eq('auth_user_id',session.user.id).maybeSingle();
  if(profileError)return pausaAcceso38('No se pudo consultar el perfil. Reintenta sin restablecer la contraseña.');
+ if(!profile&&/^gerencia[.][a-z0-9_-]+@acceso[.]movilmax[.]pe$/.test(session.user.email||''))return entrar50();
  if(!profile||profile.activo!==true){await sb.auth.signOut();$('loginView').classList.remove('hidden');$('appView').classList.add('hidden');return msg('loginMsg','Tu cuenta no tiene un perfil activo en MOVILMAX.',true)}
  $('techCambiarClave').classList.add('hidden');
  perfilActual=profile;rolActual=profile.rol;$('userEmail').textContent=profile.usuario||session.user.email;if(rolActual==='supervisor')await cargarConfiguracionSistemaBase();
@@ -1662,7 +1789,7 @@ async function abrirTab(id,b){if(b&&b.closest('.nav-group'))b.closest('.nav-grou
   menu.scrollIntoView({block:'start'});
   menu.focus({preventScroll:true});
  }
- if(id==='mmPanel')cargarPanelMM();if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')await generar45(consultar46,b);if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();cargarGestionPerfilesSupervisor();}if(id==='validaciones')cargarValidaciones();if(id==='configuraciones'){const lista=$('trabajosTiposAdminLista');if(lista)lista.innerHTML='<p class="note">Cargando tipos de trabajo...</p>';try{await cargarTiposTrabajos()}catch(e){mensajeTiposTrabajo('No se pudieron cargar los tipos: '+(e.message||e),true)}cargarConfiguracionesSistema();}if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
+ if(id==='gestion50')ver50();if(id==='mmPanel')cargarPanelMM();if(id==='historial')buscarHistorial();if(id==='incidencias')listarIncidencias();if(id==='horas'){cargarTecnicosGuardiaFecha();listarHorasExtra();cargarRevisionHoras();}if(id==='guardias'){listarGuardias();listarControlDiario();}if(id==='resumen')await generar45(consultar46,b);if(id==='personal'){renderPersonal();cargarTecnicosInactivos();cargarPersonalAdministrativo();cargarEstadoCuentasTecnicos();cargarFeriados();cargarDiasAutomaticos();cargarGestionPerfilesSupervisor();}if(id==='validaciones')cargarValidaciones();if(id==='configuraciones'){const lista=$('trabajosTiposAdminLista');if(lista)lista.innerHTML='<p class="note">Cargando tipos de trabajo...</p>';try{await cargarTiposTrabajos()}catch(e){mensajeTiposTrabajo('No se pudieron cargar los tipos: '+(e.message||e),true)}cargarConfiguracionesSistema();}if(id==='trabajos')cargarTrabajos();if(id==='reporteTrabajos')cargarTrabajos()}
 function opcionesEstado(v){return ['','Asistió','Falta','Permiso','Descanso','Vacaciones','Feriado'].map(x=>`<option ${x===v?'selected':''} value="${x}">${x||'Seleccionar'}</option>`).join('')}
 window.mmAsistenciaConsultaId=window.mmAsistenciaConsultaId||0;
 // Límite de espera para impedir que una petición a Supabase deje la vista bloqueada.
@@ -3276,7 +3403,7 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
    const box=$('cuentasMsg');
    box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
    const enlace=document.createElement('a');
-   enlace.href='./index.html?v=T49';enlace.textContent='Acceso actualizado · T49';enlace.target='_blank';enlace.rel='noopener';
+   enlace.href='./index.html?v=T50';enlace.textContent='Acceso actualizado · T50';enlace.target='_blank';enlace.rel='noopener';
    box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
