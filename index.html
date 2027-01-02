@@ -1048,6 +1048,24 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 #pendientes47 img{display:block;width:auto;max-width:100%;max-height:420px;margin:10px auto}
 #pendientes47 .controls{flex-wrap:wrap}
 </style>
+<style>
+#grupos48,.fila48{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+#grupos48 button{flex:1 1 auto;min-height:44px}
+#grupos48 button:not([aria-pressed=true]){background:var(--papel41,#fff)!important;color:var(--tinta41,#142e47)!important;border:1px solid var(--linea41,#b4c3d1)!important}
+#grupos48 [aria-pressed=true]{box-shadow:inset 0 -4px #11bd9d!important}
+#techTrabajosPanel [hidden]{display:none!important}
+#listaMisTrabajos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,405px),1fr));gap:14px;align-items:start}
+#listaMisTrabajos article{min-width:0;overflow-wrap:anywhere;padding:16px;border-radius:15px;border-left:5px solid #4278bd}
+#listaMisTrabajos article[data-grupo=aceptar]{border-left-color:#df892c}
+#listaMisTrabajos article[data-grupo=revision]{border-left-color:#9864bd}
+#listaMisTrabajos article[data-grupo=archivo]{border-left-color:#2d927b}
+#listaMisTrabajos h3{margin:6px 0;font-size:1.15rem}
+#listaMisTrabajos summary{cursor:pointer;font-weight:700;padding:12px 0}
+#listaMisTrabajos button{min-height:44px;white-space:normal}
+#listaMisTrabajos input,#listaMisTrabajos textarea{max-width:100%;width:100%;box-sizing:border-box}
+#listaMisTrabajos details{border-top:1px solid var(--linea41,#c5d2df);margin-top:10px}
+#listaMisTrabajos .fila48 button{flex:auto}
+</style>
 </head>
 <body>
 <div id="progreso45" hidden>
@@ -1084,7 +1102,7 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
 })();
 </script>
 <div id="instalarAyuda" role="dialog" aria-modal="true" aria-labelledby="installTitle"><div class="install-card"><h2 id="installTitle">Instalar MOVILMAX en tu celular</h2><p id="installTexto" class="note">Puedes agregar esta aplicación a la pantalla principal para abrirla como una app.</p><ol id="installPasos"><li>Abre esta aplicación desde Chrome.</li><li>Toca el menú de tres puntos (⋮).</li><li>Elige <b>Instalar aplicación</b> o <b>Agregar a pantalla principal</b>.</li><li>Confirma la instalación.</li></ol><div class="actions"><button type="button" class="secondary" onclick="cerrarAyudaInstalacion()">Cerrar</button></div></div></div>
-<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 30.12.2026 · T47</small></div></div>
+<div id="loginView" class="login-wrap"><div class="panel"><img class="login-logo" src="icons/logo.png" alt="MOVILMAX"><h2 style="text-align:center">Acceso MOVILMAX</h2><div class="field" style="margin:12px 0"><label>Usuario o correo electrónico</label><input id="email" type="text" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="jaime.enriquez o correo@movilmax.pe"></div><div class="field" style="margin:12px 0"><label>Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="Contraseña" autocapitalize="none" spellcheck="false"><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input style="width:20px;height:20px" type="checkbox" id="mostrar38" onchange="$('password').type=this.checked?'text':'password'"> Mostrar contraseña</label></div><button type="button" style="width:100%;margin-top:8px" onclick="iniciarSesion()">Ingresar</button><div id="loginMsg" class="message" role="status"></div><div id="reintento38" hidden><button type="button" onclick="iniciarApp()">Reintentar acceso</button> <button type="button" onclick="cerrarSesion()">Salir</button></div><p class="note">Ingresa con tu usuario asignado o con tu correo de supervisor. Cada perfil verá únicamente sus funciones autorizadas.</p><small>Versión 02.01.2027 · T48</small></div></div>
 <main id="appView" class="hidden">
 <div id="supervisorView">
 <div class="cards"><div class="metric"><span>Técnicos activos</span><strong id="mTotal">6</strong></div><div class="metric"><span id="mAsistieronLabel">Asistieron hoy</span><strong id="mAsistieron">0</strong></div><div class="metric"><span id="mTardeLabel">Tardanzas hoy</span><strong id="mTarde">0</strong></div><div class="metric"><span id="mFaltaLabel">Faltas hoy</span><strong id="mFalta">0</strong></div></div>
@@ -1408,16 +1426,23 @@ body.mm-dark #tecnicoView{--surface:#172c32;--track:#334950;--edge:#365258;--qui
  
 </div>
 <div id="techTrabajosPanel" class="panel tech-module">
- <h2>Mis trabajos asignados</h2>
- <p class="note">El trabajo se comparte con todo el equipo: basta que un técnico lo acepte para que quede aceptado para todos. Cualquier integrante puede actualizar el estado común a Iniciado, Pendiente o Finalizado y enviar comentarios. No hay aceptación individual ni edición de etapas.</p>
- <div class="trabajo-toolbar" style="align-items:end">
-  <div class="field"><label>Ver trabajos</label><select id="techTrabajoPeriodo" onchange="filtrarMisTrabajos()"><option value="todos">Todos los trabajos</option><option value="dia">Diario</option><option value="semana">Semanal</option><option value="mes">Mensual</option><option value="rango">Rango personalizado</option></select></div>
-  <div class="field"><label>Desde</label><input type="date" id="techTrabajoDesde" onchange="filtrarMisTrabajos()" disabled></div>
-  <div class="field"><label>Hasta</label><input type="date" id="techTrabajoHasta" onchange="filtrarMisTrabajos()" disabled></div>
-  <div class="field"><label>Buscar</label><input id="techTrabajoBuscar" placeholder="Código, cliente, zona..." oninput="filtrarMisTrabajos()"></div>
-  <button type="button" class="secondary" onclick="cargarTrabajos()">Actualizar</button>
+ <h2>Mis trabajos</h2>
+ <div id="grupos48" aria-label="Estado de mis trabajos">
+ <button type="button" onclick="grupo48('activos')" data-vista="activos" aria-pressed="true">Activos</button>
+ <button type="button" onclick="grupo48('aceptar')" data-vista="aceptar">Por aceptar</button>
+ <button type="button" onclick="grupo48('curso')" data-vista="curso">En curso</button>
+ <button type="button" onclick="grupo48('revision')" data-vista="revision">Por validar</button>
+ <button type="button" onclick="grupo48('archivo')" data-vista="archivo">Historial</button>
+ <button type="button" onclick="grupo48('todos')" data-vista="todos">Todos</button>
  </div>
- <p class="note" id="techTrabajoConteo">Mostrando todos tus trabajos asignados.</p>
+ <div class="filtros35">
+ <label>Buscar<input type="search" id="techTrabajoBuscar" placeholder="Código, cliente o zona" oninput="filtrarMisTrabajos()"></label>
+ <label>Fecha<select id="techTrabajoPeriodo" onchange="filtrarMisTrabajos()"><option value="todos">Todas las fechas</option><option value="dia">Hoy</option><option value="semana">Esta semana</option><option value="mes">Este mes</option><option value="rango">Elegir fechas</option></select></label>
+ <label id="desde48" hidden>Desde<input type="date" id="techTrabajoDesde" onchange="filtrarMisTrabajos()"></label>
+ <label id="hasta48" hidden>Hasta<input type="date" id="techTrabajoHasta" onchange="filtrarMisTrabajos()"></label>
+ <button type="button" class="secondary" onclick="cargarTrabajos()">Actualizar</button>
+ </div>
+ <p id="techTrabajoConteo" role="status"></p>
  <div id="techTrabajosMsg" class="message" role="status" aria-live="polite"></div>
  <div id="listaMisTrabajos" class="trabajo-lista"><p class="note">Cargando trabajos asignados…</p></div>
 </div>
@@ -1466,6 +1491,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 function abrirModuloTecnico(modulo,boton,clase){
  if(modulo==='envios')iniciar47(clase);
+ if(modulo==='trabajos'&&rolActual==='tecnico'&&!trabajosCargando)cargarTrabajos();
  $('seccion43').value=modulo;
  $('marcar43').setAttribute('aria-pressed',String(modulo==='asistencia'));
  $('guardia43').setAttribute('aria-pressed',String(modulo==='guardias'));
@@ -3131,7 +3157,7 @@ async function administrarCuentaTecnico(tecnicoId,accion,activo){
    const box=$('cuentasMsg');
    box.innerHTML='<div></div><input id="temporal37" type="password" aria-label="Clave temporal" readonly autocomplete="off"><button type="button">Mostrar clave</button> <button type="button">Copiar clave</button> <button type="button">Cerrar</button><p role="status">Entrega en privado el usuario y la última clave. Para cambiarla, abre el acceso actualizado en el celular.</p>';
    const enlace=document.createElement('a');
-   enlace.href='./index.html?v=T47';enlace.textContent='Acceso actualizado · T47';enlace.target='_blank';enlace.rel='noopener';
+   enlace.href='./index.html?v=T48';enlace.textContent='Acceso actualizado · T48';enlace.target='_blank';enlace.rel='noopener';
    box.appendChild(enlace);
    box.querySelector('div').textContent='Usuario de acceso · '+(data.usuario||usuarioEsperadoTecnico(tecnicoId));
    const campo=$('temporal37'),[ver,copiar,cerrar]=box.querySelectorAll('button');
@@ -3218,30 +3244,166 @@ function trabajoEstadoClase(e){return ['cerrado','pendiente_cierre','observado',
 function trabajoFechaHora(fecha,hora){return `${fecha||''}${hora?' · '+String(hora).slice(0,5):''}`}
 function nombresEquipoTrabajo(ids){return (ids||[]).map(id=>tecnicos.find(t=>String(t.id)===String(id))?.nombre||('Técnico #'+id)).join(', ')}
 function pintarSelectorTecnicosTrabajo(){const activos=(tecnicos||[]).filter(t=>t.activo!==false),box=$('trabajoTecnicosSelect');if(box)box.innerHTML=activos.map(t=>`<label><input type="checkbox" value="${t.id}" class="trabajo-tech-check"> ${esc(t.nombre)} <small>(${esc(t.pais||'Perú')})</small></label>`).join('')||'<span class="note">No hay técnicos activos.</span>';const filtro=$('trabajoFiltroTecnico');if(filtro){const actual=filtro.value;filtro.innerHTML='<option value="">Todos los técnicos</option>'+activos.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');filtro.value=actual}}
-async function prepararRealtimeTrabajos(){if(trabajosCanalRealtime)return;const refrescar=()=>{if(rolActual!=='supervisor'&&rolActual!=='tecnico')return;if(rolActual==='supervisor'&&!$('trabajos')?.classList.contains('active'))return;if(trabajosRefreshTimer)clearTimeout(trabajosRefreshTimer);trabajosRefreshTimer=setTimeout(()=>{trabajosRefreshTimer=null;cargarTrabajos()},450);};trabajosCanalRealtime=sb.channel('movilmax-trabajos-live').on('postgres_changes',{event:'*',schema:'public',table:'trabajos'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_asignaciones'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_comentarios'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_evidencias'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_control_tecnico'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_etapas'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_reprogramaciones'},refrescar).subscribe();}
-function renderTarjetaTrabajoTecnico(t,equipo,etapas,comentarios){
- const estado=t.estado||'pendiente_aceptacion';
- const etiquetas={pendiente_aceptacion:'Pendiente de aceptación',aceptado:'Aceptado',en_ejecucion:'Iniciado',pausado:'Pendiente',observado:'Pendiente',pendiente_cierre:'Finalizado · por validar',cerrado:'Cerrado',reprogramado:'Pendiente de aceptación',cancelado:'Cancelado'};
- let acciones='';
- if(['pendiente_aceptacion','reprogramado'].includes(estado)) acciones=`<button type="button" class="success" onclick="accionTrabajoTecnico('${t.id}','aceptar')">Aceptar trabajo</button>`;
- else if(estado==='aceptado') acciones=`<button type="button" class="success" onclick="accionTrabajoTecnico('${t.id}','iniciar')">▶ Iniciar</button>`;
- else if(estado==='en_ejecucion') acciones=`<button type="button" class="secondary" onclick="accionTrabajoTecnico('${t.id}','pausar')">Marcar pendiente</button><button type="button" class="success" onclick="accionTrabajoTecnico('${t.id}','finalizar')">✓ Finalizar</button>`;
- else if(['pausado','observado'].includes(estado)) acciones=`<button type="button" class="success" onclick="accionTrabajoTecnico('${t.id}','reanudar')">▶ Continuar / Iniciar</button><button type="button" class="success" onclick="accionTrabajoTecnico('${t.id}','finalizar')">✓ Finalizar</button>`;
- else if(estado==='pendiente_cierre') acciones='<span class="trabajo-estado pendiente_cierre">Finalizado · esperando validación del supervisor</span>';
- else if(estado==='cerrado') acciones='<span class="trabajo-estado cerrado">Trabajo cerrado por supervisor</span>';
- else if(estado==='cancelado') acciones='<span class="trabajo-estado">Trabajo cancelado</span>';
- const historial=(comentarios||[]).map(c=>`<p class="note">${esc(new Date(c.created_at).toLocaleString('es-PE'))} · ${esc(c.mensaje)}</p>`).join('');
- const estadoVisible=etiquetas[estado]||estado;
- return `<article class="trabajo-card" data-tech-job="${esc(t.id)}"><div class="actions" style="justify-content:space-between;align-items:center"><h3>${esc(t.codigo)} · ${esc(t.cliente||t.tipo)}</h3><span class="trabajo-estado ${trabajoEstadoClase(estado)}">${esc(estadoVisible)}</span></div><div class="trabajo-meta"><b>Fecha:</b> ${esc(trabajoFechaHora(t.fecha_programada,t.hora_inicio_programada))}<br><b>Zona:</b> ${esc(t.ubicacion||'—')} ${t.direccion?'· '+esc(t.direccion):''}<br><b>Equipo:</b> ${esc(equipo.join(', '))}<br><b>Indicaciones:</b> ${esc(t.detalle||'—')}</div>${t.observacion_pendiente?`<p class="note"><b>Observación del supervisor:</b> ${esc(t.observacion_pendiente)}</p>`:''}<div class="trabajo-actions">${acciones}</div><div class="field" style="margin-top:12px"><label>Comentario para el supervisor</label><textarea id="comentario-${t.id}" rows="2" placeholder="Informa avances, novedades o qué está pendiente..."></textarea><button type="button" class="small secondary" onclick="enviarComentarioTrabajo('${t.id}')">Enviar comentario</button></div>${historial?`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Ver comentarios anteriores</summary>${historial}</details>`:''}<div id="msg-${t.id}" class="message"></div></article>`;
+async function prepararRealtimeTrabajos(){if(trabajosCanalRealtime)return;const refrescar=()=>{if(rolActual!=='supervisor'&&rolActual!=='tecnico')return;if(rolActual==='supervisor'&&!$('trabajos')?.classList.contains('active')&&!$('reporteTrabajos')?.classList.contains('active'))return;if(trabajosRefreshTimer)clearTimeout(trabajosRefreshTimer);trabajosRefreshTimer=setTimeout(()=>{trabajosRefreshTimer=null;cargarTrabajos()},450);};trabajosCanalRealtime=sb.channel('movilmax-trabajos-live').on('postgres_changes',{event:'*',schema:'public',table:'trabajos'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_asignaciones'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_comentarios'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_evidencias'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_control_tecnico'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_etapas'},refrescar).on('postgres_changes',{event:'*',schema:'public',table:'trabajo_reprogramaciones'},refrescar).subscribe();}
+var vista48='activos';
+function estado48(e){
+ return ['pendiente_aceptacion','reprogramado'].includes(e)?'aceptar':e==='pendiente_cierre'?'revision':['cancelado','cerrado'].includes(e)?'archivo':'curso';
 }
+function grupo48(v){vista48=v;filtrarMisTrabajos()}
 function filtrarMisTrabajos(){
- const modo=$('techTrabajoPeriodo')?.value||'todos',desde=$('techTrabajoDesde'),hasta=$('techTrabajoHasta'),hoy=new Date();hoy.setHours(12,0,0,0);
- if(desde&&hasta){desde.disabled=hasta.disabled=modo!=='rango';if(modo==='dia'){desde.value=hasta.value=fechaIsoTrabajo(hoy)}else if(modo==='semana'){const ini=inicioSemanaTrabajo(hoy);desde.value=fechaIsoTrabajo(ini);hasta.value=fechaIsoTrabajo(sumarDiasTrabajo(ini,6))}else if(modo==='mes'){desde.value=fechaIsoTrabajo(new Date(hoy.getFullYear(),hoy.getMonth(),1,12));hasta.value=fechaIsoTrabajo(new Date(hoy.getFullYear(),hoy.getMonth()+1,0,12))}}
- const a=desde?.value||'',b=hasta?.value||'',q=($('techTrabajoBuscar')?.value||'').trim().toLowerCase();
- const cards=[...document.querySelectorAll('#listaMisTrabajos [data-tech-job]')];let visibles=0;cards.forEach(card=>{const t=(window._misTrabajosDatos||[]).find(x=>String(x.id)===card.dataset.techJob);if(!t)return;const fecha=t.fecha_programada||'',okFecha=modo==='todos'||(!a&&!b)||(fecha>=a&&fecha<=b),texto=[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle].join(' ').toLowerCase(),okTexto=!q||texto.includes(q);card.classList.toggle('hidden',!(okFecha&&okTexto));if(okFecha&&okTexto)visibles++});const total=cards.length;const label=$('techTrabajoConteo');if(label)label.textContent=`Mostrando ${visibles} de ${total} trabajos asignados${modo==='todos'?' (sin filtro de fecha).':'.'}`;
+ const modo=$('techTrabajoPeriodo').value,desde=$('techTrabajoDesde'),hasta=$('techTrabajoHasta'),f=fechaHoyTecnico(tecnicoActual),hoy=new Date(f+'T12:00:00');
+ $('desde48').hidden=$('hasta48').hidden=modo!=='rango';
+ let a='',b='';
+ if(modo==='rango'){a=desde.value;b=hasta.value}
+ if(modo==='dia')a=b=f;
+ if(modo==='semana'){const lunes=inicioSemanaTrabajo(hoy);a=fechaIsoTrabajo(lunes);b=fechaIsoTrabajo(sumarDiasTrabajo(lunes,6))}
+ if(modo==='mes'){a=f.slice(0,7)+'-01';b=f.slice(0,7)+'-31'}
+ const q=$('techTrabajoBuscar').value.trim().toLowerCase();
+ const grados={todos:0,activos:0,aceptar:0,curso:0,revision:0,archivo:0};
+ const mapa=new Map((window._misTrabajosDatos||[]).map(t=>[String(t.id),t]));
+ for(const card of document.querySelectorAll('#listaMisTrabajos [data-tech-job]')){
+  const t=mapa.get(card.dataset.techJob);if(!t)continue;
+  const g=estado48(t.estado),activo=g==='curso'||g==='aceptar';
+  const ok=(!a||t.fecha_programada>=a)&&(!b||t.fecha_programada<=b)&&(!q||[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle].join(' ').toLowerCase().includes(q));
+  if(ok){grados.todos++;grados[g]++;if(activo)grados.activos++}
+  card.hidden=!(ok&&(vista48==='todos'||vista48===g||vista48==='activos'&&activo));
+ }
+ for(const boton of document.querySelectorAll('#grupos48 [data-vista]')){
+  const v=boton.dataset.vista;
+  if(!boton.dataset.label)boton.dataset.label=boton.textContent;
+  boton.textContent=boton.dataset.label+' · '+grados[v];boton.setAttribute('aria-pressed',String(v===vista48));
+ }
+ $('techTrabajoConteo').textContent=a&&b&&a>b?'Revisa el rango de fechas.':grados[vista48]?'Una sola aceptación por equipo. Cada técnico envía sus propias horas.':'Sin trabajos en esta selección. Prueba Todos o cambia la fecha.';
 }
-
-
+async function equipo48(detalle,id){
+ if(!detalle.open||detalle.dataset.cargado)return;
+ const el=detalle.querySelector('[data-equipo]');
+ try{
+  const {data,error}=await sb.rpc('listar_equipo_trabajo',{p_trabajo_id:id});
+  if(error)throw error;
+  el.textContent='Equipo · '+(data.map(t=>t.nombre).join(', ')||'Sin información');
+  detalle.dataset.cargado='1';
+ }catch(e){el.textContent='No se pudo consultar el equipo. Vuelve a abrir el detalle.'}
+}
+function tarjeta48(t,comentarios,archivos){
+ const id=t.id,e=t.estado,g=estado48(e),boton=(accion,titulo,clase='success')=>`<button type="button" class="${clase}" onclick="accionTrabajoTecnico('${id}','${accion}')">${titulo}</button>`;
+ const accion=g==='aceptar'?boton('aceptar','Aceptar para el equipo'):e==='aceptado'?boton('iniciar','Iniciar'):e==='en_ejecucion'?boton('finalizar','Finalizar')+boton('pausar','Pausar','secondary'):['pausado','observado'].includes(e)?boton('reanudar','Reanudar'):'';
+ const adjuntos=archivos.map(x=>`<button type="button" class="secondary" onclick="archivo48('${id}','${x.id}',this)">${esc(x.nombre_archivo)}</button>`).join('');
+ const extras=e!=='cancelado'&&g!=='aceptar'&&(tecnicoActual.habilita_guardias||tecnicoActual.habilita_horas_extra);
+ return `<article class="trabajo-card" data-tech-job="${id}" data-grupo="${g}">
+ <div class="fila48" style="justify-content:space-between"><b>${esc(t.codigo)}</b><span class="trabajo-estado ${trabajoEstadoClase(e)}">${esc(trabajoEstadoTexto(e))}</span></div>
+ <h3>${esc(t.cliente||t.tipo)}</h3><div>${esc(trabajoFechaHora(t.fecha_programada,t.hora_inicio_programada))} · ${esc(t.ubicacion||t.direccion||'Sin zona')}</div>
+ ${t.observacion_pendiente?`<p class="note">${esc(t.observacion_pendiente)}</p>`:''}
+ <div class="fila48">${accion}${extras?`<button type="button" class="secondary" onclick="intervencion48('${id}')">Horas extra / Guardia</button>`:''}</div>
+ <details id="info48-${id}" ontoggle="equipo48(this,'${id}')"><summary>Detalle y comentarios (${comentarios.length})</summary>
+ <b>${esc(t.tipo)} · ${esc(t.prioridad||'Normal')}</b><p>${esc(t.direccion||'')} ${esc(t.detalle||'')}</p><p data-equipo>Consultando equipo…</p>
+ <textarea id="comentario-${id}" aria-label="Comentario al supervisor" rows="2" placeholder="Avance o novedad"></textarea>
+ <button type="button" class="secondary" onclick="enviarComentarioTrabajo('${id}',this)">Enviar comentario</button>
+ ${comentarios.map(c=>`<p>${esc(fechaHoraZona(c.created_at,tecnicoActual.zona_horaria))} · ${esc(c.mensaje)}</p>`).join('')}</details>
+ <details id="docs48-${id}"><summary>Fotos e informe (${archivos.length})</summary>
+ ${g!=='archivo'?`<label>Fotos o PDF · hasta 20 MB por archivo<input type="file" id="evidencia-${id}" multiple accept="image/jpeg,image/png,image/webp,application/pdf"></label><button type="button" onclick="subirEvidenciaTrabajo('${id}',this)">Subir al trabajo</button>`:''}
+ <div class="fila48">${adjuntos}</div>${archivos.some(x=>x.tipo==='foto')?botonPDF48(id):''}</details><div id="msg-${id}" role="status"></div></article>`;
+}
+function intervencion48(id){
+ const t=(window._misTrabajosDatos||[]).find(x=>x.id===id);if(!t||enCurso47)return;
+ const z=tecnicoActual.zona_horaria||'America/Lima';
+ if(['ticket47','desc47','inicio47','fin47','manual47','ni47','nf47','mi47','fotoInicio47','fotoFin47','fotoMed47'].some(k=>$(k).value)&&!confirm('Hay un envío sin terminar. ¿Reemplazar sus datos y fotos por los de este trabajo?'))return;
+ $('form47').reset();
+ abrirModuloTecnico('envios',$('nav47'),tecnicoActual.habilita_horas_extra?'extra':'guardia');
+ $('ticket47').value=t.codigo||'';
+ $('fecha47').value=t.iniciado_at?fechaHoraInputZona(t.iniciado_at,z).slice(0,10):t.fecha_programada;
+ $('tipo47').value=[0,6].includes(new Date($('fecha47').value+'T12:00:00').getDay())?'fin_semana':'dia_semana';
+ $('desc47').value=[t.tipo,t.cliente].filter(Boolean).join(' · ');
+ calculo47();msg('msg47','Revisa fecha, ticket y clasificación. Indica tu horario real y adjunta tus evidencias personales.');
+ $('envios47').scrollIntoView({block:'start'});
+}
+function botonPDF48(id){
+ return `<button type="button" class="secondary" onclick="generar45(()=>informe48('${id}'),this)">Informe fotográfico PDF</button>`;
+}
+function validarRuta48(id,path){
+ if(!path?.startsWith(id+'/')||path.split('/').includes('..'))throw Error('Ruta de evidencia inválida.');
+ return path;
+}
+async function archivo48(id,key,b){
+ b.disabled=true;
+ try{
+  const {data,error}=await sb.from('trabajo_evidencias').select('storage_path,nombre_archivo').eq('id',key).eq('trabajo_id',id).single();if(error)throw error;
+  const r=await sb.storage.from(TRABAJOS_BUCKET).download(validarRuta48(id,data.storage_path));if(r.error)throw r.error;
+  downloadBlob(r.data,data.nombre_archivo,r.data.type);
+ }catch(e){msg('msg-'+id,e.message,true)}finally{b.disabled=false}
+}
+async function informe48(id){
+ const t=(rolActual==='supervisor'?trabajosPlannerCache:window._misTrabajosDatos).find(t=>t.id===id);
+ if(!t)throw Error('Actualiza los trabajos antes de generar el PDF.');
+ const fotos=await filasMM(sb.from('trabajo_evidencias').select('*').eq('trabajo_id',id).eq('tipo','foto').order('created_at').order('id'));
+ if(!fotos.length)throw Error('El trabajo aún no tiene fotografías.');
+ const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+ for(const [i,f] of fotos.entries()){
+  fila45(i,fotos.length);
+  const r=await sb.storage.from(TRABAJOS_BUCKET).download(validarRuta48(id,f.storage_path));if(r.error)throw Error('Revisa la foto '+(i+1)+'. '+r.error.message);
+  const url=URL.createObjectURL(r.data),im=new Image();
+  try{
+   im.src=url;await im.decode();
+   const scale=Math.min(1180/im.naturalWidth,1120/im.naturalHeight,1),c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));
+   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+   if(i%2===0){
+    if(i)doc.addPage();
+    doc.setFillColor(16,45,73);doc.rect(0,0,210,21,'F');doc.setTextColor(255);doc.setFontSize(15);doc.text('MOVILMAX  |  Informe fotográfico',12,14);
+    doc.setFontSize(11);doc.text(String(t.codigo||''),198,14,{align:'right'});
+    doc.setTextColor(16,45,73);doc.text(doc.splitTextToSize([t.fecha_programada,t.cliente,t.tipo,t.ubicacion,t.direccion].filter(Boolean).join('  /  '),185).slice(0,3),12,30);
+   }
+   const y=46+120*(i%2),factor=Math.min(184/c.width,99/c.height),w=c.width*factor,h=c.height*factor;
+   doc.setFontSize(10);doc.text('Foto '+(i+1)+' de '+fotos.length+'   /   Carga '+fechaHoraZona(f.created_at,'America/Lima')+' (Perú)   /   Técnico '+(f.tecnico_id||'—'),12,y+5);
+   doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',(210-w)/2,y+8+(99-h)/2,w,h);
+   doc.text(doc.splitTextToSize(f.nombre_archivo||'',180)[0]||'',12,y+113);
+  }finally{URL.revokeObjectURL(url)}
+ }
+ avance45(95,'Preparando PDF…');doc.save('MOVILMAX_Fotos_'+t.codigo+'.pdf');await listo45();
+}
+async function subirEvidenciaTrabajo(id,b){
+ const input=$('evidencia-'+id),files=Array.from(input.files),zona='msg-'+id;
+ if(!files.length)return msg(zona,'Selecciona fotos o un PDF.',true);
+ if(files.some(f=>!['image/jpeg','image/png','image/webp','application/pdf'].includes(f.type)||!f.size||f.size>20971520))return msg(zona,'Usa JPG, PNG, WebP o PDF de hasta 20 MB por archivo.',true);
+ b.disabled=input.disabled=true;let completas=0;
+ try{
+  const {data:{user},error}=await sb.auth.getUser();if(error||!user)throw Error('Vuelve a iniciar sesión.');
+  for(const file of files){
+   msg(zona,'Subiendo '+(completas+1)+' de '+files.length+'…');
+   const path=id+'/'+user.id+'/'+crypto.randomUUID()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_').replace(/\.{2,}/g,'_').slice(-110);
+   const up=await sb.storage.from(TRABAJOS_BUCKET).upload(path,file,{upsert:false,contentType:file.type});if(up.error)throw up.error;
+   const r=await sb.from('trabajo_evidencias').insert({trabajo_id:id,tecnico_id:tecnicoActual.id,tipo:file.type==='application/pdf'?'documento':'foto',nombre_archivo:file.name,storage_path:path,mime_type:file.type,tamano_bytes:file.size,subido_por_uid:user.id});
+   if(r.error){if(r.error.code)await sb.storage.from(TRABAJOS_BUCKET).remove([path]);throw r.error}
+   completas++;
+  }
+  input.value='';msg('techTrabajosMsg',completas+' archivo(s) adjuntados al trabajo.');
+ }catch(e){msg('techTrabajosMsg',completas+' de '+files.length+' guardados. Revisa los adjuntos antes de reintentar. '+e.message,true);if(completas)input.value=''}
+ finally{input.disabled=b.disabled=false;if(completas)await cargarTrabajos()}
+}
+async function misTrabajos48(){
+ const asigs=await filasMM(sb.from('trabajo_asignaciones').select('trabajo_id').eq('tecnico_id',tecnicoActual.id).eq('estado','asignado').order('trabajo_id'));
+ const ids=[...new Set(asigs.map(a=>a.trabajo_id))],rows=[],comentarios=[],archivos=[];
+ for(let i=0;i<ids.length;i+=100){
+  const batch=ids.slice(i,i+100);
+  const [jobs,notes,files]=await Promise.all([
+   filasMM(sb.from('trabajos').select('*').in('id',batch).order('id')),
+   filasMM(sb.from('trabajo_comentarios').select('id,trabajo_id,mensaje,created_at').in('trabajo_id',batch).order('created_at',{ascending:false}).order('id')),
+   filasMM(sb.from('trabajo_evidencias').select('id,trabajo_id,nombre_archivo,tipo').in('trabajo_id',batch).order('id'))
+  ]);rows.push(...jobs);comentarios.push(...notes);archivos.push(...files);
+ }
+ const lista=$('listaMisTrabajos'),abiertos=[...lista.querySelectorAll('details[open]')].map(d=>d.id);
+ const guardados=[...lista.querySelectorAll('textarea,input[type=file]')].filter(x=>x.value||x.disabled);
+ const foco=document.activeElement;
+ const rank=t=>['en_ejecucion','observado','pausado','aceptado','pendiente_aceptacion','reprogramado','pendiente_cierre','cerrado','cancelado'].indexOf(t.estado);
+ rows.sort((a,b)=>rank(a)-rank(b)||String(a.fecha_programada).localeCompare(String(b.fecha_programada))*(estado48(a.estado)==='archivo'?-1:1));
+ const grupo=items=>{const m=new Map();for(const x of items){if(!m.has(x.trabajo_id))m.set(x.trabajo_id,[]);m.get(x.trabajo_id).push(x)}return m};
+ const notas=grupo(comentarios),docs=grupo(archivos);
+ window._misTrabajosDatos=rows;
+ lista.innerHTML=rows.map(t=>tarjeta48(t,equipos[t.id],notas.get(t.id)||[],docs.get(t.id)||[])).join('');
+ for(const id of abiertos)if($(id))$(id).open=true;
+ for(const el of guardados)if($(el.id))$(el.id).replaceWith(el);
+ filtrarMisTrabajos();if(guardados.includes(foco)&&foco.isConnected)foco.focus({preventScroll:true});
+}
 function mensajeTiposTrabajo(t,error=false){const el=$('trabajosTiposAdminMsg');if(el){el.textContent=t;el.style.color=error?'#b83232':'#16834a'}}
 async function cargarConfiguracionSistemaBase(){
  try{const {data,error}=await sb.from('configuracion_sistema').select('*').eq('id',1).maybeSingle();if(error)throw error;if(data){configSistemaCache={asistencia:{...configSistemaCache.asistencia,...(data.asistencia||{})},horas_extra:{...configSistemaCache.horas_extra,...(data.horas_extra||{})},guardias:{...configSistemaCache.guardias,...(data.guardias||{})}};}}
@@ -3319,7 +3481,7 @@ async function cargarTrabajos(){
  if(trabajosCargando){trabajosCargaPendiente=true;return;}
  trabajosCargando=true;
  try{
-  await prepararRealtimeTrabajos();
+  try{await prepararRealtimeTrabajos()}catch(e){console.warn('Actualización manual disponible',e)}
   if(rolActual==='supervisor'){
    await cargarTiposTrabajos();
    pintarSelectorTecnicosTrabajo();
@@ -3333,12 +3495,7 @@ async function cargarTrabajos(){
    const tbody=$('tablaTrabajosSupervisor');
    tbody.innerHTML=(rows||[]).map(t=>{const team=assigns.filter(a=>a.trabajo_id===t.id&&a.estado==='asignado').map(a=>a.tecnico_id);return `<tr><td><b>${esc(t.codigo)}</b><br>${esc(t.cliente||'')}</td><td>${esc(t.tipo)}<br><small>${esc(t.ubicacion||'')}${t.direccion?' · '+esc(t.direccion):''}</small></td><td>${esc(nombresEquipoTrabajo(team))}</td><td>${esc(trabajoFechaHora(t.fecha_programada,t.hora_inicio_programada))}<br><small>Fin: ${esc(String(t.hora_fin_programada||'').slice(0,5))}</small></td><td><span class="trabajo-estado ${trabajoEstadoClase(t.estado)}">${esc(trabajoEstadoTexto(t.estado))}</span><div class="trabajo-progress"><span style="width:${Number(t.porcentaje_avance)||0}%"></span></div><small>${Number(t.porcentaje_avance)||0}%</small></td><td class="actions">${t.estado==='pendiente_cierre'?`<button class="small success" onclick="cerrarTrabajoMovilmax('${t.id}')">Cerrar</button><button class="small danger" onclick="observarTrabajoMovilmax('${t.id}')">Observar</button>`:''}${!['cerrado','cancelado'].includes(t.estado)?`<button class="small secondary" onclick="cancelarTrabajoMovilmax('${t.id}')">Cancelar</button>`:''}<button class="small secondary" onclick="reprogramarTrabajoMovilmax('${t.id}')">Reprogramar</button><button class="small secondary" onclick="verDetalleTrabajoMovilmax('${t.id}','trabajos')">Detalle</button><button class="small danger" onclick="eliminarTrabajoMovilmax('${t.id}')">Eliminar</button></td></tr>`}).join('')||'<tr><td colspan="6">No hay trabajos con estos filtros.</td></tr>';
   }else if(rolActual==='tecnico'){
-   const {data:asigs,error:ae}=await sb.from('trabajo_asignaciones').select('trabajo_id').eq('tecnico_id',tecnicoActual.id).eq('estado','asignado');if(ae)throw ae;
-   const ids=[...new Set((asigs||[]).map(a=>a.trabajo_id))];
-   if(!ids.length){window._misTrabajosDatos=[];$('listaMisTrabajos').innerHTML='<p class="note">No tienes trabajos asignados actualmente.</p>';filtrarMisTrabajos();return;}
-   const {data:rows,error}=await sb.from('trabajos').select('*').in('id',ids).order('fecha_programada',{ascending:true});if(error)throw error;
-   const equipo=await Promise.all((rows||[]).map(async t=>{const r=await sb.rpc('listar_equipo_trabajo',{p_trabajo_id:t.id});return [t.id,(r.data||[]).map(x=>x.nombre)];}));const equipos=Object.fromEntries(equipo);const [etapasQ,comentariosQ]=await Promise.all([sb.from('trabajo_etapas').select('*').in('trabajo_id',ids).order('orden'),sb.from('trabajo_comentarios').select('id,trabajo_id,etapa_id,mensaje,autor_uid,created_at').in('trabajo_id',ids).order('created_at',{ascending:false})]);if(etapasQ.error)throw etapasQ.error;if(comentariosQ.error)throw comentariosQ.error;const etapasTrabajo=etapasQ.data||[],comentariosTrabajo=comentariosQ.data||[];
-   window._misTrabajosDatos=rows||[];$('listaMisTrabajos').innerHTML=(rows||[]).map(t=>renderTarjetaTrabajoTecnico(t,equipos[t.id]||[],etapasTrabajo.filter(x=>x.trabajo_id===t.id),comentariosTrabajo.filter(x=>x.trabajo_id===t.id))).join('')||'<p class="note">No hay trabajos asignados.</p>';filtrarMisTrabajos(); 
+   await misTrabajos48();
   }
  }catch(e){const target=rolActual==='supervisor'?'trabajoSupervisorMsg':'techTrabajosMsg';if($(target))msg(target,'No se pudieron cargar los trabajos: '+e.message,true);console.error(e);}
  finally{trabajosCargando=false;if(trabajosCargaPendiente){trabajosCargaPendiente=false;queueMicrotask(()=>cargarTrabajos());}}
@@ -3356,10 +3513,18 @@ async function crearTrabajoMovilmax(){
   msg('trabajoSupervisorMsg',`Trabajo ${job.codigo} creado y asignado a ${selected.length} técnico(s).`);$('trabajoCliente').value='';$('trabajoDetalle').value='';$('trabajoUbicacion').value='';$('trabajoDireccion').value='';document.querySelectorAll('.trabajo-tech-check').forEach(x=>x.checked=false);await cargarTrabajos();
  }catch(e){msg('trabajoSupervisorMsg','No se pudo crear el trabajo: '+e.message,true)}
 }
-async function accionTrabajoTecnico(id,accion){try{let observacion=null;if(accion==='no_realizado'){observacion=prompt('Indica por qué no pudiste realizar este trabajo:');if(!observacion||!observacion.trim())return;}const {error}=await sb.rpc('controlar_mi_trabajo',{p_trabajo_id:id,p_accion:accion,p_lat:null,p_lng:null,p_observacion:observacion});if(error)throw error;msg('techTrabajosMsg',({aceptar:'Trabajo aceptado para todo el equipo.',iniciar:'Estado del trabajo actualizado a Iniciado para todo el equipo.',pausar:'Estado del trabajo actualizado a Pendiente para todo el equipo.',reanudar:'Estado del trabajo actualizado a Iniciado para todo el equipo.',finalizar:'Trabajo marcado como Finalizado para todo el equipo; queda pendiente de validación del supervisor.',no_realizado:'Se registró el motivo de no realización.'})[accion]||'Registro guardado.');await cargarTrabajos();}catch(e){msg('techTrabajosMsg','No se pudo actualizar el trabajo: '+e.message,true)}}
+var ocupados48=new Set();
+async function accionTrabajoTecnico(id,accion){
+ if(ocupados48.has(id))return;
+ if(accion==='finalizar'&&($('evidencia-'+id)?.files?.length||$('comentario-'+id)?.value.trim()))return msg('techTrabajosMsg','Envía las fotos o el comentario pendientes antes de finalizar.',true);
+ ocupados48.add(id);try{let observacion=null;if(accion==='no_realizado'){observacion=prompt('Indica por qué no pudiste realizar este trabajo:');if(!observacion||!observacion.trim())return;}if(accion==='finalizar'){
+ const p=await pendientes48(id);
+ if(!confirm(p.detalle+'¿Finalizar para el equipo y enviar al supervisor?'))return;
+ observacion=p.ids;
+}
+const {error}=await sb.rpc('controlar_mi_trabajo',{p_trabajo_id:id,p_accion:accion==='finalizar'?'finalizar_etapas':accion,p_lat:null,p_lng:null,p_observacion:observacion});if(error)throw error;if(accion==='finalizar'){vista48='revision';$('techTrabajoPeriodo').value='todos';$('techTrabajoBuscar').value=''}else if(accion==='aceptar'&&vista48==='aceptar')vista48='curso';msg('techTrabajosMsg',({aceptar:'Trabajo aceptado para todo el equipo.',iniciar:'Estado del trabajo actualizado a Iniciado para todo el equipo.',pausar:'Estado del trabajo actualizado a Pendiente para todo el equipo.',reanudar:'Estado del trabajo actualizado a Iniciado para todo el equipo.',finalizar:'Trabajo marcado como Finalizado para todo el equipo; queda pendiente de validación del supervisor.',no_realizado:'Se registró el motivo de no realización.'})[accion]||'Registro guardado.');await cargarTrabajos();}catch(e){msg('techTrabajosMsg','No se pudo actualizar el trabajo: '+e.message,true)}finally{ocupados48.delete(id)}}
 async function guardarAvanceTrabajo(id){try{const pct=Number($('avance-'+id).value),desc=$('avanceDesc-'+id).value.trim();const {error}=await sb.rpc('registrar_avance_trabajo',{p_trabajo_id:id,p_porcentaje:pct,p_descripcion:desc||null});if(error)throw error;msg('msg-'+id,'Avance actualizado.');await cargarTrabajos();}catch(e){msg('msg-'+id,'No se pudo guardar el avance: '+e.message,true)}}
-async function enviarComentarioTrabajo(id){try{const mensaje=$('comentario-'+id).value.trim();if(!mensaje)throw new Error('Escribe un comentario.');const {data:{user}}=await sb.auth.getUser();const {error}=await sb.from('trabajo_comentarios').insert({trabajo_id:id,mensaje,autor_uid:user.id});if(error)throw error;$('comentario-'+id).value='';msg('msg-'+id,'Comentario enviado al supervisor.');}catch(e){msg('msg-'+id,'No se pudo enviar el comentario: '+e.message,true)}}
-async function subirEvidenciaTrabajo(id){try{const file=$('evidencia-'+id).files?.[0];if(!file)throw new Error('Selecciona un archivo primero.');if(file.size>20*1024*1024)throw new Error('El archivo supera el límite de 20 MB.');const {data:{user}}=await sb.auth.getUser();const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${id}/${user.id}/${Date.now()}_${safe}`;const {error:up}=await sb.storage.from(TRABAJOS_BUCKET).upload(path,file,{upsert:false,contentType:file.type||'application/octet-stream'});if(up)throw up;const {error}=await sb.from('trabajo_evidencias').insert({trabajo_id:id,tecnico_id:tecnicoActual.id,tipo:file.type==='application/pdf'?'documento':'foto',nombre_archivo:file.name,storage_path:path,mime_type:file.type||null,tamano_bytes:file.size,subido_por_uid:user.id});if(error){await sb.storage.from(TRABAJOS_BUCKET).remove([path]);throw error;}msg('msg-'+id,'Evidencia adjuntada correctamente.');$('evidencia-'+id).value='';}catch(e){msg('msg-'+id,'No se pudo adjuntar la evidencia: '+e.message,true)}}
+async function enviarComentarioTrabajo(id,b){b.disabled=true;try{const mensaje=$('comentario-'+id).value.trim();if(!mensaje)throw new Error('Escribe un comentario.');const {data:{user}}=await sb.auth.getUser();const {error}=await sb.from('trabajo_comentarios').insert({trabajo_id:id,mensaje,autor_uid:user.id});if(error)throw error;$('comentario-'+id).value='';msg('techTrabajosMsg','Comentario enviado al supervisor.');await cargarTrabajos();}catch(e){msg('msg-'+id,'No se pudo enviar el comentario: '+e.message,true)}finally{b.disabled=false}}
 async function eliminarTrabajoMovilmax(id){
  if(rolActual!=='supervisor'){alert('Solo el supervisor puede eliminar trabajos.');return;}
  const trabajo=(trabajosPlannerCache||[]).find(x=>String(x.id)===String(id))||(window._ticketsMovilmax?.tickets||[]).find(x=>String(x.id)===String(id));
@@ -3381,7 +3546,27 @@ async function eliminarTrabajoMovilmax(id){
   await cargarTrabajos();
  }catch(e){msg('trabajoSupervisorMsg','No se pudo eliminar el trabajo: '+(e.message||String(e)),true);console.error('Eliminar trabajo:',e);}
 }
-async function cerrarTrabajoMovilmax(id){if(!confirm('¿Confirmas el cierre definitivo de este trabajo?'))return;try{const nota=prompt('Observación de cierre (opcional):')||null;const {error}=await sb.rpc('cerrar_trabajo_supervisor',{p_trabajo_id:id,p_observacion:nota});if(error)throw error;msg('trabajoSupervisorMsg','Trabajo cerrado por el supervisor.');await cargarTrabajos();}catch(e){msg('trabajoSupervisorMsg','No se pudo cerrar: '+e.message,true)}}
+async function pendientes48(id){
+ const {data,error}=await sb.from('trabajo_etapas').select('id,nombre,estado').eq('trabajo_id',id).order('orden');
+ if(error)throw error;
+ if(!data?.length)throw Error('Sin etapas configuradas. Revisa la programación.');
+ const filas=data.filter(x=>x.estado!=='finalizada');
+ return {ids:filas.map(x=>x.id).sort().join(','),detalle:filas.length?'Confirma que se completaron estas etapas:\n'+filas.map(x=>'• '+x.nombre).join('\n')+'\n\n':'Todas las etapas están completas.\n'};
+}
+async function cerrarTrabajoMovilmax(id){
+ if(ocupados48.has(id))return;
+ ocupados48.add(id);
+ const zona=$('reporteTrabajos').classList.contains('active')?'repTrabajoMsg':'trabajoSupervisorMsg';
+ try{
+  const p=await pendientes48(id);
+  const nota=prompt(p.detalle+'Aceptar valida las etapas y cierra el trabajo. Observación opcional:','');
+  if(nota===null)return;
+  const {error}=await sb.rpc('cerrar_etapas48',{trabajo:id,pendientes:p.ids,nota:nota.trim()||null});
+  if(error)throw error;
+  msg(zona,'Trabajo validado y cerrado.');await cargarTrabajos();
+ }catch(e){msg(zona,'No se pudo cerrar. '+e.message,true)}finally{ocupados48.delete(id)}
+}
+
 async function observarTrabajoMovilmax(id){const nota=prompt('Indica qué debe corregir o completar el equipo:');if(!nota?.trim())return;try{const {error}=await sb.rpc('observar_trabajo_supervisor',{p_trabajo_id:id,p_observacion:nota.trim()});if(error)throw error;msg('trabajoSupervisorMsg','Trabajo devuelto con observaciones.');await cargarTrabajos();}catch(e){msg('trabajoSupervisorMsg','No se pudo observar el trabajo: '+e.message,true)}}
 async function cancelarTrabajoMovilmax(id){if(!confirm('¿Cancelar este trabajo? Se conservará el historial.'))return;try{const {error}=await sb.from('trabajos').update({estado:'cancelado',actualizado_por_uid:(await sb.auth.getUser()).data.user.id,updated_at:new Date().toISOString()}).eq('id',id);if(error)throw error;msg('trabajoSupervisorMsg','Trabajo cancelado.');await cargarTrabajos();}catch(e){msg('trabajoSupervisorMsg','No se pudo cancelar: '+e.message,true)}}
 function cerrarDetalleTrabajoMovilmax(destino='trabajos'){const id=destino==='reporte'?'reporteTrabajoDetalle':'trabajoSupervisorDetalle';const box=$(id);if(box)box.classList.add('hidden');}
@@ -3397,7 +3582,7 @@ async function verAvancesReporteTrabajo(id){
  box.innerHTML='<p class="note">Cargando detalle y seguimiento del trabajo…</p>';
  await verDetalleTrabajoMovilmax(id,'reporte');
 }
-async function verDetalleTrabajoMovilmax(id,destino){try{if(destino)window._detalleTrabajoDestino=destino;const destinoDetalle=destino||window._detalleTrabajoDestino||'trabajos';const [{data:t,error:te},{data:h,error:he},{data:c,error:ce},{data:e,error:ee},{data:stages,error:se}]=await Promise.all([sb.from('trabajos').select('*').eq('id',id).single(),sb.from('trabajo_historial').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(50),sb.from('trabajo_comentarios').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(100),sb.from('trabajo_evidencias').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}),sb.from('trabajo_etapas').select('*').eq('trabajo_id',id).order('orden')]);if(te)throw te;if(he)throw he;if(ce)throw ce;if(ee)throw ee;if(se)throw se;const [{data:control,error:controlErr},{data:eventos,error:eventosErr},{data:reprog,error:reprogErr}]=await Promise.all([sb.from('trabajo_control_tecnico').select('*').eq('trabajo_id',id),sb.from('trabajo_eventos_tecnico').select('*').eq('trabajo_id',id).order('ocurrido_at',{ascending:false}),sb.from('trabajo_reprogramaciones').select('*').eq('trabajo_id',id).order('created_at',{ascending:false})]);if(controlErr)throw controlErr;if(eventosErr)throw eventosErr;if(reprogErr)throw reprogErr;const box=$(destinoDetalle==='reporte'?'reporteTrabajoDetalle':'trabajoSupervisorDetalle');box.classList.remove('hidden');const hist=(h||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))} · ${esc(x.evento)} ${esc(x.estado_anterior||'')} → ${esc(x.estado_nuevo||'')} ${esc(x.detalle||'')}</li>`).join('');const comments=(c||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))}: ${esc(x.mensaje)}</li>`).join('');const phases=(stages||[]).map(x=>{const cs=(c||[]).filter(z=>z.etapa_id===x.id);return `<div class="trabajo-card"><b>${esc(x.orden)}. ${esc(x.nombre)}</b><div class="field"><label>Estado de etapa</label><select id="trabajoEtapaEstado-${x.id}"><option value="pendiente" ${x.estado==='pendiente'?'selected':''}>Pendiente</option><option value="en_proceso" ${x.estado==='en_proceso'?'selected':''}>En proceso</option><option value="finalizada" ${x.estado==='finalizada'?'selected':''}>Finalizada</option></select></div><button class="small success" onclick="guardarEstadoEtapaTrabajo('${x.id}','${id}')">Guardar estado</button><div class="field"><label>Comentario (no cambia el estado)</label><textarea id="trabajoEtapaComentario-${x.id}" rows="2" placeholder="Qué falta o qué se realizó"></textarea></div><button class="small secondary" onclick="guardarComentarioEtapaTrabajo('${id}','${x.id}')">Guardar comentario</button>${cs.map(z=>`<p class="note">${esc(new Date(z.created_at).toLocaleString('es-PE'))} · ${esc(z.mensaje)}</p>`).join('')}</div>`}).join('');const files=await Promise.all((e||[]).map(async x=>{const r=await sb.storage.from(TRABAJOS_BUCKET).createSignedUrl(x.storage_path,1800);return r.data?.signedUrl?`<li><a href="${r.data.signedUrl}" target="_blank" rel="noopener">${esc(x.nombre_archivo)}</a></li>`:`<li>${esc(x.nombre_archivo)} (sin acceso)</li>`}));const personal=(control||[]).map(x=>{const tech=(tecnicos||[]).find(z=>Number(z.id)===Number(x.tecnico_id));const secs=Number(x.duracion_efectiva_segundos||0);return `<tr><td>${esc(tech?.nombre||('Técnico '+x.tecnico_id))}</td><td>${esc(x.estado.replaceAll('_',' '))}</td><td>${x.iniciado_at?esc(new Date(x.iniciado_at).toLocaleString('es-PE')):'—'}</td><td>${x.finalizado_at?esc(new Date(x.finalizado_at).toLocaleString('es-PE')):'—'}</td><td>${x.duracion_efectiva_segundos!=null?Math.floor(secs/3600)+' h '+Math.floor((secs%3600)/60)+' min':'—'}</td><td>${esc(x.motivo_no_realizado||'—')}</td></tr>`}).join('');const evlog=(eventos||[]).map(x=>{const tech=(tecnicos||[]).find(z=>Number(z.id)===Number(x.tecnico_id));return `<li>${esc(new Date(x.ocurrido_at).toLocaleString('es-PE'))} · ${esc(tech?.nombre||('Técnico '+x.tecnico_id))} · ${esc(x.evento)} ${x.observacion?'· '+esc(x.observacion):''}</li>`}).join('');const rp=(reprog||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))}: ${esc(x.fecha_anterior)} → <b>${esc(x.fecha_nueva)}</b> · ${esc(x.observacion||'Sin observación')} · equipo nuevo: ${esc(nombresEquipoTrabajo(x.tecnicos_nuevos||[]))}</li>`).join('');box.innerHTML=`<div class="actions" style="justify-content:space-between"><h3>${esc(t.codigo)} · ${esc(t.cliente||t.tipo)}</h3><button class="small secondary" onclick="cerrarDetalleTrabajoMovilmax('${destinoDetalle}')">Cerrar detalle</button></div><p>${esc(t.tipo)} · ${esc(trabajoEstadoTexto(t.estado))} · ${esc(t.fecha_programada)}</p><p>${esc(t.detalle||'')}</p>${t.observacion_pendiente?`<p class="note"><b>Observación pendiente:</b> ${esc(t.observacion_pendiente)}</p>`:''}<h4>Etapas y comentarios</h4>${phases||'<p class="note">Sin etapas configuradas.</p>'}<h4>Historial de reprogramaciones</h4><ul>${rp||'<li>Sin reprogramaciones.</li>'}</ul><h4>Control individual por técnico</h4><div class="table-wrap"><table><thead><tr><th>Técnico</th><th>Estado</th><th>Inicio real</th><th>Fin real</th><th>Tiempo efectivo</th><th>Motivo</th></tr></thead><tbody>${personal||'<tr><td colspan="6">Aún no hay acciones individuales.</td></tr>'}</tbody></table></div><h4>Eventos individuales</h4><ul>${evlog||'<li>Sin eventos individuales.</li>'}</ul><h4>Historial general</h4><ul>${hist||'<li>Sin movimientos.</li>'}</ul><h4>Comentarios generales</h4><ul>${comments||'<li>Sin comentarios.</li>'}</ul><h4>Evidencias</h4><ul>${files.join('')||'<li>Sin evidencias.</li>'}</ul>`;box.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){msg((destino||window._detalleTrabajoDestino)==='reporte'?'repTrabajoMsg':'trabajoSupervisorMsg','No se pudo abrir el detalle: '+e.message,true)}}
+async function verDetalleTrabajoMovilmax(id,destino){try{if(destino)window._detalleTrabajoDestino=destino;const destinoDetalle=destino||window._detalleTrabajoDestino||'trabajos';const [{data:t,error:te},{data:h,error:he},{data:c,error:ce},{data:e,error:ee},{data:stages,error:se}]=await Promise.all([sb.from('trabajos').select('*').eq('id',id).single(),sb.from('trabajo_historial').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(50),sb.from('trabajo_comentarios').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}).limit(100),sb.from('trabajo_evidencias').select('*').eq('trabajo_id',id).order('created_at',{ascending:false}),sb.from('trabajo_etapas').select('*').eq('trabajo_id',id).order('orden')]);if(te)throw te;if(he)throw he;if(ce)throw ce;if(ee)throw ee;if(se)throw se;const [{data:control,error:controlErr},{data:eventos,error:eventosErr},{data:reprog,error:reprogErr}]=await Promise.all([sb.from('trabajo_control_tecnico').select('*').eq('trabajo_id',id),sb.from('trabajo_eventos_tecnico').select('*').eq('trabajo_id',id).order('ocurrido_at',{ascending:false}),sb.from('trabajo_reprogramaciones').select('*').eq('trabajo_id',id).order('created_at',{ascending:false})]);if(controlErr)throw controlErr;if(eventosErr)throw eventosErr;if(reprogErr)throw reprogErr;const box=$(destinoDetalle==='reporte'?'reporteTrabajoDetalle':'trabajoSupervisorDetalle');box.classList.remove('hidden');const hist=(h||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))} · ${esc(x.evento)} ${esc(x.estado_anterior||'')} → ${esc(x.estado_nuevo||'')} ${esc(x.detalle||'')}</li>`).join('');const comments=(c||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))}: ${esc(x.mensaje)}</li>`).join('');const phases=(stages||[]).map(x=>{const cs=(c||[]).filter(z=>z.etapa_id===x.id);return `<div class="trabajo-card"><b>${esc(x.orden)}. ${esc(x.nombre)}</b><div class="field"><label>Estado de etapa</label><select id="trabajoEtapaEstado-${x.id}"><option value="pendiente" ${x.estado==='pendiente'?'selected':''}>Pendiente</option><option value="en_proceso" ${x.estado==='en_proceso'?'selected':''}>En proceso</option><option value="finalizada" ${x.estado==='finalizada'?'selected':''}>Finalizada</option></select></div><button class="small success" onclick="guardarEstadoEtapaTrabajo('${x.id}','${id}')">Guardar estado</button><div class="field"><label>Comentario (no cambia el estado)</label><textarea id="trabajoEtapaComentario-${x.id}" rows="2" placeholder="Qué falta o qué se realizó"></textarea></div><button class="small secondary" onclick="guardarComentarioEtapaTrabajo('${id}','${x.id}')">Guardar comentario</button>${cs.map(z=>`<p class="note">${esc(new Date(z.created_at).toLocaleString('es-PE'))} · ${esc(z.mensaje)}</p>`).join('')}</div>`}).join('');const files=await Promise.all((e||[]).map(async x=>{if(!x.storage_path?.startsWith(id+'/'))return '<li>Archivo sin ruta válida</li>';const r=await sb.storage.from(TRABAJOS_BUCKET).createSignedUrl(x.storage_path,1800);return r.data?.signedUrl?`<li><a href="${r.data.signedUrl}" target="_blank" rel="noopener">${esc(x.nombre_archivo)}</a></li>`:`<li>${esc(x.nombre_archivo)} (sin acceso)</li>`}));const personal=(control||[]).map(x=>{const tech=(tecnicos||[]).find(z=>Number(z.id)===Number(x.tecnico_id));const secs=Number(x.duracion_efectiva_segundos||0);return `<tr><td>${esc(tech?.nombre||('Técnico '+x.tecnico_id))}</td><td>${esc(x.estado.replaceAll('_',' '))}</td><td>${x.iniciado_at?esc(new Date(x.iniciado_at).toLocaleString('es-PE')):'—'}</td><td>${x.finalizado_at?esc(new Date(x.finalizado_at).toLocaleString('es-PE')):'—'}</td><td>${x.duracion_efectiva_segundos!=null?Math.floor(secs/3600)+' h '+Math.floor((secs%3600)/60)+' min':'—'}</td><td>${esc(x.motivo_no_realizado||'—')}</td></tr>`}).join('');const evlog=(eventos||[]).map(x=>{const tech=(tecnicos||[]).find(z=>Number(z.id)===Number(x.tecnico_id));return `<li>${esc(new Date(x.ocurrido_at).toLocaleString('es-PE'))} · ${esc(tech?.nombre||('Técnico '+x.tecnico_id))} · ${esc(x.evento)} ${x.observacion?'· '+esc(x.observacion):''}</li>`}).join('');const rp=(reprog||[]).map(x=>`<li>${esc(new Date(x.created_at).toLocaleString('es-PE'))}: ${esc(x.fecha_anterior)} → <b>${esc(x.fecha_nueva)}</b> · ${esc(x.observacion||'Sin observación')} · equipo nuevo: ${esc(nombresEquipoTrabajo(x.tecnicos_nuevos||[]))}</li>`).join('');box.innerHTML=`<div class="actions" style="justify-content:space-between"><h3>${esc(t.codigo)} · ${esc(t.cliente||t.tipo)}</h3><button class="small secondary" onclick="cerrarDetalleTrabajoMovilmax('${destinoDetalle}')">Cerrar detalle</button></div><p>${esc(t.tipo)} · ${esc(trabajoEstadoTexto(t.estado))} · ${esc(t.fecha_programada)}</p><p>${esc(t.detalle||'')}</p>${t.observacion_pendiente?`<p class="note"><b>Observación pendiente:</b> ${esc(t.observacion_pendiente)}</p>`:''}<h4>Evidencias</h4><ul>${files.join('')||'<li>Sin evidencias.</li>'}</ul>${e.some(x=>x.tipo==='foto')?botonPDF48(id):''}<h4>Etapas y comentarios</h4>${phases||'<p class="note">Sin etapas configuradas.</p>'}<h4>Historial de reprogramaciones</h4><ul>${rp||'<li>Sin reprogramaciones.</li>'}</ul><h4>Control individual por técnico</h4><div class="table-wrap"><table><thead><tr><th>Técnico</th><th>Estado</th><th>Inicio real</th><th>Fin real</th><th>Tiempo efectivo</th><th>Motivo</th></tr></thead><tbody>${personal||'<tr><td colspan="6">Aún no hay acciones individuales.</td></tr>'}</tbody></table></div><h4>Eventos individuales</h4><ul>${evlog||'<li>Sin eventos individuales.</li>'}</ul><h4>Historial general</h4><ul>${hist||'<li>Sin movimientos.</li>'}</ul><h4>Comentarios generales</h4><ul>${comments||'<li>Sin comentarios.</li>'}</ul>`;box.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){msg((destino||window._detalleTrabajoDestino)==='reporte'?'repTrabajoMsg':'trabajoSupervisorMsg','No se pudo abrir el detalle: '+e.message,true)}}
 async function editarTrabajoMovilmax(id){const t=trabajosPlannerCache.find(x=>x.id===id);if(!t)return; $('editTrabajoId').value=id;$('editTrabajoCliente').value=t.cliente||'';$('editTrabajoObservacionPendiente').value=t.observacion_pendiente||'';$('editTrabajoTipo').value=t.tipo;$('editTrabajoPrioridad').value=t.prioridad;$('editTrabajoFecha').value=t.fecha_programada;$('editTrabajoInicio').value=(t.hora_inicio_programada||'').slice(0,5);$('editTrabajoFin').value=(t.hora_fin_programada||'').slice(0,5);$('editTrabajoUbicacion').value=t.ubicacion||'';$('editTrabajoDireccion').value=t.direccion||'';$('editTrabajoDetalle').value=t.detalle||'';const selected=new Set(asignadosTrabajo(id).map(a=>String(a.tecnico_id)));$('editTrabajoEquipo').innerHTML=(tecnicos||[]).filter(x=>x.activo!==false).map(x=>`<label><input type="checkbox" class="edit-trabajo-tech" value="${x.id}" ${selected.has(String(x.id))?'checked':''}> ${esc(x.nombre)}</label>`).join('');$('editTrabajoMsg').textContent='';$('trabajoEdicionModal').classList.remove('hidden')}
 function cerrarEdicionTrabajo(){$('trabajoEdicionModal').classList.add('hidden')}
 async function guardarEdicionTrabajo(){try{const id=$('editTrabajoId').value,fecha=$('editTrabajoFecha').value,ini=$('editTrabajoInicio').value||null,fin=$('editTrabajoFin').value||null,selected=[...document.querySelectorAll('.edit-trabajo-tech:checked')].map(x=>Number(x.value));if(!fecha)throw new Error('Selecciona la fecha.');if(!selected.length)throw new Error('Asigna al menos un técnico.');if(ini&&fin&&fin<=ini)throw new Error('La hora fin debe ser posterior a la hora inicio.');if(!$('editTrabajoCliente').value.trim())throw new Error('Indica el cliente o referencia del trabajo.');const {error}=await sb.rpc('actualizar_reprogramar_trabajo',{p_trabajo_id:id,p_fecha:fecha,p_hora_inicio:ini,p_hora_fin:fin,p_tecnicos:selected,p_observacion:$('editTrabajoObservacionPendiente').value.trim()||null,p_cliente:$('editTrabajoCliente').value.trim(),p_tipo:$('editTrabajoTipo').value,p_prioridad:$('editTrabajoPrioridad').value,p_ubicacion:$('editTrabajoUbicacion').value.trim()||null,p_direccion:$('editTrabajoDireccion').value.trim()||null,p_detalle:$('editTrabajoDetalle').value.trim()||null});if(error)throw error;msg('editTrabajoMsg','Ticket actualizado y reprogramado. Se conservó su código e historial.');cerrarEdicionTrabajo();await cargarTrabajos();await cargarTickets()}catch(e){msg('editTrabajoMsg','No se pudo reprogramar el ticket: '+e.message,true)}}
@@ -3474,12 +3659,11 @@ async function cargarReporteTrabajos(){
   if(rolActual!=='supervisor')return;
   const ids=(trabajosPlannerCache||[]).map(t=>t.id);
   if(!ids.length){reporteTrabajosControlCache=[];reporteTrabajosComentariosCache=[];renderTicketsSupervisor();return;}
-  const [q,c]=await Promise.all([
-   sb.from('trabajo_control_tecnico').select('trabajo_id,tecnico_id,estado,iniciado_at,finalizado_at,duracion_efectiva_segundos').in('trabajo_id',ids),
-   sb.from('trabajo_comentarios').select('id,trabajo_id,etapa_id,mensaje,autor_uid,created_at').in('trabajo_id',ids).order('created_at',{ascending:false})
-  ]);
-  if(q.error)throw q.error;if(c.error)throw c.error;
-  reporteTrabajosControlCache=q.data||[];reporteTrabajosComentariosCache=c.data||[];
+  const controles=[];
+  for(let i=0;i<ids.length;i+=100){
+   controles.push(...await filasMM(sb.from('trabajo_control_tecnico').select('trabajo_id,tecnico_id,estado,iniciado_at,finalizado_at,duracion_efectiva_segundos').in('trabajo_id',ids.slice(i,i+100)).order('trabajo_id').order('tecnico_id')));
+  }
+  reporteTrabajosControlCache=controles;reporteTrabajosComentariosCache=window._ticketsMovilmax?.comentarios||[];
   const sel=$('repTrabajoTecnico');if(sel){const current=sel.value;sel.innerHTML='<option value="">Todos los técnicos</option>'+(tecnicos||[]).map(t=>`<option value="${esc(t.id)}">${esc(t.nombre)}</option>`).join('');sel.value=current;}
   renderTicketsSupervisor();
  }catch(e){msg('repTrabajoMsg','No se pudo cargar el reporte: '+e.message,true);console.error('Reporte de trabajos:',e)}
@@ -3500,12 +3684,12 @@ async function cargarTickets(){try{
  if(rolActual!=='supervisor')return;
  const rows=trabajosPlannerCache||[],ids=rows.map(x=>x.id),asigs=asignacionesPlannerCache||[];
  let etapas=[],comentarios=[];
- for(let i=0;i<ids.length;i+=400){const batch=ids.slice(i,i+400);if(!batch.length)continue;
+ for(let i=0;i<ids.length;i+=100){const batch=ids.slice(i,i+100);if(!batch.length)continue;
   const [e,c]=await Promise.all([
-   sb.from('trabajo_etapas').select('*').in('trabajo_id',batch).order('orden'),
-   sb.from('trabajo_comentarios').select('id,trabajo_id,etapa_id,mensaje,autor_uid,created_at').in('trabajo_id',batch).order('created_at',{ascending:false})
+   filasMM(sb.from('trabajo_etapas').select('*').in('trabajo_id',batch).order('orden').order('id')),
+   filasMM(sb.from('trabajo_comentarios').select('id,trabajo_id,etapa_id,mensaje,autor_uid,created_at').in('trabajo_id',batch).order('created_at',{ascending:false}).order('id'))
   ]);
-  if(e.error)throw e.error;if(c.error)throw c.error;etapas.push(...(e.data||[]));comentarios.push(...(c.data||[]));
+  etapas.push(...e);comentarios.push(...c);
  }
  window._ticketsMovilmax={tickets:rows,asigs,etapas,comentarios};renderTicketsSupervisor();
  }catch(e){if($('repTrabajoMsg'))msg('repTrabajoMsg','No se pudo cargar el seguimiento: '+e.message,true);console.error('Seguimiento MVX:',e)}}
@@ -3524,7 +3708,7 @@ function renderTicketsSupervisor(){
  const list=$('listaTicketsSupervisor');if(!list)return;
  list.innerHTML=rows.map(t=>{
   const etapas=d.etapas.filter(x=>x.trabajo_id===t.id),comments=d.comentarios.filter(x=>x.trabajo_id===t.id).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
-  const team=d.asigs.filter(x=>x.trabajo_id===t.id&&x.estado==='asignado'),names=ticketTecnicosNombres(team),pct=ticketProgreso(etapas),last=comments[0];
+  const team=d.asigs.filter(x=>x.trabajo_id===t.id&&x.estado==='asignado'),names=ticketTecnicosNombres(team),pct=etapas.length?ticketProgreso(etapas):Number(t.porcentaje_avance||0),last=comments[0];
   const update=last?.created_at?new Date(last.created_at).toLocaleString('es-PE'):'Sin avances registrados';
   return `<article class="trabajo-card">
    <div class="actions" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0">${esc(t.codigo||'Sin código')} · ${esc(t.cliente||'Cliente / referencia pendiente')}</h3><small>${esc(t.tipo||'')} · ${esc(t.prioridad||'Normal')} · ${esc(t.ubicacion||'Sin zona')}</small></div><span class="trabajo-estado ${trabajoEstadoClase(t.estado)}">${esc(ticketEstadoTexto(t.estado))}</span></div>
