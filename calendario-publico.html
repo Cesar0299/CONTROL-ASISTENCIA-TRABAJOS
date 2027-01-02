@@ -140,7 +140,7 @@ button.secondary{background:#fff;color:#292929}
 </script>
 <main>
 <section class="panel">
- <div class="toolbar"><button id="pubPrev">← Anterior</button><strong id="pubTitle">Cargando planificador…</strong><button id="pubNext">Siguiente →</button><button id="pubToday">Hoy</button><button id="pubRefresh">Actualizar</button></div>
+ <div class="toolbar"><button id="pubPrev">← Anterior</button><strong id="pubTitle">Calendario · T51</strong><button id="pubNext">Siguiente →</button><button id="pubToday">Hoy</button><button id="pubRefresh">Actualizar</button></div>
  <div class="statusline"><span id="liveDot" class="dot"></span><span id="liveStatus">Conectando con MOVILMAX…</span><span id="lastUpdate" style="margin-left:auto"></span></div>
  <div class="legend"><span class="chip process">En ejecución</span><span class="chip closed">Cerrado</span><span class="chip pending">Por cerrar</span><span class="chip observed">Observado</span></div>
 </section>
@@ -172,8 +172,10 @@ const fmtDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
 const fromIso=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d,12)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const weekStart=d=>addDays(d,-((d.getDay()+6)%7));
-const techNames=id=>techRows.filter(x=>String(x.trabajo_id)===String(id)).map(x=>x.tecnico_nombre).filter(Boolean);
-function filtered(){const q=$('pubSearch').value.trim().toLowerCase(),st=$('pubState').value,tech=$('pubTech').value,fd=$('pubDate').value;return rows.filter(t=>{const names=techNames(t.trabajo_id).join(' '),hay=[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle,names].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!st||t.estado===st)&&(!tech||techRows.some(a=>String(a.trabajo_id)===String(t.trabajo_id)&&String(a.tecnico_id)===tech))&&(!fd||view!=='dia'||t.fecha_programada===fd)})}
+const equipos51=new Map();
+const equipo51=id=>equipos51.get(String(id))||[];
+const techNames=id=>equipo51(id).map(x=>x.tecnico_nombre).filter(Boolean);
+function filtered(){const q=$('pubSearch').value.trim().toLowerCase(),st=$('pubState').value,tech=$('pubTech').value,fd=$('pubDate').value;return rows.filter(t=>{const names=techNames(t.trabajo_id).join(' '),hay=[t.codigo,t.cliente,t.tipo,t.ubicacion,t.direccion,t.detalle,names].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!st||t.estado===st)&&(!tech||equipo51(t.trabajo_id).some(a=>String(a.tecnico_id)===tech))&&(!fd||t.fecha_programada===fd)})}
 function stateClass(s){return ['cerrado','en_ejecucion','aceptado','pendiente_cierre','observado','pausado'].includes(s)?s:''}
 function workCard(t){const names=techNames(t.trabajo_id).join(', ')||'Sin equipo',start=t.hora_inicio_programada?String(t.hora_inicio_programada).slice(0,5):'Sin hora',end=t.hora_fin_programada?String(t.hora_fin_programada).slice(0,5):'Por definir',pct=Math.max(0,Math.min(100,Number(t.porcentaje_avance)||0));return '<article class="work-card"><div class="work-card-head"><h4>'+esc(t.codigo)+' · '+esc(t.cliente||'Sin cliente')+'</h4><span class="work-state '+stateClass(t.estado)+'">'+esc(stateLabel[t.estado]||t.estado||'Pendiente')+'</span></div><div class="work-type">'+esc(t.tipo||'Trabajo')+'</div><div class="work-info"><div><b>Horario:</b> '+esc(start)+' – '+esc(end)+'</div><div><b>Qué se hará:</b> '+esc(t.detalle||'Sin descripción registrada')+'</div><div><b>Ubicación:</b> '+esc([t.ubicacion,t.direccion].filter(Boolean).join(' · ')||'Por definir')+'</div><div><b>Técnicos:</b> '+esc(names)+'</div></div><div class="work-progress"><span style="width:'+pct+'%"></span></div><div class="work-progress-label">'+pct+'% · '+esc(t.estado==='cerrado'?'Completado':t.estado==='cancelado'?'Cancelado':t.estado==='pendiente_cierre'?'Finalización reportada':'Programado')+'</div><div class="work-card-actions"><button type="button" onclick="verDetallePublico(\''+esc(t.trabajo_id)+'\')">Ver detalle</button></div></article>'}
 function render(){
@@ -242,31 +244,61 @@ async function verDetallePublico(id){
  }
 }
 
+let mesCargado51='',enCurso51=0;
+async function paginas51(q,seq){
+ const out=[];
+ for(let offset=0;seq===loadSequence;offset+=500){
+  const {data,error}=await q.range(offset,offset+499);
+  if(error)throw error;
+  out.push(...data);
+  if(data.length<500)break;
+ }
+ return out;
+}
 async function load(){
- const seq=++loadSequence;$('liveStatus').textContent='Consultando trabajos y asignaciones…';$('liveDot').classList.remove('live');
+ const seq=++loadSequence,mes=fmtDate(current).slice(0,7);
+ enCurso51=seq;
+ $('liveStatus').textContent='Consultando trabajos y asignaciones…';$('liveDot').classList.remove('live');
  const from=new Date(current.getFullYear(),current.getMonth()-2,1,12),to=new Date(current.getFullYear(),current.getMonth()+3,0,12);
  try{
-  const [w,t]=await Promise.all([
-   sb.from('calendario_publico_detalle').select('*').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').limit(2000),
-   sb.from('calendario_publico_tecnicos').select('trabajo_id,tecnico_id,tecnico_nombre,es_responsable,estado_asignacion').limit(5000)
-  ]);
-  if(w.error)throw w.error;if(t.error)throw t.error;if(seq!==loadSequence)return;
-  rows=w.data||[];const ids=new Set(rows.map(x=>String(x.trabajo_id)));techRows=(t.data||[]).filter(x=>ids.has(String(x.trabajo_id)));
+  const jobs=await paginas51(sb.from('calendario_publico_detalle').select('*').gte('fecha_programada',fmtDate(from)).lte('fecha_programada',fmtDate(to)).order('fecha_programada').order('hora_inicio_programada').order('trabajo_id'),seq);
+  const teams=[];
+  for(let i=0;i<jobs.length;i+=100){
+   if(seq!==loadSequence)return;
+   const lote=jobs.slice(i,i+100).map(j=>j.trabajo_id);
+   teams.push(...await paginas51(sb.from('calendario_publico_tecnicos').select('trabajo_id,tecnico_id,tecnico_nombre,es_responsable,estado_asignacion').in('trabajo_id',lote).order('trabajo_id').order('tecnico_id'),seq));
+  }
+  if(seq!==loadSequence)return;
+  rows=jobs;techRows=teams;mesCargado51=mes;equipos51.clear();
+  for(const x of teams){const id=String(x.trabajo_id);if(!equipos51.has(id))equipos51.set(id,[]);equipos51.get(id).push(x)}
   const techs=[...new Map(techRows.map(x=>[String(x.tecnico_id),{id:String(x.tecnico_id),name:x.tecnico_nombre}])).values()].sort((a,b)=>a.name.localeCompare(b.name,'es')),keep=$('pubTech').value;
   $('pubTech').innerHTML='<option value="">Todos los técnicos</option>'+techs.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');$('pubTech').value=techs.some(x=>x.id===keep)?keep:'';
   render();$('liveStatus').textContent='Sincronizado · '+rows.length+' trabajo(s) · Reflejo del planificador principal';$('liveDot').classList.add('live');$('lastUpdate').textContent='Actualizado '+new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});
  }catch(e){if(seq!==loadSequence)return;console.error(e);$('liveStatus').textContent='No se pudo cargar: '+(e.message||String(e));$('liveDot').classList.remove('live')}
+ finally{if(seq===enCurso51)enCurso51=0}
 }
+function navegar51(d,filtrar=false){
+ current=d;
+ if(!filtrar)$('pubDate').value='';
+ if(fmtDate(d).slice(0,7)!==mesCargado51){
+  mesCargado51='';rows=[];techRows=[];equipos51.clear();render();return load();
+ }
+ render();
+}
+function move(n){return navegar51(view==='mes'?new Date(current.getFullYear(),current.getMonth()+n,1,12):addDays(current,n*(view==='semana'?7:1)))}
 document.querySelectorAll('.work-views button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render()}));
-['pubSearch','pubState','pubTech','pubDate'].forEach(id=>$(id).addEventListener(id==='pubSearch'?'input':'change',render));
-function move(n){current=view==='mes'?new Date(current.getFullYear(),current.getMonth()+n,1,12):addDays(current,n*(view==='semana'?7:1));render()}
+['pubSearch','pubState','pubTech'].forEach(id=>$(id).addEventListener(id==='pubSearch'?'input':'change',render));
+$('pubDate').addEventListener('change',()=>{const f=$('pubDate').value;if(f)navegar51(fromIso(f),true);else render()});
 $('pubPrev').onclick=$('pubBack').onclick=()=>move(-1);$('pubNext').onclick=$('pubForward').onclick=()=>move(1);
-$('pubToday').onclick=()=>{const d=new Date();current=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);render()};
-$('pubRefresh').onclick=()=>load();$('pubJumpDate').onclick=()=>{if($('pubCalendarDate').value){current=fromIso($('pubCalendarDate').value);render()}};
-$('pubCalendarDate').addEventListener('change',()=>{if($('pubCalendarDate').value){current=fromIso($('pubCalendarDate').value);render()}});
+$('pubToday').onclick=()=>navegar51(fromIso(fmtDate(new Date())));
+$('pubRefresh').onclick=()=>load();
+function saltar51(){const f=$('pubCalendarDate').value;if(f)navegar51(fromIso(f))}
+$('pubJumpDate').onclick=saltar51;
+$('pubCalendarDate').addEventListener('change',saltar51);
 render();load();
+
 try{sb.channel('calendario-publico-reflejo').on('postgres_changes',{event:'*',schema:'public',table:'calendario_publico'},()=>load()).subscribe()}catch(e){console.warn('Realtime no disponible',e)}
-setInterval(load,45000);
+setInterval(()=>{if(!enCurso51&&!document.hidden)load()},45000);
 
 </script>
 </body>
